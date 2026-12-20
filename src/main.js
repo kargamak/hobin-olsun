@@ -1,5 +1,8 @@
+import { inject } from '@vercel/analytics';
 import { HOBBIES } from './data/hobbies.js';
 import { calculateHobbyScores } from './scoringEngine.js';
+
+inject();
 
 // ============================================================================
 // CLIENT-SIDE LOCAL STORAGE (HER CİHAZ İÇİN TAMAMEN BAĞIMSIZ & ÖZEL)
