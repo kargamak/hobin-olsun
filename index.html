@@ -1,574 +1,284 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hobin Olsun - Akıllı Hobi Öneri ve Karar Destek Sistemi</title>
-  <meta name="description" content="Karar felcini aşın, gizli maliyetleri ve zaman gereksinimlerini önceden görün, yaşam tarzınıza en uygun hobileri anında keşfedin. 140'tan fazla detaylı rehber ve akıllı karar destek sistemi.">
-  
-  <!-- Open Graph / WhatsApp / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Hobin Olsun">
-  <meta property="og:title" content="Hobin Olsun - Akıllı Hobi Öneri ve Karar Destek Sistemi">
-  <meta property="og:description" content="Karar felcini aşın, gizli maliyetleri ve zaman gereksinimlerini önceden görün, yaşam tarzınıza en uygun hobileri anında keşfedin. 140'tan fazla detaylı hobi rehberi.">
-  <meta property="og:url" content="https://hobin-olsun.vercel.app/">
-  <meta property="og:image" content="https://hobin-olsun.vercel.app/og-image.jpg">
-  <meta property="og:image:secure_url" content="https://hobin-olsun.vercel.app/og-image.jpg">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="675">
-  <meta property="og:image:alt" content="Hobin Olsun - Akıllı Hobi Öneri ve Karar Destek Sistemi">
-
-  <!-- Twitter Meta Tags -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Hobin Olsun - Akıllı Hobi Öneri ve Karar Destek Sistemi">
-  <meta name="twitter:description" content="Karar felcini aşın, gizli maliyetleri ve zaman gereksinimlerini önceden görün, yaşam tarzınıza en uygun hobileri anında keşfedin. 140'tan fazla detaylı hobi rehberi.">
-  <meta name="twitter:image" content="https://hobin-olsun.vercel.app/og-image.jpg">
-  
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="apple-touch-icon" href="/favicon.svg">
-  
-  <!-- Modern Google Fonts -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF9F6">
+  <meta name="description" content="Bütçene, vaktine ve yaşam alanına uygun hobileri keşfet. 440 hobinin başlangıç maliyetlerini ve ilk deneme rehberlerini incele.">
+  <title>Hobin Olsun — Sana gerçekten uyan bir hobi bul</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap&amp;subset=latin,latin-ext">
   <link rel="stylesheet" href="/src/style.css">
+  <script type="module" src="/src/main.js"></script>
 </head>
 <body>
-  <!-- Header / Navbar matching wireframe aesthetic -->
-  <header class="app-header" id="app-header">
-    <div class="header-container">
-      <div class="brand-wrapper">
-        <a href="#" class="brand-logo" id="brand-logo">
-          <span class="brand-script">Hobin</span>
-          <span class="brand-script sub">Olsun</span>
-        </a>
-      </div>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20 3c0 10-2 16-10 16a6 6 0 0 1-6-6C4 6 12 6 20 3ZM3 21 15 9"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-trending-down" viewBox="0 0 24 24"><path d="m2 5 7 7 4-4 9 10m0-7v7h-7"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+    <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17V5l12-3v12M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.4-3.4c-.9-1-.3-2.6 1.2-2.6H18c2 0 3-1.6 3-3.5C21 7 17 3 12 3Z"/><circle cx="7.5" cy="11" r="0.8"/><circle cx="11" cy="7.5" r="0.8"/><circle cx="16" cy="8.5" r="0.8"/></symbol>
+    <symbol id="i-chef-hat" viewBox="0 0 24 24"><path d="M6 15a5 5 0 1 1 1-10 5.5 5.5 0 0 1 10 0 5 5 0 1 1 1 10v6H6Zm0 3h12"/></symbol>
+  </svg>
 
-      <nav class="nav-actions">
-        <button class="nav-link-btn" id="btn-nav-manifesto">Neden Hobin Olsun?</button>
-        <button class="nav-link-btn" id="btn-show-all-hobbies">Hobi Kataloğu</button>
-        <button class="nav-link-btn" id="btn-methodology">Nasıl Çalışır?</button>
-        <button class="cta-pill-small" id="nav-wizard-btn">Hobi Bul ✨</button>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+  <header class="app-header" id="app-header">
+    <div class="header-inner wrap">
+      <a href="#" class="brand-logo" id="brand-logo" aria-label="Hobin Olsun, ana sayfa">Hobin <span>Olsun</span></a>
+      <button type="button" class="mobile-menu-btn icon-btn" id="mobile-menu-btn" aria-label="Gezinme menüsü" aria-controls="nav-menu" aria-expanded="false">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+      <nav class="nav-menu" id="nav-menu" aria-label="Ana gezinme">
+        <button type="button" id="btn-nav-manifesto">Neden Hobin Olsun?</button>
+        <button type="button" id="btn-show-all-hobbies">Hobi kataloğu</button>
+        <button type="button" id="btn-methodology">Nasıl çalışır?</button>
+        <button type="button" class="btn-primary compact" id="nav-wizard-btn">Hobimi bul</button>
       </nav>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="main-content">
-    <!-- Hero / Call to action section matching wireframe -->
-    <section class="hero-section">
-      <div class="hero-glow-blob blob-left"></div>
-      <div class="hero-glow-blob blob-right"></div>
-      
-      <div class="hero-container">
-        <div class="hero-badge">Karar Felcini Bitir • Gizli Maliyetleri Gör</div>
-        <h1 class="hero-title">Sana En Çok Uyan Yeni Tutkunu Keşfet</h1>
-        <p class="hero-subtitle">
-          Bütçenize, haftalık vaktinize ve yaşam alanınıza göre ağırlıklı puanlanan nokta atışı hobi önerileri ve ilk 15 dakikalık başlangıç rehberi.
-        </p>
-
-        <!-- Big rounded wireframe pill CTA button -->
-        <div class="hero-cta-wrapper">
-          <button class="hero-cta-button" id="open-wizard-btn" aria-label="Hobi bulma sihirbazını başlat">
-            <span class="cta-sparkle">✨</span>
-            <span class="cta-text">Tıkla ve sana en uygun hobileri bul!</span>
-            <span class="cta-arrow">→</span>
-          </button>
-          <div class="hero-mode-pills">
-            <span class="hero-mode-label">Testini seç:</span>
-            <button type="button" class="hero-mode-pill" data-launch-mode="quick" title="1 dakikada hızlı yön bul">⚡ Hızlı Test <small>(8 soru)</small></button>
-            <button type="button" class="hero-mode-pill featured" data-launch-mode="balanced" title="2 dakikada dengeli analiz">⚖️ Dengeli Test <small>(14 soru)</small></button>
-            <button type="button" class="hero-mode-pill" data-launch-mode="detailed" title="3 dakikada en keskin nokta atışı">🔬 Detaylı Test <small>(20 soru)</small></button>
-          </div>
+  <main id="main-content">
+    <section class="hero-section wrap" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow" id="hero-eyebrow">440 hobi · Gerçek maliyet ve başlangıç rehberi</p>
+        <h1 class="hero-title" id="hero-title">Sana gerçekten uyan bir hobi bul</h1>
+        <p class="hero-subtitle">Bütçene, haftalık vaktine ve yaşam alanına göre filtrelenen öneriler; gizli maliyet dökümü ve ilk deneme rehberiyle birlikte.</p>
+        <fieldset class="hero-mode-selector" aria-label="Test derinliğini seç" aria-describedby="hero-mode-note">
+          <legend class="sr-only">Test derinliğini seç</legend>
+          <button type="button" class="hero-mode-option" data-select-mode="quick" aria-pressed="false">Hızlı<small>8 soru · ~1 dk</small></button>
+          <button type="button" class="hero-mode-option is-selected" data-select-mode="balanced" aria-pressed="true">Dengeli<small>14 soru · ~2 dk</small></button>
+          <button type="button" class="hero-mode-option" data-select-mode="detailed" aria-pressed="false">Detaylı<small>20 soru · ~3 dk</small></button>
+        </fieldset>
+        <p class="hero-mode-note" id="hero-mode-note" aria-live="polite">14 soruyla seans ritmi, alan, zihinsel mod ve sosyal tarz dahil dengeli analiz.</p>
+        <div class="action-row hero-actions">
+          <button type="button" class="btn-primary hero-cta-btn" id="open-wizard-btn">Hobimi bul <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button type="button" class="btn-text-link" id="hero-browse-catalog">Önce kataloğu incele</button>
         </div>
       </div>
+      <div class="hero-collage">
+        <img class="photo-paper" src="/images/hobbies/origami-folding.webp" width="480" height="360" alt="Katlanmış kağıt origami figürleri">
+        <img class="photo-clay" src="/images/hobbies/pottery-craft.webp" width="640" height="840" fetchpriority="high" alt="Seramik çömlek ve kil şekillendirme">
+        <img class="photo-street" src="/images/hobbies/street-photography.webp" width="480" height="360" alt="Fotoğraf makinesiyle sokak fotoğrafçılığı">
+        <img class="photo-flower" src="/images/hobbies/pressed-flower-art.webp" width="480" height="360" alt="Preslenmiş çiçeklerle herbaryum çalışması">
+        <img class="photo-trail" src="/images/hobbies/trail-hiking.webp" width="480" height="360" alt="Doğa yürüyüşü patikası">
+      </div>
     </section>
- 
-    <!-- Screen Time Awareness / Meaning Section -->
-    <section class="manifesto-section" id="screen-time-manifesto">
-      <div class="section-container">
-        <!-- Main Hook -->
-        <div class="manifesto-header">
-          <h2 class="manifesto-title">
-            Günde <span class="highlight-screentime">saatlerimizi</span> telefonda anlamsızca kaydırarak harcıyoruz.
-          </h2>
-          <p class="manifesto-lead">
-            Sosyal medyanın sonsuz akışında kaybolmak yerine, hadi bunu bırakalım da gerçekten sana ait, ruhunu doyuran <strong>bir hobin olsun!</strong>
-          </p>
+
+    <section class="manifesto-section section-band" id="screen-time-manifesto" aria-labelledby="manifesto-title">
+      <div class="wrap">
+        <div class="section-intro">
+          <p class="eyebrow">Ekran süren ve sen</p>
+          <h2 id="manifesto-title">Biraz kaydırma, biraz kil.</h2>
+          <p>Günün akıp giderken kendine ne kadar vakit kaldığını fark etmek zor. Telefonda geçirdiğin süreyi seç, küçük bir bölümünün bir yılda neye dönüşebileceğine bak.</p>
         </div>
-
-        <!-- Interactive Screen Time vs. Life Calculator Card (Compact & Cohesive) -->
-        <div class="screentime-card">
-          <!-- Top Control Row: Title + Hours Badge -->
-          <div class="screentime-top-bar">
-            <div class="screentime-title-group">
-              <span class="screentime-mini-icon">⏳</span>
-              <h3 class="screentime-card-title">Zaman Simülatörü: 1 Yılda Ne Kaybediyor, Ne Kazanabilirdin?</h3>
-            </div>
-            <div class="screentime-hours-badge">
-              <span class="st-badge-num" id="st-hours-display">4</span>
-              <span class="st-badge-unit">Saat / Gün</span>
-            </div>
+        <div class="simulator">
+          <div class="range-block">
+            <label for="screentime-slider">Günlük ekran süren</label>
+            <div class="range-value"><output id="st-hours-display" for="screentime-slider">4</output> <span>saat / gün</span></div>
+            <input type="range" id="screentime-slider" min="1" max="9" step="0.5" value="4">
+            <div class="range-ends" aria-hidden="true"><span>1 saat</span><span>9 saat</span></div>
           </div>
-
-          <!-- Slider Row -->
-          <div class="screentime-slider-compact">
-            <input type="range" id="screentime-slider" min="1" max="9" step="0.5" value="4" aria-label="Günlük telefon ekran süresi">
-            <div class="st-slider-ticks">
-              <span>1 Saat (Hafif)</span>
-              <span>4 Saat (Ortalama)</span>
-              <span>8+ Saat (Ağır Tutsaklık)</span>
+          <div class="stat">
+            <div class="stat-head">
+              <span class="stat-icon" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></span>
+              <strong id="st-yearly-hours">1.460 saat / yıl</strong>
             </div>
+            <span id="st-yearly-days">≈ 60,8 tam gün kesintisiz ekran</span>
           </div>
-
-          <!-- Compact 3-Stat Ribbon -->
-          <div class="st-compact-ribbon">
-            <div class="st-ribbon-item danger">
-              <span class="st-ribbon-icon">🗓️</span>
-              <div class="st-ribbon-text">
-                <strong id="st-yearly-hours">1.460 Saat / Yıl</strong>
-                <span id="st-yearly-days">= Tam 61 gün kesintisiz ekran!</span>
-              </div>
+          <div class="stat">
+            <div class="stat-head">
+              <span class="stat-icon" aria-hidden="true"><svg class="icon"><use href="#i-trending-down"/></svg></span>
+              <strong id="st-awake-percent">%25</strong>
             </div>
-            <div class="st-ribbon-item warning">
-              <span class="st-ribbon-icon">💤</span>
-              <div class="st-ribbon-text">
-                <strong id="st-awake-percent">%25 Kayıp</strong>
-                <span>Uyanık hayatının çeyreği</span>
-              </div>
-            </div>
-            <div class="st-ribbon-item loss">
-              <span class="st-ribbon-icon">📉</span>
-              <div class="st-ribbon-text">
-                <strong>1 Yıllık Kayıp</strong>
-                <span id="loss-desc-days">Zihinsel odak tükenişi & 0 kalıcı eser</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Compact 6-Hobby Milestone Grid (Directly visible under slider!) -->
-          <div class="st-live-results">
-            <div class="st-results-header">
-              <span>🎨 Aynı süreyi bir hobiye verseydin 1 yılda başarabileceklerin:</span>
-              <strong class="st-hours-counter-badge" id="st-achieve-hours-highlight">1.460 Saatte</strong>
-            </div>
-
-            <div class="st-compact-grid">
-              <div class="st-compact-pill">
-                <span class="st-cp-icon">🎸</span>
-                <div class="st-cp-info">
-                  <span class="st-cp-label">Gitar / Piyano (Haftada 3-4s)</span>
-                  <div class="st-cp-val"><strong id="st-calc-instrument">7</strong> şarkıyı sıfırdan çalma</div>
-                </div>
-              </div>
-
-              <div class="st-compact-pill">
-                <span class="st-cp-icon">📚</span>
-                <div class="st-cp-info">
-                  <span class="st-cp-label">Kitap Okuma (Günde 40 dk)</span>
-                  <div class="st-cp-val"><strong id="st-calc-books">36</strong> adet kitap bitirme</div>
-                </div>
-              </div>
-
-              <div class="st-compact-pill">
-                <span class="st-cp-icon">🍞</span>
-                <div class="st-cp-info">
-                  <span class="st-cp-label">Artisan Ekmek (Haftada 1 gün)</span>
-                  <div class="st-cp-val"><strong id="st-calc-loaves">120+</strong> somun çıtır ekmek</div>
-                </div>
-              </div>
-
-              <div class="st-compact-pill">
-                <span class="st-cp-icon">🧗</span>
-                <div class="st-cp-info">
-                  <span class="st-cp-label">Tırmanış & Spor (Haftada 3 gün)</span>
-                  <div class="st-cp-val"><strong id="st-calc-sport">180</strong> antrenman seansı</div>
-                </div>
-              </div>
-
-              <div class="st-compact-pill">
-                <span class="st-cp-icon">🪴</span>
-                <div class="st-cp-info">
-                  <span class="st-cp-label">Seramik & Sanat (Hafta sonu)</span>
-                  <div class="st-cp-val"><strong id="st-calc-craft">50+</strong> el yapımı eser</div>
-                </div>
-              </div>
-
-              <div class="st-compact-pill">
-                <span class="st-cp-icon">🌍</span>
-                <div class="st-cp-info">
-                  <span class="st-cp-label">Yabancı Dil (Günde 1 saat)</span>
-                  <div class="st-cp-val"><strong id="st-calc-language">B2</strong> seviyesinde akıcılık</div>
-                </div>
-              </div>
-            </div>
+            <span>Uyanık kaldığın sürenin payı</span><small id="st-awake-note">Günde 16 saat uyanık kalma varsayımına göre hesaplanır.</small>
           </div>
         </div>
-
-        <!-- Psychological Contrast: Doomscrolling vs. Hobin Olsun -->
-        <div class="contrast-grid">
-          <div class="contrast-card doomscrolling">
-            <div class="contrast-card-header">
-              <span class="contrast-icon">📱 🌀</span>
-              <div>
-                <h3>Telefonda Anlamsızca Kaydırma</h3>
-                <span class="contrast-tag tag-negative">Sahte Dopamin Tuzağı</span>
-              </div>
-            </div>
-            <ul class="contrast-list">
-              <li>
-                <span class="c-bullet negative">✕</span>
-                <div><strong>Zihinsel Tükenmişlik:</strong> Saatlerin nasıl geçtiğini anlamaz, gün sonunda boşluk ve suçluluk hissedersin.</div>
-              </li>
-              <li>
-                <span class="c-bullet negative">✕</span>
-                <div><strong>Sürekli Pasif Tüketici:</strong> Başkalarının mükemmel görünen hayatlarını izleyip gizli bir yetersizlik yaşarsın.</div>
-              </li>
-              <li>
-                <span class="c-bullet negative">✕</span>
-                <div><strong>Sıfır Kalıcı Çıktı:</strong> Günlerce kaydırsan da günün sonunda elinde gösterebileceğin tek bir somut ürün kalmaz.</div>
-              </li>
-              <li>
-                <span class="c-bullet negative">✕</span>
-                <div><strong>Odak Dağılması:</strong> 15 saniyelik videolara alışan beyin zamanla derin düşünme ve sabretme gücünü kaybeder.</div>
-              </li>
-            </ul>
-          </div>
-
-          <div class="contrast-card real-hobby">
-            <div class="contrast-card-header">
-              <span class="contrast-icon">🎨 🌿</span>
-              <div>
-                <h3>Bir Hobin Olduğunda</h3>
-                <span class="contrast-tag tag-positive">Derin Akış (Flow) & Gerçek Tatmin</span>
-              </div>
-            </div>
-            <ul class="contrast-list">
-              <li>
-                <span class="c-bullet positive">✓</span>
-                <div><strong>Zihinsel Dinginlik & Meditasyon:</strong> Kil, fırça, enstrüman veya sporla uğraşırken tüm ekran stresini unutursun.</div>
-              </li>
-              <li>
-                <span class="c-bullet positive">✓</span>
-                <div><strong>Üretici Olma Gücü:</strong> Kendi ellerinle ürettiğin fincanı kullanmak veya bir parçayı çalmak derin bir özsaygı kazandırır.</div>
-              </li>
-              <li>
-                <span class="c-bullet positive">✓</span>
-                <div><strong>İlk 15 Dakikada Zafer:</strong> Hobin Olsun sana ilk günden sonuç alabileceğin mikro adımlarla yol gösterir.</div>
-              </li>
-              <li>
-                <span class="c-bullet positive">✓</span>
-                <div><strong>Yeni Bir Kimlik & Anlam:</strong> 'Ben seramik yapıyorum', 'Ben tırmanışçıyım' diyebileceğin tutkulu bir kimlik kazanırsın.</div>
-              </li>
-            </ul>
-          </div>
+        <h3 class="scenario-title">Bu vaktin bir kısmıyla neler yapabilirsin?</h3>
+        <p id="st-simulator-disclaimer">Aşağıdaki 6 seçenek birbirinden bağımsız alternatiflerdir. Aynı anda değil, ekran sürenin yalnızca %20’sini (günde 48 dakika) tek bir alışkanlığa ayırsaydın oluşacak tahmini yıllık karşılıkları gösterir.</p>
+        <div class="scenarios-grid" id="st-scenarios-grid">
+          <article class="scenario-card"><div class="scenario-card-head"><span class="scenario-icon" aria-hidden="true"><svg class="icon"><use href="#i-activity"/></svg></span><h4>Spor</h4></div><p>Haftada ~3,7 antrenman</p><strong>194 antrenman</strong><small>292 saat/yıl · Ekran sürenin %20’si · Hazırlık ve antrenman için 1,5 saat varsayılır.</small></article>
+          <article class="scenario-card"><div class="scenario-card-head"><span class="scenario-icon" aria-hidden="true"><svg class="icon"><use href="#i-book-open"/></svg></span><h4>Okuma</h4></div><p>Günde 48 dakika</p><strong>36 kitap</strong><small>292 saat/yıl · Ekran sürenin %20’si · Bir kitabı ortalama 8 saatte bitirdiğin varsayılır.</small></article>
+          <article class="scenario-card"><div class="scenario-card-head"><span class="scenario-icon" aria-hidden="true"><svg class="icon"><use href="#i-globe"/></svg></span><h4>Dil öğrenme</h4></div><p>Günde 48 dakika</p><strong>292 saat pratik</strong><small>292 saat/yıl · Ekran sürenin %20’si · Düzenli pratikle temel-orta düzey iletişim pratiği; ilerleme hızı kişiden kişiye değişir.</small></article>
+          <article class="scenario-card"><div class="scenario-card-head"><span class="scenario-icon" aria-hidden="true"><svg class="icon"><use href="#i-music"/></svg></span><h4>Enstrüman</h4></div><p>Haftada 5,6 saat</p><strong>14 başlangıç parçası</strong><small>292 saat/yıl · Ekran sürenin %20’si · Bir başlangıç parçası için ortalama 20 saat pratik ayrılır.</small></article>
+          <article class="scenario-card"><div class="scenario-card-head"><span class="scenario-icon" aria-hidden="true"><svg class="icon"><use href="#i-palette"/></svg></span><h4>El işi</h4></div><p>Haftada 5,6 saat</p><strong>36 el yapımı eser</strong><small>292 saat/yıl · Ekran sürenin %20’si · Bir eseri tamamlamak için ortalama 8 saat ayrılır.</small></article>
+          <article class="scenario-card"><div class="scenario-card-head"><span class="scenario-icon" aria-hidden="true"><svg class="icon"><use href="#i-chef-hat"/></svg></span><h4>Mutfak</h4></div><p>Haftada ~2,8 yeni tarif</p><strong>146 yeni tarif</strong><small>292 saat/yıl · Ekran sürenin %20’si · Hazırlık ve pişirme süresiyle her yeni tarif için ortalama 2 saat ayrılır.</small></article>
         </div>
-
-        <!-- Bottom Motivation Call to Action -->
-        <div class="manifesto-cta-box">
-          <div class="manifesto-cta-content">
-            <h3>Şimdi Ekranı Bırak, Hayatına Bir Hobi Kat!</h3>
-            <p>1 dakikalık 7 basit soruyla bütçene, vaktine ve evine en uygun nokta atışı hobileri anında keşfet.</p>
+        <div class="manifesto-cta">
+          <div class="manifesto-cta-copy">
+            <span class="manifesto-cta-icon" aria-hidden="true"><svg class="icon"><use href="#i-leaf"/></svg></span>
+            <div>
+              <h3>Bir hobin olduğunda</h3>
+              <p><strong id="st-achieve-hours-highlight">1.460 saat / yıl</strong> içinden kendine bir pay ayırabilirsin. Kısa bir testle (8–20 soru) vaktine uyan bir hobi keşfet.</p>
+            </div>
           </div>
-          <div class="manifesto-cta-actions">
-            <button class="manifesto-primary-btn" id="manifesto-start-wizard-btn">
-              <span>🎯 Sana Özel Hobiyi Bul</span>
-              <span class="btn-arrow">→</span>
-            </button>
-            <button class="manifesto-secondary-btn" id="manifesto-view-catalog-btn">
-              <span>147 Hobiyi İncele ↓</span>
-            </button>
+          <div class="action-row">
+            <button type="button" class="btn-primary" id="manifesto-start-wizard-btn">Sana uygun hobiyi bul</button>
+            <button type="button" class="btn-text-link" id="manifesto-view-catalog-btn">440 hobiyi incele</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Top Recommendations Banner (Visible after quiz) -->
-    <section class="recommendations-section hidden" id="recommendations-section">
-      <div class="section-container">
-        <div class="recommendations-header">
-          <div class="badge-accent" id="rec-mode-badge">🎯 Eşleştirme Sonuçları</div>
-          <h2 id="rec-heading-title">Senin İçin %75+ Uyum Sağlayan Hobiler</h2>
-          <p id="recommendation-summary-text">Belirttiğiniz kriterlere göre %75 ve üzeri uyum sağlayan hobiler listelenmiştir. Kategorilere göre filtreleyebilirsiniz.</p>
-
-          <!-- Interactive Match Percentage Range Slider -->
-          <div class="threshold-slider-container">
-            <div class="slider-label-row">
-              <span class="slider-title">🎯 Minimum Uyum Eşiği:</span>
-              <span class="slider-val-badge" id="slider-val-display">%75 ve Üzeri</span>
-            </div>
-            <div class="slider-input-wrapper">
-              <span class="slider-edge-label">%40</span>
-              <input type="range" id="match-threshold-slider" min="40" max="95" step="5" value="75" aria-label="Uyum eşiği seçici">
-              <span class="slider-edge-label">%95</span>
-            </div>
-            <div class="slider-ticks">
-              <span>Geniş Liste (%40)</span>
-              <span class="active-tick-hint">İdeal Denge (Varsayılan %75)</span>
-              <span>Nokta Atışı (%90+)</span>
-            </div>
-          </div>
+    <section class="recommendations-section hidden" id="recommendations-section" aria-labelledby="rec-heading-title">
+      <div class="wrap section-band">
+        <div class="section-intro">
+          <span class="eyebrow" id="rec-mode-badge">Test sonucun</span>
+          <h2 id="rec-heading-title">Sana özel öneriler</h2>
+          <p id="recommendation-summary-text"></p>
         </div>
-
-        <!-- Category filter pills for Recommendations -->
-        <div class="filter-pills-bar" id="rec-category-filter-bar" style="justify-content: center; margin-bottom: 28px;">
-          <!-- Dynamically populated -->
+        <div class="threshold-control">
+          <label for="match-threshold-slider">Minimum uyum eşiği <output id="slider-val-display" for="match-threshold-slider">%75</output></label>
+          <input type="range" id="match-threshold-slider" min="40" max="95" step="5" value="75">
         </div>
-
-        <div class="top-matches-grid" id="top-matches-grid">
-          <!-- Dynamically populated top 20 cards -->
+        <div class="filter-bar" id="rec-category-filter-bar" role="group" aria-label="Önerileri kategoriye göre filtrele"></div>
+        <div class="rec-group rec-group-primary">
+          <h3>Sana en uygun hobiler <span id="primary-group-count"></span></h3>
+          <div class="top-matches-grid" id="top-matches-grid"></div>
         </div>
-
-        <div class="recommendations-actions">
-          <button class="secondary-btn" id="btn-recalculate">🔄 Kriterleri Değiştir</button>
-          <button class="primary-btn" id="btn-upgrade-test" style="display: none;"></button>
-          <button class="secondary-btn" id="btn-clear-recommendations" title="Önerileri temizle">🗑️ Önerileri Temizle</button>
-          <a href="#catalog-section" class="text-link-btn">Tüm Kataloğu İncele (147 hobi) ↓</a>
+        <div class="rec-group rec-group-alternative hidden" id="alternative-matches-section">
+          <h3>Keşfetmek isteyebileceğin alternatifler</h3>
+          <p>Kriterlerinin çoğuna uyan ancak bir veya birkaç esnek fark taşıyan yakın seçenekler.</p>
+          <div class="top-matches-grid alternative-grid" id="alternative-matches-grid"></div>
+        </div>
+        <div class="action-row">
+          <button type="button" id="btn-recalculate">Testi yeniden çöz</button>
+          <button type="button" id="btn-upgrade-test">Testi derinleştir</button>
+          <button type="button" id="btn-clear-recommendations">Önerileri temizle</button>
+          <a class="btn-text-link" href="#catalog-section">Hobi kataloğuna git</a>
         </div>
       </div>
     </section>
 
-    <!-- Hobby Catalog Section (Wireframe 6-card row & more) -->
-    <section class="catalog-section" id="catalog-section">
-      <div class="section-container">
-        <div class="catalog-top-bar">
-          <div class="catalog-heading-group">
-            <h2 class="catalog-title">Keşfedilmeyi Bekleyen Hobiler</h2>
-            <p class="catalog-desc">Her biri için gerçek başlangıç maliyetleri, ilk eylem planı ve bırakma riskleri analiz edildi.</p>
-          </div>
-
-          <!-- Category filter pills -->
-          <div class="filter-pills-bar" id="category-filter-bar">
-            <button class="filter-pill active" data-category="all">Tümü (10)</button>
-            <button class="filter-pill" data-category="craft_making">🎨 El Sanatları</button>
-            <button class="filter-pill" data-category="mental_focus">🧠 Zihinsel Odak</button>
-            <button class="filter-pill" data-category="physical_movement">🧗 Fiziksel Hareket</button>
-            <button class="filter-pill" data-category="digital_creative">💻 Dijital & Maker</button>
-            <button class="filter-pill" data-category="collecting_curation">☕ Kürasyon & Sanat</button>
-          </div>
-        </div>
-
-        <!-- Quick filter indicators -->
-        <div class="quick-filters-row">
-          <div class="search-input-wrapper">
-            <span class="search-icon">🔍</span>
-            <input type="text" id="hobby-search-input" placeholder="Hobi adı, malzeme veya etiket ara (örn: kil, sabır, tablet)..." />
-          </div>
-          <div class="filter-select-group">
-            <select id="budget-filter-select" aria-label="Bütçe filtresi">
-              <option value="all">Tüm Bütçeler</option>
-              <option value="free">Ücretsiz (0 TL)</option>
-              <option value="low">Düşük (0 - 800 TL)</option>
-              <option value="medium">Orta (800 - 2000 TL)</option>
-            </select>
-            <select id="location-filter-select" aria-label="Mekan filtresi">
-              <option value="all">Tüm Mekanlar</option>
-              <option value="indoor_desk">Masa Başı</option>
-              <option value="indoor_room">Ev / Oda</option>
-              <option value="outdoor">Açık Hava</option>
-              <option value="specialized_venue">Özel Salon / Mekan</option>
-            </select>
-            <button class="filter-reset-btn" id="btn-reset-catalog-filters" title="Filtreleri Sıfırla">✕ Sıfırla</button>
-          </div>
-        </div>
-
-        <!-- The Wireframe Grid of Cards -->
-        <div class="hobby-grid" id="hobby-grid">
-          <!-- Populated by JavaScript -->
-        </div>
+    <section class="catalog-section section-band wrap" id="catalog-section" aria-labelledby="catalog-title">
+      <div class="section-intro">
+        <p class="eyebrow">Hobi kataloğu</p>
+        <h2 id="catalog-title">Neyi denemek istersin?</h2>
+        <p>Merak ettiğin bir hobiyi ara ya da bütçene ve alanına göre seçenekleri daralt.</p>
       </div>
+      <div class="filter-bar" id="category-filter-bar" role="group" aria-label="Hobi kategorileri">
+        <button type="button" class="filter-chip active" data-category="all" aria-pressed="true">Tümü (440)</button>
+      </div>
+      <div class="catalog-controls">
+        <label>Hobi ara<input id="hobby-search-input" data-clarity-mask="True" type="search" placeholder="Örneğin seramik" autocomplete="off"></label>
+        <label>Başlangıç bütçesi<select id="budget-filter-select">
+          <option value="all">Tüm bütçeler</option><option value="free">Ücretsiz (0 TL)</option><option value="low">Düşük (1–800 TL)</option><option value="medium">Orta (801–2.500 TL)</option><option value="high">Yüksek (2.500 TL üzeri)</option>
+        </select></label>
+        <label>Mekan<select id="location-filter-select">
+          <option value="all">Tüm mekanlar</option><option value="indoor_desk">Evde, masa başında</option><option value="indoor_room">Evde, oda içinde</option><option value="outdoor">Açık havada</option><option value="specialized_venue">Özel bir mekanda</option>
+        </select></label>
+        <button type="button" class="btn-text-link" id="btn-reset-catalog-filters">Filtreleri sıfırla</button>
+      </div>
+      <p class="fine-print" id="catalog-price-note">Fiyatlar tahmini başlangıç aralıklarıdır; son kontrol: Aralık 2026.</p>
+      <div class="hobby-grid" id="hobby-grid"></div>
     </section>
 
-    <!-- Why Hobin Section -->
-    <section class="features-section" id="features-section">
-      <div class="section-container">
+    <section class="features-section section-band" id="features-section" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 id="features-title">Neden Hobin Olsun?</h2>
         <div class="features-grid">
-          <div class="feature-box">
-            <div class="feature-icon">🛡️</div>
-            <h3>Gizli Maliyet Yanılgısına Son</h3>
-            <p>Başlangıçta ucuz sanılan fakat sonradan fırın, özel sarf malzemesi veya ekipman gerektiren hobileri net fiyat dökümüyle gösteririz.</p>
-          </div>
-          <div class="feature-box">
-            <div class="feature-icon">⚡</div>
-            <h3>İlk 15 Dakika Eylem Planı</h3>
-            <p>Kararsızlığı kırmak için her hobiye hemen bugün başlayabileceğiniz, net tanımlanmış ilk mikro aksiyon adımı ekledik.</p>
-          </div>
-          <div class="feature-box">
-            <div class="feature-icon">⚠️</div>
-            <h3>Bırakma Riskleri (Friction) Analizi</h3>
-            <p>İnsanların o hobiyi neden yarım bıraktığını (gürültü, toz, yer kaplama vb.) baştan bilerek hazırlıklı başlayın.</p>
-          </div>
+          <article><h3>Gizli maliyetlere son</h3><p>Başlangıç malzemelerini ve zamanla yenilemen gerekenleri birlikte gör. İlk alışverişini buna göre planla.</p></article>
+          <article><h3>Adım adım ilk deneme rehberi</h3><p>İlk oturumda ne hazırlayacağını, nereden başlayacağını ve elinden ne çıkacağını önceden bil.</p></article>
+          <article><h3>Başlarken zorlanabileceğin noktalar</h3><p>Ses, dağınıklık veya alan ihtiyacı günlük hayatını nasıl etkiler? Başlamadan önce kendine yer aç.</p></article>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Interactive Questionnaire / Decision Wizard Modal -->
-  <div class="modal-overlay hidden" id="wizard-modal" role="dialog" aria-modal="true">
-    <div class="modal-window wizard-card">
-      <div class="wizard-header">
-        <div class="wizard-step-info">
-          <span class="wizard-step-badge" id="wizard-step-label">Adım 1 / 6</span>
-          <div class="progress-bar-container">
-            <div class="progress-bar-fill" id="wizard-progress-bar" style="width: 16.6%;"></div>
-          </div>
-        </div>
-        <button class="modal-close-btn" id="close-wizard-btn" aria-label="Kapat">✕</button>
-      </div>
-
-      <div class="wizard-body" id="wizard-step-content">
-        <!-- Step questions injected by JavaScript -->
-      </div>
-
-      <div class="wizard-footer">
-        <button class="secondary-btn" id="wizard-prev-btn" disabled>← Geri</button>
-        <button class="primary-btn" id="wizard-next-btn">Devam Et →</button>
-      </div>
+  <div class="modal-overlay hidden" id="wizard-modal" role="dialog" aria-modal="true" aria-labelledby="wizard-step-label" tabindex="-1">
+    <div class="modal-content wizard-content">
+      <header class="modal-head">
+        <h2 id="wizard-step-label">Hobini bul</h2>
+        <button type="button" class="icon-btn" id="close-wizard-btn" aria-label="Testi kapat"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="progress-track" aria-hidden="true"><div id="wizard-progress-bar"></div></div>
+      <div class="modal-body" id="wizard-step-content"></div>
+      <footer class="modal-footer wizard-footer">
+        <button type="button" id="wizard-prev-btn">Geri</button>
+        <button type="button" class="btn-primary" id="wizard-next-btn">Devam et</button>
+      </footer>
     </div>
   </div>
 
-  <!-- Detailed Hobby View Modal (Starter Kit, Friction Points, First Action) -->
-  <div class="modal-overlay hidden" id="detail-modal" role="dialog" aria-modal="true">
-    <div class="modal-window detail-card">
-      <button class="modal-close-btn detail-close-floating" id="close-detail-btn" aria-label="Kapat">✕</button>
-      
-      <div class="detail-hero-banner" id="detail-hero-banner">
-        <div class="detail-hero-overlay">
-          <span class="detail-category-badge" id="modal-category-badge">Kategori</span>
-          <h2 class="detail-title" id="modal-title">Hobi Başlığı</h2>
-          <p class="detail-tagline" id="modal-tagline">Kısa açıklama</p>
+  <div class="modal-overlay hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+    <article class="modal-content detail-content">
+      <header class="detail-hero-banner" id="detail-hero-banner">
+        <img id="modal-hero-img" width="1000" height="480" alt="">
+        <button type="button" class="icon-btn detail-close" id="close-detail-btn" aria-label="Hobi detayını kapat"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        <div class="detail-caption">
+          <div class="detail-badges"><span id="modal-category-badge"></span><span id="modal-difficulty-badge"></span></div>
+          <h2 id="modal-title">Hobi detayı</h2>
+          <p id="modal-tagline"></p>
         </div>
+      </header>
+      <div class="modal-body">
+        <div class="detail-match-panel hidden" id="modal-match-panel"></div>
+        <dl class="detail-metrics">
+          <div><dt>Haftalık süre</dt><dd id="modal-time-val"></dd></div>
+          <div><dt>İlk deneme</dt><dd id="modal-first-try-val"></dd></div>
+          <div><dt>Başlangıç bütçesi</dt><dd id="modal-budget-val"></dd></div>
+          <div><dt>Ortam</dt><dd id="modal-env-val"></dd></div>
+        </dl>
+        <div class="detail-tabs" role="tablist" aria-label="Hobi rehberi">
+          <button type="button" role="tab" class="detail-tab active" id="tab-first-try" aria-selected="true" aria-controls="detail-tab-first-try" data-detail-tab="first-try">İlk deneme</button>
+          <button type="button" role="tab" class="detail-tab" id="tab-plan" aria-selected="false" aria-controls="detail-tab-plan" data-detail-tab="plan">7 günlük program</button>
+          <button type="button" role="tab" class="detail-tab" id="tab-materials" aria-selected="false" aria-controls="detail-tab-materials" data-detail-tab="materials">Malzemeler &amp; maliyet</button>
+          <button type="button" role="tab" class="detail-tab" id="tab-resources" aria-selected="false" aria-controls="detail-tab-resources" data-detail-tab="resources">Kaynaklar &amp; ipuçları</button>
+        </div>
+        <div role="tabpanel" tabindex="0" class="detail-tab-panel" id="detail-tab-first-try" aria-labelledby="tab-first-try"></div>
+        <div role="tabpanel" tabindex="0" class="detail-tab-panel hidden" id="detail-tab-plan" aria-labelledby="tab-plan"></div>
+        <div role="tabpanel" tabindex="0" class="detail-tab-panel hidden" id="detail-tab-materials" aria-labelledby="tab-materials"></div>
+        <div role="tabpanel" tabindex="0" class="detail-tab-panel hidden" id="detail-tab-resources" aria-labelledby="tab-resources"></div>
       </div>
-
-      <div class="detail-body-scrollable">
-        <!-- Quick stats ribbon -->
-        <div class="detail-metrics-ribbon">
-          <div class="metric-item">
-            <span class="metric-label">Haftalık Süre</span>
-            <span class="metric-val" id="modal-time-val">3 saat</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-label">Başlangıç Maliyeti</span>
-            <span class="metric-val" id="modal-budget-val">1200 TL</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-label">İlk Başarı Hızı</span>
-            <span class="metric-val" id="modal-win-val">1. Günde</span>
-          </div>
-          <div class="metric-item">
-            <span class="metric-label">Çalışma Alanı</span>
-            <span class="metric-val" id="modal-env-val">Masa Başı</span>
-          </div>
-        </div>
-
-        <!-- Section 1: First Action Plan (Micro-step) -->
-        <div class="detail-section highlight-box">
-          <div class="section-title-row">
-            <span class="section-icon">🚀</span>
-            <h3>İlk Somut Eylem Planı (İlk 15-30 Dakika)</h3>
-          </div>
-          <p class="section-desc">Karar felcini kırmanın yolu hemen ufak bir adım atmaktır. İşte başlangıç adımı:</p>
-          <div class="first-action-card">
-            <div class="action-time-badge" id="modal-first-action-time">⏱️ 20 Dakika</div>
-            <p class="action-instruction" id="modal-first-action-desc">Açıklama</p>
-          </div>
-        </div>
-
-        <!-- Section 2: Starter Kit & Cost Breakdown -->
-        <div class="detail-section">
-          <div class="section-title-row">
-            <span class="section-icon">🧰</span>
-            <h3>Başlangıç Kiti & Şeffaf Maliyet Dökümü</h3>
-          </div>
-          <p class="section-desc">Piyasadaki ortalama fiyatlar baz alınarak zorunlu ve opsiyonel malzemeler ayrıştırılmıştır:</p>
-          <div class="starter-kit-list" id="modal-starter-kit-list">
-            <!-- Kit items injected here -->
-          </div>
-          <div class="kit-total-summary">
-            <span>Minimum Zorunlu Başlangıç:</span>
-            <strong id="modal-starter-total">0 TL</strong>
-          </div>
-        </div>
-
-        <!-- Section 3: Friction Points & Bottlenecks -->
-        <div class="detail-section">
-          <div class="section-title-row">
-            <span class="section-icon">⚠️</span>
-            <h3>Bırakma Riskleri & Sürtünme Noktaları (Friction Analysis)</h3>
-          </div>
-          <p class="section-desc">Bu hobiye başlayanların en çok zorlandığı ve süreci yarım bırakma ihtimali olan kritik etmenler:</p>
-          <ul class="friction-points-list" id="modal-friction-list">
-            <!-- Friction points injected here -->
-          </ul>
-        </div>
-      </div>
-
-      <div class="detail-footer">
-        <button class="secondary-btn" id="modal-fav-btn">❤️ Favorilerime Ekle</button>
-        <button class="secondary-btn" id="btn-share-hobby">📋 Planı Kopyala</button>
-        <button class="primary-btn" id="btn-close-detail-cta">Anladım, Harika! 🎯</button>
-      </div>
-    </div>
+      <footer class="modal-footer">
+        <button type="button" id="modal-fav-btn" aria-pressed="false">Favorilere ekle</button>
+        <button type="button" id="btn-share-hobby">Planı kopyala</button>
+        <button type="button" class="btn-primary" id="btn-close-detail-cta">Kapat</button>
+      </footer>
+    </article>
   </div>
 
-  <!-- Methodology Modal -->
-  <div class="modal-overlay hidden" id="methodology-modal" role="dialog" aria-modal="true">
-    <div class="modal-window method-card">
-      <div class="wizard-header">
-        <h3>Hobin Karar Destek Mimarisi Nasıl Çalışır?</h3>
-        <button class="modal-close-btn" id="close-methodology-btn" aria-label="Kapat">✕</button>
+  <div class="modal-overlay hidden" id="methodology-modal" role="dialog" aria-modal="true" aria-labelledby="method-title" tabindex="-1">
+    <article class="modal-content methodology-content">
+      <header class="modal-head">
+        <h2 id="method-title">Nasıl çalışır?</h2>
+        <button type="button" class="icon-btn" id="close-methodology-btn" aria-label="Açıklamayı kapat"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="modal-body">
+        <h3>Önce sınırların, sonra tercihlerin</h3>
+        <p>Kesin bir kısıt belirttiğinde, o sınırı aşan hobiler elenir. Esnek bir tercihte ise küçük farklar uyum puanına yansır. Böylece yakın alternatifleri de inceleyebilirsin.</p>
+        <h3>Uyum puanın nasıl oluşuyor?</h3>
+        <p>v5 değerlendirmesinde en büyük pay, bir hobiden ne beklediğine ait. Yanıtların sekiz başlıkta ağırlıklandırılır.</p>
+        <dl class="weights">
+          <div><dt>Temel motivasyon</dt><dd>%35</dd></div>
+          <div><dt>Bütçe</dt><dd>%20</dd></div>
+          <div><dt>Süre</dt><dd>%15</dd></div>
+          <div><dt>Ekran</dt><dd>%10</dd></div>
+          <div><dt>Mekan</dt><dd>%8</dd></div>
+          <div><dt>Fiziksel efor</dt><dd>%5</dd></div>
+          <div><dt>Dağınıklık</dt><dd>%4</dd></div>
+          <div><dt>Gürültü</dt><dd>%3</dd></div>
+        </dl>
       </div>
-      <div class="wizard-body">
-        <p>Hobin sistemi, kullanıcıların yeni bir uğraş ararken karşılaştıkları <strong>Karar Felci</strong>, <strong>Gizli Maliyet Yanılgısı</strong> ve <strong>Zaman-Ödül Uyuşmazlığı</strong> problemlerini çözmek için geliştirilmiş hibrit bir karar destek motorudur.</p>
-        
-        <div class="method-steps">
-          <div class="method-step">
-            <span class="m-num">1</span>
-            <div>
-              <strong>3 Kademeli Test Modu:</strong> <em>⚡ Hızlı Test (8 soru)</em> ile 1 dakikada temel yönünüzü çizebilir; <em>⚖️ Dengeli Test (14 soru)</em> ile seans süresi, saklama alanı ve zihinsel mod dengesini yakalayabilir; <em>🔬 Detaylı Test (20 soru)</em> ile taşınabilirlik, duyusal çekim, kuralcılık ve pazarlıksız kırmızı çizginizi belirterek ultra keskin nokta atışı sonuçlar alabilirsiniz.
-            </div>
-          </div>
-          <div class="method-step">
-            <span class="m-num">2</span>
-            <div>
-              <strong>Kriter Ağırlıklandırması &amp; Geometrik Uyum:</strong> Bütçe (%22), Zaman (%18), Mekân (%18), Fiziksel Efor (%18), Dağınıklık (%10), Gürültü (%7) ve Hızlı Ödül (%7) matrisi. Düz ortalama yerine geometrik harmanlama kullanılır; tek bir kritik zıtlık (ör. sessizlik arayan kişiye gürültülü hobi) skoru anında düşürür.
-            </div>
-          </div>
-          <div class="method-step">
-            <span class="m-num">3</span>
-            <div>
-              <strong>Şişirilmemiş, Gerçekçi Puanlama:</strong> "Fark etmez" cevapları artık haksız tam puan vermez; nötr kalibre edilir. Soru sayısı ve derinlik arttıkça kalibrasyon eğrisi sıkılaşır, böylece gerçekten uyumlu hobiler öne çıkar.
-            </div>
-          </div>
-          <div class="method-step">
-            <span class="m-num">4</span>
-            <div>
-              <strong>İlk 15-30 Dakika Mikro-Eylemi:</strong> Her hobi için karar felcini kıran, ertelemeyi önleyen somut bir başlangıç eylemi ve şeffaf başlangıç kiti sunulur.
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="wizard-footer">
-        <button class="primary-btn" id="btn-close-methodology">Kapat</button>
-      </div>
-    </div>
+      <footer class="modal-footer"><button type="button" class="btn-primary" id="btn-close-methodology">Kapat</button></footer>
+    </article>
   </div>
 
-  <footer class="app-footer">
-    <div class="section-container footer-content">
-      <div class="footer-brand">
-        <span class="brand-script footer-logo">Hobin Olsun</span>
-        <p>Kişiselleştirilmiş Hobi ve Yaşam Tarzı Karar Destek Platformu</p>
-      </div>
-      <div class="footer-links">
-        <span>© 2026 Hobin Olsun • Tüm hakları saklıdır.</span>
-      </div>
-    </div>
-  </footer>
+  <footer class="site-footer"><div class="wrap">© 2026 Hobin Olsun · <button type="button" class="consent-link" id="consent-settings-btn">Analitik tercihleri</button></div></footer>
 
-  <script type="module" src="/src/main.js"></script>
+  <div class="consent-banner" id="consent-banner" role="dialog" aria-labelledby="consent-title" hidden>
+    <p id="consent-title">Siteyi geliştirmek için Microsoft Clarity ile anonim kullanım analizi yapmak istiyoruz. Girdiğin metinler maskelenir. İzin vermezsen Clarity yüklenmez.</p>
+    <div class="consent-actions">
+      <button type="button" class="btn-text-link" id="consent-decline">Reddet</button>
+      <button type="button" class="btn-primary" id="consent-accept">Kabul et</button>
+    </div>
+  </div>
 </body>
 </html>

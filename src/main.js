@@ -1,1352 +1,730 @@
 import { inject } from '@vercel/analytics';
+import { initClarityConsent } from './clarity.js';
 import { HOBBIES } from './data/hobbies.js';
-import { calculateHobbyScores } from './scoringEngine.js';
+import { evaluateHobbyRecommendations } from './scoringEngine.js';
+import {
+  APP_META, TEST_MODES, BUDGET_TIERS, CATEGORIES, LOCATION_OPTIONS,
+  DIFFICULTY_LABELS, LEARNING_CURVE_LABELS, MESS_LABELS, NOISE_LABELS,
+  SOCIAL_LABELS, MATCH_THRESHOLDS, TIME_SIMULATOR_CONFIG, formatTL,
+  formatBudgetRange, getBudgetTier, getTestModeSummary, calculateTimeSimulator,
+} from './config/appConfig.js';
+import { getIcon } from './icons.js';
 
-inject();
-
-// ============================================================================
-// CLIENT-SIDE LOCAL STORAGE (HER CİHAZ İÇİN TAMAMEN BAĞIMSIZ & ÖZEL)
-// ============================================================================
-const STORAGE_KEYS = {
-  ANSWERS: 'hobin_user_answers',
-  QUIZ_STATE: 'hobin_quiz_state',
-  FILTERS: 'hobin_catalog_filters',
-  FAVORITES: 'hobin_favorite_hobbies',
-  SCREENTIME: 'hobin_screentime_hours'
+const $ = id => document.getElementById(id);
+const $$ = selector => [...document.querySelectorAll(selector)];
+const tr = value => String(value ?? '').trim().toLocaleLowerCase('tr-TR');
+const number = value => Number(value).toLocaleString('tr-TR', { maximumFractionDigits: 2 });
+const list = value => Array.isArray(value) ? value : value == null || value === '' ? [] : [value];
+const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[char]);
+const e = escapeHtml;
+const text = (id, value) => { $(id).textContent = value ?? ''; };
+const html = (id, value) => { $(id).innerHTML = value; };
+const on = (id, event, listener) => $(id).addEventListener(event, listener);
+const show = (el, visible) => {
+  el.hidden = !visible;
+  el.classList.toggle('hidden', !visible);
+  el.classList.toggle('is-hidden', !visible);
+};
+const label = (record, fallback = '') => typeof record === 'string' ? record :
+  record?.label ?? record?.nameTr ?? record?.name ?? record?.title ?? fallback;
+const entries = collection => Array.isArray(collection)
+  ? collection.map(value => [value?.id ?? value?.value ?? value?.key ?? value, value])
+  : Object.entries(collection ?? {});
+const lookup = (collection, id) => Array.isArray(collection)
+  ? entries(collection).find(([key]) => String(key) === String(id))?.[1]
+  : collection?.[id];
+const getCategory = id => lookup(CATEGORIES, id);
+const categoryList = entries(CATEGORIES);
+const getLocation = id => lookup(LOCATION_OPTIONS, id);
+const locationList = entries(LOCATION_OPTIONS);
+const categoryName = h => label(getCategory(h.category), h.categoryNameTr || h.category);
+const locationName = h => list(h.environment?.location).map(id => label(getLocation(id), id)).join(', ');
+const hobbiesById = new Map(HOBBIES.map(h => [String(h.id), h]));
+const distinct = values => [...new Set(values.flat().filter(v => v != null && v !== ''))];
+const bullets = (values, tag = 'ul') => `<${tag}>${list(values).map(v => `<li>${e(v)}</li>`).join('')}</${tag}>`;
+const section = (title, body) => `<section><h3>${e(title)}</h3>${body}</section>`;
+const row = (title, value) => `<p><strong>${e(title)}</strong> ${e(value)}</p>`;
+const icon = (name, size = 18) => getIcon(name, '', size) || '';
+const safeUrl = (value, local = false) => {
+  if (!value) return '';
+  try {
+    const url = new URL(value, local ? document.baseURI : undefined);
+    return ['https:', 'http:'].includes(url.protocol) ? url.href : '';
+  } catch { return ''; }
 };
 
-function getStorage(key, fallback = null) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch (e) {
-    return fallback;
-  }
+function read(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(`hobin-olsun.v5.${key}`)) ?? fallback; }
+  catch { return fallback; }
+}
+function save(key, value) {
+  try { localStorage.setItem(`hobin-olsun.v5.${key}`, JSON.stringify(value)); }
+  catch { /* Depolama kapalıyken oturum bellekte sürer. */ }
 }
 
-function setStorage(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch (e) {}
-}
-
-function removeStorage(key) {
-  try {
-    localStorage.removeItem(key);
-  } catch (e) {}
-}
-
-// State
-let currentStep = -1; // -1 = test modu seçim ekranı
-const userAnswers = {
-  interest: 'any',
-  budgetLimit: 'low',
-  weeklyHours: '4',
-  screenAttitude: 'no_screen',
-  location: 'any',
-  physicalIntensity: 'light',
-  messTolerance: 'clean',
-  noiseTolerance: 'silent',
-  sessionLength: 'deep',
-  firstWinSpeed: 'immediate',
-  monthlyBudget: 'up_to_200',
-  storageFootprint: 'box',
-  mentalState: 'creative_spark',
-  socialStyle: 'solo',
-  portability: 'fixed',
-  outputType: 'physical_object',
-  structureStyle: 'forgiving',
-  sensoryPreference: 'tactile',
-  pacingStyle: 'repetitive_flow',
-  priority: 'interest'
-};
-
-// Cihazda önceden kaydedilmiş cevaplar varsa yükle
-const savedAnswers = getStorage(STORAGE_KEYS.ANSWERS);
-if (savedAnswers && typeof savedAnswers === 'object') {
-  Object.assign(userAnswers, savedAnswers);
-}
-
-// Cihaza özel kaydedilen favori hobiler
-let favoriteHobbyIds = new Set(getStorage(STORAGE_KEYS.FAVORITES, []));
-
-let currentFilteredCategory = 'all';
-let activeSearchQuery = '';
-let activeBudgetFilter = 'all';
-let activeLocationFilter = 'all';
-
-// Pagination state for 140+ hobbies
-const ITEMS_PER_PAGE = 18;
-let currentVisibleLimit = ITEMS_PER_PAGE;
-
-// Test Modları: soru sayısı arttıkça puanlama motoru daha katı kalibre edilir
-const TEST_MODES = {
-  quick: {
-    icon: '⚡',
-    title: 'Hızlı Test',
-    duration: '~1 dk',
-    sharpness: 1,
-    desc: 'Temel 8 soru. Bütçe, vakit, ekran/analog ve mekan filtreleriyle genel yön bul.'
-  },
-  balanced: {
-    icon: '⚖️',
-    title: 'Dengeli Test',
-    duration: '~2 dk',
-    sharpness: 2,
-    desc: 'Kapsamlı 14 soru. Seans süresi, alan, zihinsel mod ve sosyal tarz dahil dengeli analiz.'
-  },
-  detailed: {
-    icon: '🔬',
-    title: 'Ultra Keskin Test',
-    duration: '~3-4 dk',
-    sharpness: 3,
-    desc: 'En derin 20 soru. Taşınabilirlik, duyusal çekim, kuralcılık ve kırmızı çizgi dahil nokta atışı.'
-  }
-};
-const MODE_KEYS = Object.keys(TEST_MODES);
-
-const savedQuizForMode = getStorage(STORAGE_KEYS.QUIZ_STATE, {});
-let selectedTestMode = MODE_KEYS.includes(savedQuizForMode.mode) ? savedQuizForMode.mode : 'balanced';
-
-// 20 Kapsamlı Soru Tanımı (modes: hangi testlerde sorulacağı)
+const modes = ['quick', 'balanced', 'detailed'];
+const modeNames = { quick: 'Hızlı', balanced: 'Dengeli', detailed: 'Detaylı' };
+const modeName = mode => label(lookup(TEST_MODES, mode), modeNames[mode]);
+const step = (mode, key, title, choices) => ({ mode, key, title, choices });
 const ALL_WIZARD_STEPS = [
-  // --- 1. İlgi Alanı ---
-  {
-    key: 'interest',
-    modes: ['quick', 'balanced', 'detailed'],
-    title: 'Bir hobiden en çok ne bekliyorsun?',
-    description: 'Motivasyonun, önerilerin hangi dünyadan geleceğini belirleyen en güçlü sinyaldir.',
-    options: [
-      { value: 'craft_making', icon: '🎨', title: 'Elimle Somut Bir Şey Üretmek', sub: 'Dokunabileceğim, sergileyebileceğim el emeği işler' },
-      { value: 'mental_focus', icon: '🧠', title: 'Zihnimi Zorlamak & Odaklanmak', sub: 'Strateji, bulmaca, hafıza veya meditatif odak' },
-      { value: 'physical_movement', icon: '🧗', title: 'Bedenimi Hareket Ettirmek', sub: 'Spor, denge, kondisyon ve enerji atmak' },
-      { value: 'digital_creative', icon: '💻', title: 'Dijital Dünyada Üretmek', sub: 'Kodlama, tasarım, 3D, müzik veya video' },
-      { value: 'collecting_curation', icon: '☕', title: 'Keşfetmek, Tatmak & Biriktirmek', sub: 'Koleksiyon, tadım, doğa gözlemi ve kürasyon' },
-      { value: 'any', icon: '✨', title: 'Henüz Bilmiyorum / Açığım', sub: 'Her alandan öneri görmek istiyorum' }
-    ]
-  },
-  // --- 2. Bütçe ---
-  {
-    key: 'budgetLimit',
-    modes: ['quick', 'balanced', 'detailed'],
-    title: 'Yeni bir hobiye başlangıçta ne kadar bütçe ayırabilirsin?',
-    description: 'Hobin, gizli maliyetleri ve sarf malzemesi yükünü bu tercihe göre hesaplar.',
-    options: [
-      { value: 'zero', icon: '🌱', title: '0 TL - Tamamen Sıfır Bütçe', sub: 'Mevcut telefon, ev gereçleri veya açık kaynak yazılımlar' },
-      { value: 'low', icon: '🪙', title: 'Düşük Bütçe (0 - 800 TL)', sub: 'Temel başlangıç kiti ve birkaç sarf malzemesi' },
-      { value: 'medium', icon: '💳', title: 'Orta Bütçe (800 - 2.500 TL)', sub: 'Kaliteli başlangıç ekipmanı ve uzun ömürlü gereçler' },
-      { value: 'flexible', icon: '✨', title: 'Esnek / Bütçe İkinci Planda', sub: 'Yeter ki doğru ve keyifli bir uğraş olsun' }
-    ]
-  },
-  // --- 3. Haftalık Süre ---
-  {
-    key: 'weeklyHours',
-    modes: ['quick', 'balanced', 'detailed'],
-    title: 'Haftada ortalama toplam ne kadar vakit ayırabileceksin?',
-    description: 'Zaman-ödül uyuşmazlığını engellemek için gerçekçi bir saat seçin.',
-    options: [
-      { value: '2', icon: '⏱️', title: 'Haftada 1 - 2 Saat', sub: 'Hızlıca başlayıp bırakılabilecek, düşük zaman yükü' },
-      { value: '4', icon: '⏳', title: 'Haftada 3 - 5 Saat', sub: 'Hafta sonu veya akşamları keyifli seanslar' },
-      { value: '7', icon: '🚀', title: 'Haftada 6+ Saat', sub: 'Derin odaklanma ve hızlı ustalaşma hedefi' }
-    ]
-  },
-  // --- 4. Ekran Tutumu ---
-  {
-    key: 'screenAttitude',
-    modes: ['quick', 'balanced', 'detailed'],
-    title: 'Ekran ve dijital yorgunluk tutumun nedir?',
-    description: 'Gün boyu bilgisayar/telefon başında mısın? Hobinde ekran görmek istiyor musun?',
-    options: [
-      { value: 'no_screen', icon: '📵', title: 'Sıfır Ekran! (Analog & Dokunsal)', sub: 'Gözlerim ve zihnim ekrandan tamamen uzaklaşsın' },
-      { value: 'screen_preferred', icon: '💻', title: 'Ekran Başında Dijital Üretim', sub: 'Bilgisayar, yazılım, kod veya dijital tasarım araçları' },
-      { value: 'flexible', icon: '✨', title: 'Fark Etmez / İkisine de Açığım', sub: 'Ekranlı ya da ekransız önerileri değerlendir' }
-    ]
-  },
-  // --- 5. Mekan ---
-  {
-    key: 'location',
-    modes: ['quick', 'balanced', 'detailed'],
-    title: 'Bu hobiyi nerede yapmayı hayal ediyorsun?',
-    description: 'Evinde alan kısıtın var mı yoksa dışarı çıkmak mı istersin?',
-    options: [
-      { value: 'any', icon: '🏠', title: 'Fark Etmez / Esnek', sub: 'Önerileri mekandan bağımsız listele' },
-      { value: 'indoor_desk', icon: '💻', title: 'Çalışma Masamda', sub: 'Sıfır alan gereksinimi, sandalye ve masa yeterli' },
-      { value: 'indoor_room', icon: '🛋️', title: 'Evde Ayrı Bir Köşede / Mutfakta', sub: 'Küçük bir zemin, tezgah veya özel bir masa' },
-      { value: 'outdoor', icon: '🌳', title: 'Açık Havada & Sokaklarda', sub: 'Yürüyüş, doğa veya şehir keşfi' },
-      { value: 'specialized_venue', icon: '🧗', title: 'Özel Salon veya Atölyede', sub: 'Ev dışı spor salonu veya stüdyo ortamı' }
-    ]
-  },
-  // --- 6. Fiziksel Efor ---
-  {
-    key: 'physicalIntensity',
-    modes: ['quick', 'balanced', 'detailed'],
-    title: 'Nasıl bir fiziksel aktivite seviyesi arıyorsun?',
-    description: 'Hobin sırasında bedenen ne kadar hareket etmek ve enerji harcamak istersin?',
-    options: [
-      { value: 'sedentary', icon: '🪑', title: 'Hareketsiz / Dingin (Masa Başı)', sub: 'Oturarak, zihinsel odak veya ince el becerisi odaklı' },
-      { value: 'light', icon: '🚶', title: 'Hafif & Dengeli Hareket', sub: 'Ayakta durma, mutfak veya hafif yürüyüş temposu' },
-      { value: 'active', icon: '🔥', title: 'Yüksek Tempolu & Terleten Spor', sub: 'Tırmanış, koşu, kardiyo, güç veya çeviklik odaklı' },
-      { value: 'flexible', icon: '✨', title: 'Fark Etmez / Esnek', sub: 'Hem dingin hem hareketli önerilere açığım' }
-    ]
-  },
-  // --- 7. Dağınıklık ---
-  {
-    key: 'messTolerance',
-    modes: ['quick', 'balanced', 'detailed'],
-    title: 'Dağınıklık ve temizlik toleransın nedir?',
-    description: 'Hobiyi yarım bırakmanın en yaygın sebeplerinden biri temizlik yüküdür.',
-    options: [
-      { value: 'clean', icon: '✨', title: 'Sıfır Dağınıklık & Tozsuz', sub: 'Masam temiz kalsın, su veya çamur istemem' },
-      { value: 'moderate', icon: '🧹', title: 'Makul / Kolay Temizlenebilir', sub: 'Ufak kırıntı, un veya kırpıntı sorun değil' },
-      { value: 'heavy', icon: '🎨', title: 'Dağınıklık Önemli Değil', sub: 'Kil, boya, su... Sanat biraz kirlenmektir' }
-    ]
-  },
-  // --- 8. Ses Düzeyi ---
-  {
-    key: 'noiseTolerance',
-    modes: ['quick', 'balanced', 'detailed'],
-    title: 'Çalışma ortamında ses ve gürültü düzeyi nasıl olmalı?',
-    description: 'Gece saatlerinde veya ses geçiren apartman dairelerinde kritik bir faktör.',
-    options: [
-      { value: 'silent', icon: '🤫', title: 'Çok Sessiz Olmalı', sub: 'Geceleri veya yan odadakileri rahatsız etmeden' },
-      { value: 'moderate', icon: '📻', title: 'Hafif Tıkırtı / Ses Sorun Değil', sub: 'Tokmak, tırmanış müziği veya el aleti sesi' },
-      { value: 'any', icon: '🔊', title: 'Fark Etmez', sub: 'Ses izolasyonum var veya dışarıda yapacağım' }
-    ]
-  },
-  // --- 9. Seans Başı Süre ---
-  {
-    key: 'sessionLength',
-    modes: ['balanced', 'detailed'],
-    title: 'Tek bir oturuşta / seansta nasıl bir zaman dilimi istersin?',
-    description: 'Bazı hobiler 15 dakikada tamamlanırken, bazıları 2 saat kesintisiz akış ister.',
-    options: [
-      { value: 'micro', icon: '⏱️', title: '15 - 30 Dakikalık Hızlı Mikro Seanslar', sub: 'İstediğimde anında başlayıp bırakabileyim' },
-      { value: 'deep', icon: '⏳', title: '1 - 2+ Saatlik Derinleşme Seansları', sub: 'Dünyayı unutup içine dalacağım uzun ve kesintisiz akış' },
-      { value: 'any', icon: '✨', title: 'Fark Etmez / Duruma Göre Değişir', sub: 'Hem kısa molalara hem uzun seanslara açığım' }
-    ]
-  },
-  // --- 10. İlk Ödül Hızı ---
-  {
-    key: 'firstWinSpeed',
-    modes: ['balanced', 'detailed'],
-    title: 'İlk başarı ve tatmin hissini ne kadar çabuk almak istersin?',
-    description: 'İlk somut çıktıyı alma süresi motivasyonu doğrudan belirler.',
-    options: [
-      { value: 'immediate', icon: '🎯', title: 'İlk Günden Somut Çıktı!', sub: 'Hemen ilk 30 dakikada elime bir ürün veya galibiyet geçsin' },
-      { value: 'patient', icon: '🧘', title: 'Sürece Sabırlıyım', sub: '1-2 hafta öğrenme eğrisine zevkle katlanabilirim' }
-    ]
-  },
-  // --- 11. Aylık Sarf Gideri ---
-  {
-    key: 'monthlyBudget',
-    modes: ['balanced', 'detailed'],
-    title: 'Başladıktan sonra aylık ne kadar sarf/üyelik gideri kabul edersin?',
-    description: 'Gizli maliyet yanılgısı: birçok hobi ucuz başlar ama malzemeyle pahalılaşır.',
-    options: [
-      { value: 'none', icon: '🚫', title: 'Hiç Sürekli Gider İstemiyorum', sub: 'Bir kez alıp yıllarca kullanabileceğim şeyler' },
-      { value: 'up_to_200', icon: '🪙', title: 'Aylık 200 TL\'ye Kadar', sub: 'Ara sıra sarf malzemesi yenileme' },
-      { value: 'up_to_500', icon: '💳', title: 'Aylık 500 TL\'ye Kadar', sub: 'Düzenli malzeme veya salon üyeliği' },
-      { value: 'any', icon: '✨', title: 'Fark Etmez', sub: 'Aylık gider belirleyici değil' }
-    ]
-  },
-  // --- 12. Saklama Alanı ---
-  {
-    key: 'storageFootprint',
-    modes: ['balanced', 'detailed'],
-    title: 'Evinde hobi ekipmanı için ne kadar yer ayırabilirsin?',
-    description: 'Büyük aletler ve malzemeler dağınıklık yaratıp hevesinizi kırabilir.',
-    options: [
-      { value: 'pocket', icon: '🎒', title: 'Tek Çekmece veya Bir Çanta (Minimal)', sub: 'Sıfır yer kaplasın; masam ve dolabım ferah kalsın' },
-      { value: 'box', icon: '📦', title: 'Orta Boy Bir Kutu / Raf Yeterli', sub: 'Dolapta veya masada ufak bir köşe ayırabilirim' },
-      { value: 'dedicated', icon: '🏠', title: 'Geniş Alan / Özel Köşe Sorun Değil', sub: 'Şövale, alet çantası, ekipman alanı veya özel tezgah' }
-    ]
-  },
-  // --- 13. Zihinsel Mod & Amaç ---
-  {
-    key: 'mentalState',
-    modes: ['balanced', 'detailed'],
-    title: 'Günün yorgunluğu ardından bu hobi sana ne hissettirmeli?',
-    description: 'Temel psikolojik ihtiyacın: kafa dinlemek mi, zihni zorlamak mı, yaratmak mı?',
-    options: [
-      { value: 'zen', icon: '🧘', title: 'Zihni Boşaltma & Dinginlik', sub: 'Meditatif sakinlik, sakin ritim ve düşüncelerden arınma' },
-      { value: 'challenge', icon: '🧠', title: 'Problem Çözme & Meydan Okuma', sub: 'Strateji, mantık, zeka, taktik veya bulmaca çözümü' },
-      { value: 'creative_spark', icon: '🎨', title: 'Yaratıcı Kıvılcım & Estetik İfade', sub: 'Renkler, formlar, özgün sanat ve üretim sevinci' }
-    ]
-  },
-  // --- 14. Sosyal Tarz ---
-  {
-    key: 'socialStyle',
-    modes: ['balanced', 'detailed'],
-    title: 'Hobini tek başına mı, başkalarıyla mı yapmayı tercih edersin?',
-    description: 'Sosyal enerji ihtiyacı, bir hobiyi sürdürme olasılığını ciddi ölçüde etkiler.',
-    options: [
-      { value: 'solo', icon: '🎧', title: 'Tek Başıma, Kendi Ritmimde', sub: 'Kafa dinlemek ve kendi temposunda ilerlemek' },
-      { value: 'social', icon: '🤝', title: 'Topluluk / Arkadaşlarla', sub: 'Kulüp, rakip, partner veya grup etkinlikleri' },
-      { value: 'any', icon: '✨', title: 'Fark Etmez', sub: 'Her iki tür de olur' }
-    ]
-  },
-  // --- 15. Taşınabilirlik ---
-  {
-    key: 'portability',
-    modes: ['detailed'],
-    title: 'Hobini yanında taşımak, seyahatte veya kafede yapmak ister misin?',
-    description: 'Yolculukta, parkta veya kafede devam edebilen mobil hobiler serbestlik sağlar.',
-    options: [
-      { value: 'portable', icon: '👜', title: 'Taşınabilir Olmalı', sub: 'Çantamda her yere gitsin; parkta, kafede, seyahatte yapabileyim' },
-      { value: 'fixed', icon: '🛋️', title: 'Sabit Evimde / Odamda Olsun', sub: 'Masa veya tezgah başında yapılması yeterli, taşımaya gerek yok' },
-      { value: 'any', icon: '✨', title: 'Fark Etmez', sub: 'Mekan bağımsızlığı önceliğim değil' }
-    ]
-  },
-  // --- 16. Çıktı Biçimi ---
-  {
-    key: 'outputType',
-    modes: ['detailed'],
-    title: 'Uğraşının sonucunda elinde ne kalmasını hayal ediyorsun?',
-    description: 'Bazıları dokunabileceği somut bir obje ister, bazıları yeni bir zihinsel ustalık.',
-    options: [
-      { value: 'physical_object', icon: '🏺', title: 'Somut Fiziksel Bir Eser', sub: 'Fincan, ekmek, takı, örgü, ahşap obje veya tablo' },
-      { value: 'digital_skill', icon: '💾', title: 'Dijital Varlık veya Yeni Beceri', sub: 'Kod, 3D model, müzik, satranç veya hafıza ustalığı' },
-      { value: 'experience_curation', icon: '☕', title: 'Deneyim, Lezzet & Koleksiyon', sub: 'Tadım notları, doğa keşfi, fotoğraf, seçki ve anılar' },
-      { value: 'any', icon: '✨', title: 'Hepsi Olabilir / Fark Etmez', sub: 'Çıktı türü önemsiz, süreç keyif versin' }
-    ]
-  },
-  // --- 17. Kuralcılık ve Hassasiyet ---
-  {
-    key: 'structureStyle',
-    modes: ['detailed'],
-    title: 'Hangi çalışma tarzı seni daha az strese sokar?',
-    description: 'Kimi milimetrik kural ve disiplini sever, kimi serbest doğaçlamayı.',
-    options: [
-      { value: 'forgiving', icon: '🌿', title: 'Hata Kaldıran & Serbest Akış', sub: 'Milimetrik kural yok, doğaçlama, esnek ve rahatlatıcı' },
-      { value: 'precise', icon: '📐', title: 'Hassas, Titiz & Kuralcı', sub: 'Milimetrik ölçüm, teknik kurallar, mantık ve disiplin' },
-      { value: 'any', icon: '✨', title: 'Fark Etmez', sub: 'İki çalışma tarzı da bana uyar' }
-    ]
-  },
-  // --- 18. Duyusal Çekim ---
-  {
-    key: 'sensoryPreference',
-    modes: ['detailed'],
-    title: 'En çok hangi duyunun uyarılmasından keyif alırsın?',
-    description: 'Hobi sırasında seni en çok büyüleyen duyusal his hangisi?',
-    options: [
-      { value: 'tactile', icon: '🖐️', title: 'Dokunsal & El Emeği', sub: 'Kil, ahşap, yün, ip, kağıt, metal, kumaş dokusu' },
-      { value: 'gustatory', icon: '☕', title: 'Tat & Koku Duyusu', sub: 'Kahve, ekmek, çay, fermantasyon, aromaterapi ve lezzet' },
-      { value: 'visual', icon: '👁️', title: 'Görsel & Tasarımsal', sub: 'Renkler, ışık, tipografi, desenler ve kompozisyon' },
-      { value: 'intellectual', icon: '💡', title: 'Soyut Mantık & Zeka', sub: 'Rakamlar, algoritmalar, semboller ve hamleler' },
-      { value: 'any', icon: '✨', title: 'Fark Etmez', sub: 'Tüm duyusal uyaranlara açığım' }
-    ]
-  },
-  // --- 19. İlerleme Ritmi ---
-  {
-    key: 'pacingStyle',
-    modes: ['detailed'],
-    title: 'Hobiyi sürdürürken nasıl bir öğrenme süreci seversin?',
-    description: 'Ritmik tekrarlar mı zihnini dinlendirir yoksa sürekli yeni dinamikler mi?',
-    options: [
-      { value: 'repetitive_flow', icon: '🔄', title: 'Ritmik & Tekrara Dayalı Akış', sub: 'Benzer hareketlerle zihnin hipnotik biçimde dinlenmesi' },
-      { value: 'dynamic_variety', icon: '🎲', title: 'Sürekli Yeni Taktik & Değişkenlik', sub: 'Her seansta bambaşka bir senaryo, problem veya mekan' },
-      { value: 'any', icon: '✨', title: 'Fark Etmez', sub: 'Her iki öğrenme biçimi de olur' }
-    ]
-  },
-  // --- 20. Pazarlıksız Kırmızı Çizgi / Öncelik ---
-  {
-    key: 'priority',
-    modes: ['detailed'],
-    title: 'Senin için pazarlık konusu OLMAYAN kırmızı çizgi kriter hangisi?',
-    description: 'Seçtiğin kriter puanlamada 2.4 kat ekstra ağırlık kazanır ve zıtlıklar çok daha sert elenir.',
-    options: [
-      { value: 'interest', icon: '💡', title: 'İlgi Alanım', sub: 'Ne yaptığım her şeyden önemli' },
-      { value: 'budget', icon: '💰', title: 'Bütçe', sub: 'Başlangıç ve aylık maliyet sınırımı kesinlikle aşmamalı' },
-      { value: 'no_screen', icon: '📵', title: 'Sıfır Ekran', sub: 'Kesinlikle ekrandan uzak, fiziksel/analog olmalı' },
-      { value: 'time', icon: '⏱️', title: 'Zaman & Pratiklik', sub: 'Ayırabildiğim saate ve hazırlık yüküne tam sığmalı' },
-      { value: 'location', icon: '📍', title: 'Mekan', sub: 'Seçtiğim ortamda yapılabilmeli' },
-      { value: 'physical', icon: '🔥', title: 'Fiziksel Efor', sub: 'Hareket seviyesi beklentime birebir uymalı' },
-      { value: 'calm', icon: '🤫', title: 'Sessizlik & Temizlik', sub: 'Evde gürültü ve leke yaratmamalı' },
-      { value: 'portability', icon: '👜', title: 'Taşınabilirlik', sub: 'Çantamda yanımda gezdirebilmeliyim' },
-      { value: 'firstWin', icon: '🎯', title: 'Hızlı Tatmin', sub: 'İlk günden somut sonuç görmeliyim' }
-    ]
-  }
+  // Quick (8 core questions matching scoringEngine.js v5 weights)
+  step('quick', 'interest', 'Bir hobiden en çok ne bekliyorsun?', [
+    { value: 'craft_making', label: 'Elimle somut bir şey üretmek' },
+    { value: 'mental_focus', label: 'Zihnimi zorlamak ve odaklanmak' },
+    { value: 'physical_movement', label: 'Bedenimi hareket ettirmek' },
+    { value: 'digital_creative', label: 'Dijital dünyada üretmek' },
+    { value: 'collecting_curation', label: 'Keşfetmek, tatmak ve biriktirmek' },
+    { value: 'any', label: 'Henüz bilmiyorum, her alana açığım' },
+  ]),
+  step('quick', 'budgetLimit', 'Başlangıçta ne kadar bütçe ayırabilirsin?', [
+    { value: 'zero', label: 'Ücretsiz (0 TL)' },
+    { value: 'low', label: 'Düşük (1–800 TL)' },
+    { value: 'medium', label: 'Orta (801–2.500 TL)' },
+    { value: 'flexible', label: 'Esnek (bütçe kısıtı yok)' },
+  ]),
+  step('quick', 'weeklyHours', 'Haftada ortalama kaç saat ayırabilirsin?', [
+    { value: '2', label: 'Haftada 1–2 saat' },
+    { value: '4', label: 'Haftada 3–5 saat' },
+    { value: '7', label: 'Haftada 6+ saat' },
+  ]),
+  step('quick', 'screenAttitude', 'Ekran kullanımına nasıl bakıyorsun?', [
+    { value: 'no_screen', label: 'Sıfır ekran (analog ve dokunsal)' },
+    { value: 'screen_preferred', label: 'Ekran başında dijital üretim' },
+    { value: 'flexible', label: 'Fark etmez, ikisine de açığım' },
+  ]),
+  step('quick', 'location', 'Hobini nerede yapmak istersin?', [
+    { value: 'indoor_desk', label: 'Çalışma masasında' },
+    { value: 'indoor_room', label: 'Evde ayrı bir köşede / mutfakta' },
+    { value: 'outdoor', label: 'Açık havada ve doğada' },
+    { value: 'specialized_venue', label: 'Özel salon veya atölyede' },
+    { value: 'any', label: 'Fark etmez, esneğim' },
+  ]),
+  step('quick', 'physicalIntensity', 'Nasıl bir fiziksel aktivite seviyesi arıyorsun?', [
+    { value: 'sedentary', label: 'Dingin / hareketsiz (masa başı)' },
+    { value: 'light', label: 'Hafif ve dengeli hareket' },
+    { value: 'active', label: 'Yüksek tempolu ve terleten aktivite' },
+    { value: 'flexible', label: 'Fark etmez, esneğim' },
+  ]),
+  step('quick', 'messTolerance', 'Dağınıklık ve temizlik toleransın nedir?', [
+    { value: 'clean', label: 'Sıfır dağınıklık, temiz kalsın' },
+    { value: 'moderate', label: 'Makul, kolay toplanabilir' },
+    { value: 'heavy', label: 'Dağınıklık sorun değil' },
+  ]),
+  step('quick', 'noiseTolerance', 'Ortamında ses düzeyi nasıl olmalı?', [
+    { value: 'silent', label: 'Çok sessiz olmalı' },
+    { value: 'moderate', label: 'Hafif ses sorun değil' },
+    { value: 'any', label: 'Fark etmez' },
+  ]),
+  // Balanced (+6 = 14)
+  step('balanced', 'sessionLength', 'Tek bir oturumda ne kadar zaman ayırmak istersin?', [
+    { value: 'micro', label: '15–30 dakikalık kısa seanslar' },
+    { value: 'deep', label: '1–2+ saatlik derinleşme seansları' },
+    { value: 'any', label: 'Fark etmez' },
+  ]),
+  step('balanced', 'firstWinSpeed', 'İlk somut sonucu ne kadar çabuk görmek istersin?', [
+    { value: 'immediate', label: 'İlk günden somut sonuç' },
+    { value: 'patient', label: 'Sabırlıyım, sürece yayılabilir' },
+    { value: 'any', label: 'Fark etmez' },
+  ]),
+  step('balanced', 'monthlyBudget', 'Başladıktan sonra aylık ne kadar sarf gideri kabul edersin?', [
+    { value: 'none', label: 'Sürekli gider istemiyorum (0 TL)' },
+    { value: 'up_to_200', label: 'Aylık 200 TL’ye kadar' },
+    { value: 'up_to_500', label: 'Aylık 500 TL’ye kadar' },
+    { value: 'any', label: 'Fark etmez' },
+  ]),
+  step('balanced', 'storageFootprint', 'Ekipman için evde ne kadar yer ayırabilirsin?', [
+    { value: 'pocket', label: 'Tek çekmece veya küçük çanta' },
+    { value: 'box', label: 'Orta boy bir kutu / raf' },
+    { value: 'dedicated', label: 'Geniş alan ayırabilirim' },
+  ]),
+  step('balanced', 'mentalState', 'Bu hobi sana en çok ne hissettirmeli?', [
+    { value: 'zen', label: 'Zihni boşaltma ve dinginlik' },
+    { value: 'challenge', label: 'Problem çözme ve meydan okuma' },
+    { value: 'creative_spark', label: 'Yaratıcı kıvılcım ve estetik ifade' },
+    { value: 'any', label: 'Fark etmez' },
+  ]),
+  step('balanced', 'socialStyle', 'Tek başına mı, başkalarıyla mı yapmayı seversin?', [
+    { value: 'solo', label: 'Tek başıma, kendi ritmimde' },
+    { value: 'social', label: 'Topluluk veya arkadaşlarla' },
+    { value: 'any', label: 'Fark etmez' },
+  ]),
+  // Detailed (+6 = 20)
+  step('detailed', 'portability', 'Hobini yanında taşımak ister misin?', [
+    { value: 'portable', label: 'Taşınabilir olsun (çanta/seyahat)' },
+    { value: 'fixed', label: 'Evde sabit yerde olabilir' },
+    { value: 'any', label: 'Fark etmez' },
+  ]),
+  step('detailed', 'outputType', 'Sonunda elinde ne kalmasını istersin?', [
+    { value: 'physical_object', label: 'Somut fiziksel bir eser' },
+    { value: 'digital_skill', label: 'Dijital ürün veya yeni beceri' },
+    { value: 'experience_curation', label: 'Deneyim, lezzet ve koleksiyon' },
+    { value: 'any', label: 'Fark etmez' },
+  ]),
+  step('detailed', 'structureStyle', 'Hangi çalışma tarzı sana daha rahat gelir?', [
+    { value: 'forgiving', label: 'Hata kaldıran ve serbest akış' },
+    { value: 'precise', label: 'Titiz, ölçülü ve kuralcı' },
+    { value: 'any', label: 'Fark etmez' },
+  ]),
+  step('detailed', 'sensoryPreference', 'Hangi duyunun çalışması seni daha çok çeker?', [
+    { value: 'tactile', label: 'Dokunsal ve el emeği' },
+    { value: 'gustatory', label: 'Tat ve koku' },
+    { value: 'visual', label: 'Görsel ve tasarımsal' },
+    { value: 'intellectual', label: 'Soyut mantık ve zeka' },
+    { value: 'any', label: 'Fark etmez' },
+  ]),
+  step('detailed', 'pacingStyle', 'Nasıl bir öğrenme ritmi seversin?', [
+    { value: 'repetitive_flow', label: 'Ritmik ve tekrara dayalı akış' },
+    { value: 'dynamic_variety', label: 'Her seansta yeni senaryo' },
+    { value: 'any', label: 'Fark etmez' },
+  ]),
+  step('detailed', 'priority', 'Senin için pazarlık dışı öncelik hangisi?', [
+    { value: 'interest', label: 'İlgi alanım ve motivasyonum' },
+    { value: 'budget', label: 'Bütçe sınırım' },
+    { value: 'no_screen', label: 'Sıfır ekran' },
+    { value: 'time', label: 'Zaman ve pratiklik' },
+    { value: 'location', label: 'Ortam / mekan' },
+    { value: 'calm', label: 'Sessizlik ve temizlik' },
+    { value: 'portability', label: 'Taşınabilirlik' },
+    { value: 'firstWin', label: 'Hızlı ilk sonuç' },
+  ]),
 ];
+const ITEMS_PER_PAGE = 18;
+let visibleCatalogLimit = ITEMS_PER_PAGE;
+const getActiveSteps = mode => ALL_WIZARD_STEPS.filter(s => modes.indexOf(s.mode) <= modes.indexOf(mode));
+const validMode = mode => modes.includes(mode) ? mode : 'quick';
+let selectedTestMode = validMode(read('mode', $$('.hero-mode-option.is-selected')[0]?.dataset.selectMode));
+let answers = read('answers', {});
+if (!answers || typeof answers !== 'object' || Array.isArray(answers)) answers = {};
+let draft = {};
+let wizardIndex = 0;
+let resultMode = null;
+let activePrefs = {};
+let results = null;
+let currentThresholdPercent;
+let catalogCategory = 'all';
+let recCategory = 'all';
+let currentHobby = null;
+let activeModal = null;
+let lastFocusedEl = null;
+let previousOverflow = '';
+const favorites = new Set(list(read('favorites', [])).map(String).filter(id => hobbiesById.has(id)));
 
-function getActiveSteps() {
-  return ALL_WIZARD_STEPS.filter(s => s.modes.includes(selectedTestMode));
+function modeNote(mode) {
+  const count = getActiveSteps(mode).length;
+  const summary = getTestModeSummary(mode, count);
+  const note = typeof summary === 'string' ? summary : summary?.description ?? summary?.note;
+  return `${modeName(mode)} · ${count} soru${note ? ` · ${note}` : ''}`;
 }
-
-// Puanlama motoruna yalnızca seçilen testte sorulan cevaplar gönderilir
-function getActivePreferences() {
-  const prefs = {};
-  getActiveSteps().forEach(s => {
-    prefs[s.key] = userAnswers[s.key];
-  });
-  return prefs;
+function selectMode(mode) {
+  selectedTestMode = validMode(mode);
+  save('mode', selectedTestMode);
+  for (const el of $$('.hero-mode-option[data-select-mode]')) {
+    const pressed = el.dataset.selectMode === selectedTestMode;
+    el.classList.toggle('is-selected', pressed);
+    el.setAttribute('aria-pressed', String(pressed));
+  }
+  text('hero-mode-note', modeNote(selectedTestMode));
 }
-
-// Elements
-const wizardModal = document.getElementById('wizard-modal');
-const openWizardBtn = document.getElementById('open-wizard-btn');
-const navWizardBtn = document.getElementById('nav-wizard-btn');
-const closeWizardBtn = document.getElementById('close-wizard-btn');
-const wizardStepLabel = document.getElementById('wizard-step-label');
-const wizardProgressBar = document.getElementById('wizard-progress-bar');
-const wizardStepContent = document.getElementById('wizard-step-content');
-const wizardPrevBtn = document.getElementById('wizard-prev-btn');
-const wizardNextBtn = document.getElementById('wizard-next-btn');
-
-const recommendationsSection = document.getElementById('recommendations-section');
-const topMatchesGrid = document.getElementById('top-matches-grid');
-const recCategoryFilterBar = document.getElementById('rec-category-filter-bar');
-const btnRecalculate = document.getElementById('btn-recalculate');
-const matchThresholdSlider = document.getElementById('match-threshold-slider');
-const sliderValDisplay = document.getElementById('slider-val-display');
-const recHeadingTitle = document.getElementById('rec-heading-title');
-
-let allScoredHobbies = [];
-let topRecommendedHobbies = [];
-let recActiveCategory = 'all';
-let currentThresholdPercent = 75;
-
-const hobbyGrid = document.getElementById('hobby-grid');
-const categoryFilterBar = document.getElementById('category-filter-bar');
-const hobbySearchInput = document.getElementById('hobby-search-input');
-const budgetFilterSelect = document.getElementById('budget-filter-select');
-const locationFilterSelect = document.getElementById('location-filter-select');
-
-const detailModal = document.getElementById('detail-modal');
-const closeDetailBtn = document.getElementById('close-detail-btn');
-const btnCloseDetailCta = document.getElementById('btn-close-detail-cta');
-const btnShareHobby = document.getElementById('btn-share-hobby');
-
-const methodologyModal = document.getElementById('methodology-modal');
-const btnMethodology = document.getElementById('btn-methodology');
-const closeMethodologyBtn = document.getElementById('close-methodology-btn');
-const btnCloseMethodology = document.getElementById('btn-close-methodology');
-
-let activeHobbyForModal = null;
-
-// ============================================================================
-// WIZARD LOGIC
-// ============================================================================
-function openWizard() {
-  currentStep = -1;
-  wizardModal.classList.remove('hidden');
-  renderWizardStep();
+function menu(open) {
+  $('mobile-menu-btn').setAttribute('aria-expanded', String(open));
+  $('nav-menu').classList.toggle('is-open', open);
 }
-
-function closeWizard() {
-  wizardModal.classList.add('hidden');
+function closeModal() {
+  if (!activeModal) return;
+  const modal = activeModal;
+  activeModal = null;
+  if (modal instanceof HTMLDialogElement && modal.open) modal.close();
+  modal.classList.remove('is-open', 'active', 'is-active');
+  show(modal, false);
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = previousOverflow;
+  if (lastFocusedEl?.isConnected) lastFocusedEl.focus({ preventScroll: true });
+  lastFocusedEl = null;
 }
-
-function renderSharpnessMeter(level) {
-  return `<span class="sharpness-meter" aria-label="Keskinlik ${level}/3">${[1, 2, 3]
-    .map(i => `<span class="sharpness-bar ${i <= level ? 'filled' : ''}"></span>`)
-    .join('')}</span>`;
+function openModal(id, focusId, opener) {
+  if (activeModal) closeModal();
+  lastFocusedEl = opener ?? document.activeElement;
+  menu(false);
+  activeModal = $(id);
+  previousOverflow = document.body.style.overflow;
+  document.body.style.overflow = 'hidden';
+  show(activeModal, true);
+  activeModal.classList.add('is-open', 'active', 'is-active');
+  activeModal.setAttribute('aria-hidden', 'false');
+  activeModal.setAttribute('aria-modal', 'true');
+  activeModal.setAttribute('role', 'dialog');
+  if (activeModal instanceof HTMLDialogElement && !activeModal.open) activeModal.showModal();
+  $(focusId).focus();
 }
-
-function renderModeSelection() {
-  wizardStepLabel.textContent = 'Test Türünü Seç';
-  wizardProgressBar.style.width = '0%';
-  wizardPrevBtn.disabled = true;
-  wizardNextBtn.textContent = 'Teste Başla →';
-
-  const cards = MODE_KEYS.map(key => {
-    const m = TEST_MODES[key];
-    const qCount = ALL_WIZARD_STEPS.filter(s => s.modes.includes(key)).length;
-    return `
-      <button type="button" class="test-mode-card ${selectedTestMode === key ? 'selected' : ''}" id="test-mode-${key}" data-mode="${key}">
-        <span class="test-mode-icon">${m.icon}</span>
-        <span class="test-mode-title">${m.title}</span>
-        <span class="test-mode-meta">${qCount} soru • ${m.duration}</span>
-        <span class="test-mode-desc">${m.desc}</span>
-        <span class="test-mode-sharpness">Keskinlik ${renderSharpnessMeter(m.sharpness)}</span>
-      </button>
-    `;
-  }).join('');
-
-  wizardStepContent.innerHTML = `
-    <h3 class="wizard-question-title">Nasıl bir test istersin?</h3>
-    <p class="wizard-question-desc">Soru sayısı arttıkça puanlama daha katı kalibre edilir: daha az ama daha isabetli hobi yüksek uyum alır.</p>
-    <div class="test-mode-grid">${cards}</div>
-  `;
-
-  const cardEls = wizardStepContent.querySelectorAll('.test-mode-card');
-  cardEls.forEach(el => {
-    el.addEventListener('click', () => {
-      cardEls.forEach(c => c.classList.remove('selected'));
-      el.classList.add('selected');
-      selectedTestMode = el.getAttribute('data-mode');
-    });
-    el.addEventListener('dblclick', handleWizardNext);
-  });
-}
-
-function renderWizardStep() {
-  if (currentStep < 0) {
-    renderModeSelection();
+function renderWizard() {
+  const steps = getActiveSteps(selectedTestMode);
+  const pickMode = wizardIndex < 0;
+  const current = steps[wizardIndex];
+  text('wizard-step-label', pickMode ? 'Test modunu seç' : `${modeName(selectedTestMode)} · ${wizardIndex + 1} / ${steps.length}`);
+  const percent = pickMode ? 0 : Math.round((wizardIndex + 1) * 100 / steps.length);
+  $('wizard-progress-bar').style.width = `${percent}%`;
+  $('wizard-progress-bar').setAttribute('aria-valuenow', String(percent));
+  $('wizard-prev-btn').disabled = pickMode;
+  text('wizard-prev-btn', wizardIndex === 0 ? 'Modu değiştir' : 'Geri');
+  text('wizard-next-btn', pickMode ? 'Teste başla' : wizardIndex === steps.length - 1 ? 'Önerilerimi gör' : 'Devam et');
+  if (pickMode) {
+    html('wizard-step-content', `<h2>Nasıl bir test istersin?</h2>${modes.map(mode =>
+      `<button type="button" class="wizard-option${mode === selectedTestMode ? ' is-selected' : ''}" data-wizard-mode="${mode}" aria-pressed="${mode === selectedTestMode}">${e(modeNote(mode))}</button>`).join('')}`);
     return;
   }
-
-  const steps = getActiveSteps();
-  const step = steps[currentStep];
-  const mode = TEST_MODES[selectedTestMode];
-  wizardStepLabel.textContent = `${mode.icon} ${mode.title} • Adım ${currentStep + 1} / ${steps.length}`;
-  const progressPercent = ((currentStep + 1) / steps.length) * 100;
-  wizardProgressBar.style.width = `${progressPercent}%`;
-
-  wizardPrevBtn.disabled = false;
-  wizardNextBtn.textContent = (currentStep === steps.length - 1) ? '🎯 Sonuçları Gör' : 'Devam Et →';
-
-  let html = `
-    <h3 class="wizard-question-title">${step.title}</h3>
-    <p class="wizard-question-desc">${step.description}</p>
-    <div class="wizard-options-grid">
-  `;
-
-  step.options.forEach(opt => {
-    const isSelected = userAnswers[step.key] === opt.value;
-    html += `
-      <div class="wizard-option-btn ${isSelected ? 'selected' : ''}" data-value="${opt.value}">
-        <span class="opt-icon">${opt.icon}</span>
-        <div class="opt-text-wrap">
-          <span class="opt-title">${opt.title}</span>
-          <span class="opt-sub">${opt.sub}</span>
-        </div>
-      </div>
-    `;
-  });
-
-  html += `</div>`;
-  wizardStepContent.innerHTML = html;
-
-  const optionElements = wizardStepContent.querySelectorAll('.wizard-option-btn');
-  optionElements.forEach(el => {
-    el.addEventListener('click', () => {
-      optionElements.forEach(o => o.classList.remove('selected'));
-      el.classList.add('selected');
-      userAnswers[step.key] = el.getAttribute('data-value');
-      setStorage(STORAGE_KEYS.ANSWERS, userAnswers);
-    });
-  });
+  const choices = current.choices;
+  html('wizard-step-content', `<h2>${e(current.title)}</h2>
+    <div class="wizard-options">${choices.map((choice, i) => {
+      const selected = draft[current.key] === choice.value;
+      return `<button type="button" class="wizard-option${selected ? ' is-selected' : ''}" data-choice="${i}" aria-pressed="${selected}">${e(choice.label)}</button>`;
+    }).join('')}</div>`);
 }
-
-function handleWizardNext() {
-  const steps = getActiveSteps();
-  if (currentStep < steps.length - 1) {
-    currentStep++;
-    renderWizardStep();
-  } else {
-    closeWizard();
-    finishWizardAndShowResults(false);
-  }
+function startWizard(mode = selectedTestMode) {
+  selectMode(mode);
+  draft = { ...answers };
+  wizardIndex = 0;
+  renderWizard();
+  openModal('wizard-modal', 'close-wizard-btn');
 }
-
-function handleWizardPrev() {
-  if (currentStep >= 0) {
-    currentStep--;
-    renderWizardStep();
-  }
-}
-
-function finishWizardAndShowResults(isSilentRestore = false) {
-  const savedQuiz = getStorage(STORAGE_KEYS.QUIZ_STATE, {});
-  if (isSilentRestore && savedQuiz.mode && MODE_KEYS.includes(savedQuiz.mode)) {
-    selectedTestMode = savedQuiz.mode;
-  }
-  allScoredHobbies = calculateHobbyScores(HOBBIES, getActivePreferences(), selectedTestMode);
-
-  if (isSilentRestore && savedQuiz.threshold) {
-    currentThresholdPercent = Number(savedQuiz.threshold) || 75;
-    recActiveCategory = savedQuiz.recActiveCategory || 'all';
-  } else if (!isSilentRestore) {
-    currentThresholdPercent = 75;
-    recActiveCategory = 'all';
-  }
-
-  if (matchThresholdSlider) {
-    matchThresholdSlider.value = currentThresholdPercent;
-  }
-
-  updateThresholdAndFilter(true);
-  recommendationsSection.classList.remove('hidden');
-
-  setStorage(STORAGE_KEYS.ANSWERS, userAnswers);
-  setStorage(STORAGE_KEYS.QUIZ_STATE, {
-    completed: true,
-    mode: selectedTestMode,
-    threshold: currentThresholdPercent,
-    recActiveCategory: recActiveCategory
-  });
-
-  if (!isSilentRestore) {
-    recommendationsSection.scrollIntoView({ behavior: 'smooth' });
-  }
-}
-
-function updateThresholdAndFilter(isInitial = false) {
-  if (allScoredHobbies.length === 0) return;
-
-  // Filter hobbies with at least currentThresholdPercent match
-  let matching = allScoredHobbies.filter(h => h.matchPercentage >= currentThresholdPercent);
-  const isFallback = matching.length === 0;
-
-  if (isFallback) {
-    matching = allScoredHobbies.slice(0, 3);
-  }
-
-  topRecommendedHobbies = matching.map((hobby, index) => ({
-    ...hobby,
-    recommendationRank: index + 1
-  }));
-
-  if (sliderValDisplay) {
-    sliderValDisplay.textContent = `%${currentThresholdPercent} ve Üzeri`;
-  }
-
-  if (recHeadingTitle) {
-    recHeadingTitle.textContent = isFallback 
-      ? `Bu Eşikte Hobi Bulunamadı (En Yakın ${topRecommendedHobbies.length} Hobi)`
-      : `Senin İçin %${currentThresholdPercent}+ Uyum Sağlayan ${topRecommendedHobbies.length} Hobi`;
-  }
-
-  const summaryText = document.getElementById('recommendation-summary-text');
-  if (summaryText) {
-    summaryText.textContent = isFallback
-      ? `%${currentThresholdPercent} ve üzerinde hobi bulunamadı. Slider çubuğunu sola kaydırarak eşiği esnetebilirsiniz.`
-      : `Belirttiğiniz kriterlere göre %${currentThresholdPercent} ve üzeri uyum sağlayan toplam ${topRecommendedHobbies.length} hobi listelenmiştir. Kategorilere göre filtreleyebilirsiniz.`;
-  }
-
-  updateRecModeBadge();
-  updateRecCategoryFilterPills();
-  renderTopMatches();
-
-  if (!isInitial) {
-    showToast(`%${currentThresholdPercent}+ uyum: ${topRecommendedHobbies.length} hobi listelendi`);
-  }
-}
-
-function updateRecModeBadge() {
-  const mode = TEST_MODES[selectedTestMode];
-  const badge = document.getElementById('rec-mode-badge');
-  if (badge) {
-    badge.innerHTML = `${mode.icon} ${mode.title} Sonuçları ${renderSharpnessMeter(mode.sharpness)}`;
-  }
-
-  const upgradeBtn = document.getElementById('btn-upgrade-test');
-  if (upgradeBtn) {
-    const nextMode = MODE_KEYS[MODE_KEYS.indexOf(selectedTestMode) + 1];
-    if (nextMode) {
-      upgradeBtn.style.display = '';
-      upgradeBtn.dataset.mode = nextMode;
-      upgradeBtn.textContent = `${TEST_MODES[nextMode].icon} Daha Keskin Sonuç: ${TEST_MODES[nextMode].title}`;
-    } else {
-      upgradeBtn.style.display = 'none';
-    }
-  }
-}
-
-function startTestInMode(mode) {
-  selectedTestMode = mode;
-  currentStep = 0;
-  wizardModal.classList.remove('hidden');
-  renderWizardStep();
-}
-
-function updateRecCategoryFilterPills() {
-  if (!recCategoryFilterBar) return;
-  const counts = {
-    all: topRecommendedHobbies.length,
-    craft_making: topRecommendedHobbies.filter(h => h.category === 'craft_making').length,
-    mental_focus: topRecommendedHobbies.filter(h => h.category === 'mental_focus').length,
-    physical_movement: topRecommendedHobbies.filter(h => h.category === 'physical_movement').length,
-    digital_creative: topRecommendedHobbies.filter(h => h.category === 'digital_creative').length,
-    collecting_curation: topRecommendedHobbies.filter(h => h.category === 'collecting_curation').length
-  };
-
-  recCategoryFilterBar.innerHTML = `
-    <button class="filter-pill ${recActiveCategory === 'all' ? 'active' : ''}" data-category="all">Tümü (${counts.all})</button>
-    ${counts.craft_making > 0 ? `<button class="filter-pill ${recActiveCategory === 'craft_making' ? 'active' : ''}" data-category="craft_making">🎨 El Sanatları (${counts.craft_making})</button>` : ''}
-    ${counts.mental_focus > 0 ? `<button class="filter-pill ${recActiveCategory === 'mental_focus' ? 'active' : ''}" data-category="mental_focus">🧠 Zihinsel Odak (${counts.mental_focus})</button>` : ''}
-    ${counts.physical_movement > 0 ? `<button class="filter-pill ${recActiveCategory === 'physical_movement' ? 'active' : ''}" data-category="physical_movement">🧗 Fiziksel Hareket (${counts.physical_movement})</button>` : ''}
-    ${counts.digital_creative > 0 ? `<button class="filter-pill ${recActiveCategory === 'digital_creative' ? 'active' : ''}" data-category="digital_creative">💻 Dijital & Maker (${counts.digital_creative})</button>` : ''}
-    ${counts.collecting_curation > 0 ? `<button class="filter-pill ${recActiveCategory === 'collecting_curation' ? 'active' : ''}" data-category="collecting_curation">☕ Kürasyon & Zevk (${counts.collecting_curation})</button>` : ''}
-  `;
-}
-
-function renderTopMatches() {
-  topMatchesGrid.innerHTML = '';
-  const filtered = recActiveCategory === 'all'
-    ? topRecommendedHobbies
-    : topRecommendedHobbies.filter(h => h.category === recActiveCategory);
-
-  if (filtered.length === 0) {
-    topMatchesGrid.innerHTML = `
-      <div style="grid-column: 1 / -1; text-align: center; padding: 36px; color: #555;">
-        <p style="font-size: 1.1rem; font-weight: 600;">Bu kategoride önerilen hobi bulunmuyor.</p>
-        <p style="font-size: 0.9rem;">Diğer kategorileri seçebilir veya filtreyi temizleyebilirsiniz.</p>
-      </div>
-    `;
-    return;
-  }
-
-  filtered.forEach(hobby => {
-    const card = document.createElement('div');
-    card.className = 'top-match-card';
-    const badgesHtml = (hobby.highlightBadges || [])
-      .slice(0, 2)
-      .map(b => `<span class="card-chip" style="background: #e8f3f3; color: #194648; border-color: #bee0e0;">${b}</span>`)
-      .join('');
-
-    const isFav = favoriteHobbyIds.has(hobby.id);
-
-    card.innerHTML = `
-      <div class="match-rank-tag">#${hobby.recommendationRank} Öneri</div>
-      <button class="card-fav-btn ${isFav ? 'active' : ''}" data-hobby-id="${hobby.id}" style="top: 14px; right: 90px;" aria-label="Favorilere ekle/çıkar" title="${isFav ? 'Favorilerden çıkar' : 'Favorilere ekle'}">
-        ${isFav ? '❤️' : '🤍'}
-      </button>
-      <div class="match-score-badge">%${hobby.matchPercentage} Uyum</div>
-      <img src="${hobby.imageUrl}" alt="${hobby.name}" class="top-match-image" loading="lazy" />
-      <div class="top-match-body">
-        <span class="detail-category-badge" style="margin-bottom: 8px;">${hobby.categoryNameTr}</span>
-        <h3 class="top-match-title">${hobby.name}</h3>
-        ${badgesHtml ? `<div class="card-badge-chips-row" style="margin-bottom: 8px;">${badgesHtml}</div>` : ''}
-        <p style="font-size: 0.88rem; color: #3c4849; margin-bottom: 8px; line-height: 1.45;">${hobby.shortDescription}</p>
-        
-        <div class="top-match-reasons">
-          <strong>Neden Senin İçin Uygun?</strong>
-          <ul>
-            ${hobby.reasons.map(r => `<li>${r}</li>`).join('')}
-          </ul>
-        </div>
-
-        <div class="top-match-footer">
-          <div>
-            <div style="font-size: 0.75rem; color: #888;">MİNİMUM BAŞLANGIÇ</div>
-            <strong style="color: #2d6a6d;">${hobby.budget.initial_setup_min === 0 ? 'ÜCRETSİZ' : hobby.budget.initial_setup_min + ' TL'}</strong>
-          </div>
-          <button class="primary-btn view-detail-trigger" style="padding: 8px 18px; font-size: 0.85rem;">İncele & Başla →</button>
-        </div>
-      </div>
-    `;
-
-    const favBtn = card.querySelector('.card-fav-btn');
-    if (favBtn) {
-      favBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        toggleFavoriteHobby(hobby.id, e);
-      });
-    }
-
-    card.addEventListener('click', () => openHobbyDetail(hobby));
-    topMatchesGrid.appendChild(card);
-  });
-}
-
-// ============================================================================
-// HOBBY CATALOG GRID & DYNAMIC COUNTS
-// ============================================================================
-function updateCategoryFilterPills() {
-  const favCount = favoriteHobbyIds.size;
-  const counts = {
-    all: HOBBIES.length,
-    craft_making: HOBBIES.filter(h => h.category === 'craft_making').length,
-    mental_focus: HOBBIES.filter(h => h.category === 'mental_focus').length,
-    physical_movement: HOBBIES.filter(h => h.category === 'physical_movement').length,
-    digital_creative: HOBBIES.filter(h => h.category === 'digital_creative').length,
-    collecting_curation: HOBBIES.filter(h => h.category === 'collecting_curation').length
-  };
-
-  categoryFilterBar.innerHTML = `
-    <button class="filter-pill ${currentFilteredCategory === 'all' ? 'active' : ''}" data-category="all">Tümü (${counts.all})</button>
-    ${favCount > 0 ? `<button class="filter-pill ${currentFilteredCategory === 'favorites' ? 'active' : ''}" data-category="favorites" style="border-color: #f7a8a8; color: ${currentFilteredCategory === 'favorites' ? '#ffffff' : '#c92a2a'}; background: ${currentFilteredCategory === 'favorites' ? '#d94b4b' : '#fff5f5'};">❤️ Favorilerim (${favCount})</button>` : ''}
-    <button class="filter-pill ${currentFilteredCategory === 'craft_making' ? 'active' : ''}" data-category="craft_making">🎨 El Sanatları (${counts.craft_making})</button>
-    <button class="filter-pill ${currentFilteredCategory === 'mental_focus' ? 'active' : ''}" data-category="mental_focus">🧠 Zihinsel Odak (${counts.mental_focus})</button>
-    <button class="filter-pill ${currentFilteredCategory === 'physical_movement' ? 'active' : ''}" data-category="physical_movement">🧗 Fiziksel Hareket (${counts.physical_movement})</button>
-    <button class="filter-pill ${currentFilteredCategory === 'digital_creative' ? 'active' : ''}" data-category="digital_creative">💻 Dijital & Maker (${counts.digital_creative})</button>
-    <button class="filter-pill ${currentFilteredCategory === 'collecting_curation' ? 'active' : ''}" data-category="collecting_curation">☕ Kürasyon & Zevk (${counts.collecting_curation})</button>
-  `;
+function finishWizard() {
+  answers = { ...draft };
+  save('answers', answers);
+  resultMode = selectedTestMode;
+  activePrefs = Object.fromEntries(getActiveSteps(resultMode)
+    .filter(s => answers[s.key] !== undefined)
+    .map(s => [s.key, answers[s.key]]));
+  recCategory = 'all';
+  closeModal();
+  evaluate();
+  $('recommendations-section').scrollIntoView({ block: 'start' });
 }
 
 function getFilteredHobbies() {
-  return HOBBIES.filter(hobby => {
-    if (currentFilteredCategory === 'favorites') {
-      if (!favoriteHobbyIds.has(hobby.id)) return false;
-    } else if (currentFilteredCategory !== 'all' && hobby.category !== currentFilteredCategory) {
-      return false;
-    }
-
-    if (activeBudgetFilter !== 'all') {
-      if (activeBudgetFilter === 'free' && hobby.budget.tier !== 'free') return false;
-      if (activeBudgetFilter === 'low' && hobby.budget.initial_setup_min > 800) return false;
-      if (activeBudgetFilter === 'medium' && (hobby.budget.initial_setup_min <= 800 || hobby.budget.initial_setup_min > 2000)) return false;
-    }
-
-    if (activeLocationFilter !== 'all' && hobby.environment.location !== activeLocationFilter) {
-      return false;
-    }
-
-    if (activeSearchQuery.trim()) {
-      const q = activeSearchQuery.toLowerCase();
-      const matchName = hobby.name.toLowerCase().includes(q);
-      const matchDesc = hobby.shortDescription.toLowerCase().includes(q);
-      const matchTags = hobby.tags.some(t => t.toLowerCase().includes(q));
-      if (!matchName && !matchDesc && !matchTags) return false;
-    }
-
-    return true;
+  const query = tr($('hobby-search-input').value);
+  const budget = $('budget-filter-select').value;
+  const location = $('location-filter-select').value;
+  return HOBBIES.filter(h => {
+    if (catalogCategory === 'favorites' && !favorites.has(String(h.id))) return false;
+    if (!['all', 'favorites'].includes(catalogCategory) && String(h.category) !== catalogCategory) return false;
+    const tier = getBudgetTier(h.budget.initial_setup_min);
+    if (budget !== 'all' && String(tier?.id ?? tier?.key ?? tier) !== budget) return false;
+    if (location !== 'all' && !list(h.environment.location).map(String).includes(location)) return false;
+    return !query || tr([h.name, h.shortDescription, categoryName(h), ...list(h.tags),
+      ...list(h.starter_kit).map(k => k.item), ...list(h.first_try_guide?.materials_needed)].join(' ')).includes(query);
   });
 }
-
-function renderCatalogGrid() {
-  const fullList = getFilteredHobbies();
-  const visibleList = fullList.slice(0, currentVisibleLimit);
-  hobbyGrid.innerHTML = '';
-
-  if (fullList.length === 0) {
-    hobbyGrid.innerHTML = `
-      <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: #888;">
-        <p style="font-size: 1.2rem; font-weight: 600;">Eşleşen hobi bulunamadı.</p>
-        <p style="font-size: 0.9rem;">Filtreleri sıfırlayarak tekrar deneyebilirsiniz.</p>
-      </div>
-    `;
-    removeLoadMoreButton();
-    return;
-  }
-
-  visibleList.forEach(hobby => {
-    const card = document.createElement('div');
-    card.className = 'hobby-wireframe-card';
-    card.id = `hobby-card-${hobby.id}`;
-
-    const locationLabels = {
-      indoor_desk: 'Masa Başı',
-      indoor_room: 'Ev / Oda',
-      outdoor: 'Açık Hava',
-      specialized_venue: 'Özel Mekan'
-    };
-
-    const costLabel = hobby.budget.initial_setup_min === 0 
-      ? 'Ücretsiz' 
-      : `${hobby.budget.initial_setup_min} TL`;
-
-    const badgesHtml = (hobby.highlightBadges || [])
-      .slice(0, 2)
-      .map(b => `<span class="card-chip">${b}</span>`)
-      .join('');
-
-    const isFav = favoriteHobbyIds.has(hobby.id);
-
-    card.innerHTML = `
-      <!-- Top Half: "Hobi Resmi" -->
-      <div class="card-top-half">
-        <img src="${hobby.imageUrl}" alt="${hobby.name}" class="card-top-image" loading="lazy" />
-        <div class="card-image-gradient"></div>
-        <span class="card-category-tag">${hobby.categoryNameTr}</span>
-        <button class="card-fav-btn ${isFav ? 'active' : ''}" data-hobby-id="${hobby.id}" aria-label="Favorilere ekle/çıkar" title="${isFav ? 'Favorilerden çıkar' : 'Favorilere ekle'}">
-          ${isFav ? '❤️' : '🤍'}
-        </button>
-        <span class="card-budget-badge">${costLabel}</span>
-      </div>
-
-      <!-- Bottom Half: "Hobi Detayları" (Mint / Teal) -->
-      <div class="card-bottom-half">
-        <h4 class="card-title">${hobby.name}</h4>
-        
-        ${badgesHtml ? `<div class="card-badge-chips-row">${badgesHtml}</div>` : ''}
-
-        <p class="card-snippet">${hobby.shortDescription}</p>
-
-        <div class="card-specs-row">
-          <span>⏱️ ${hobby.time_commitment.min_hours_weekly} sa/hf</span>
-          <span>📍 ${locationLabels[hobby.environment.location] || 'Ev'}</span>
-          <span>⚡ ${hobby.first_action.duration_minutes} dk</span>
-        </div>
-
-        <div class="card-btn-action">
-          İncele & Başla <span>→</span>
-        </div>
-      </div>
-    `;
-
-    const favBtn = card.querySelector('.card-fav-btn');
-    if (favBtn) {
-      favBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        toggleFavoriteHobby(hobby.id, e);
-      });
-    }
-
-    card.addEventListener('click', () => openHobbyDetail(hobby));
-    hobbyGrid.appendChild(card);
-  });
-
-  renderLoadMoreButton(fullList.length);
+function chip(id, name, count, current) {
+  return `<button type="button" class="filter-chip${id === current ? ' is-selected active' : ''}" data-category="${e(id)}" aria-pressed="${id === current}">${e(name)} (${e(count)})</button>`;
 }
-
-function renderLoadMoreButton(totalItems) {
-  removeLoadMoreButton();
-
-  if (currentVisibleLimit < totalItems) {
-    const container = document.createElement('div');
-    container.id = 'load-more-container';
-    container.style.textAlign = 'center';
-    container.style.marginTop = '28px';
-    container.style.width = '100%';
-
-    const remaining = totalItems - currentVisibleLimit;
-    const nextAmount = Math.min(ITEMS_PER_PAGE, remaining);
-
-    container.innerHTML = `
-      <button class="secondary-btn" id="btn-load-more" style="padding: 14px 32px; font-weight: 700; font-size: 1rem; border: 2px solid #7cb9b9; background: #ffffff;">
-        Daha Fazla Hobi Yükle (+${nextAmount}) • Kalan: ${remaining}
-      </button>
-      <div style="font-size: 0.85rem; color: #777; margin-top: 8px;">
-        Toplam ${totalItems} hobiden ${Math.min(currentVisibleLimit, totalItems)} tanesi görüntüleniyor
-      </div>
-    `;
-
-    hobbyGrid.parentNode.appendChild(container);
-
-    document.getElementById('btn-load-more').addEventListener('click', () => {
-      currentVisibleLimit += ITEMS_PER_PAGE;
-      renderCatalogGrid();
+function filterBar(id, items, current, withFavorites = false) {
+  html(id, chip('all', 'Tümü', items.length, current) + categoryList.map(([key, item]) =>
+    chip(String(key), label(item, key), items.filter(h => String(h.category) === String(key)).length, current)).join('') +
+    (withFavorites && favorites.size ? chip('favorites', 'Favorilerim', favorites.size, current) : ''));
+}
+function fallback(h) {
+  const category = getCategory(h.category);
+  const color = category?.accentColor || category?.color;
+  const style = typeof color === 'string' && CSS.supports('background-color', color)
+    && !/[;"'<>]/.test(color) ? ` style="background-color:${e(color)}"` : '';
+  return `<div class="img-fallback"${style} aria-hidden="true">${icon(category?.icon ?? 'palette', 40)}</div>`;
+}
+const warnings = h => distinct([...list(h.hardViolations), ...list(h.caveats),
+  ...(h.isCoreMotivationMismatch ? ['Ana motivasyonunla uyumu sınırlı.'] : [])]);
+function card(h, rank, alternative = false) {
+  const recommended = rank != null;
+  const fav = favorites.has(String(h.id));
+  const src = safeUrl(h.imageUrl, true);
+  const notes = warnings(h);
+  return `<article class="hobby-card${recommended ? ' top-match-card' : ''}${alternative ? ' is-alternative' : ''}" data-hobby="${e(h.id)}" style="display:flex;flex-direction:column;height:100%">
+    <div class="card-media">${src ? `<img src="${e(src)}" alt="${e(h.imageAlt || h.name)}" loading="lazy" width="800" height="500">` : fallback(h)}
+      ${recommended ? `<span class="card-rank-badge">#${rank}</span>` : ''}
+      <button type="button" class="card-fav-btn" aria-label="${e(h.name)} için favori seçimini değiştir" aria-pressed="${fav}">${icon('heart')}</button></div>
+    <div class="card-body" style="display:flex;flex-direction:column;flex:1">
+      <div class="card-meta-top"><span class="category-badge">${e(categoryName(h))}</span>
+      ${recommended ? `<span class="match-score-pill">%${e(number(h.matchPercentage))} uyum</span>` : ''}</div>
+      <h3 class="card-title">${e(h.name)}</h3><p class="card-snippet">${e(h.shortDescription)}</p>
+      ${alternative ? '<strong class="alternative-badge">Alternatif</strong>' : ''}
+      ${recommended ? `<div class="card-reasons"><strong>Neden sana uygun?</strong>${h.reasons?.length ? bullets(h.reasons.slice(0, 3)) : '<p>Belirgin bir uyum gerekçesi bulunamadı.</p>'}</div>` : ''}
+      ${recommended && notes.length ? `<p class="card-caveat">${e(notes[0])}</p>` : ''}
+      <div class="card-specs"><span>${e(formatTL(h.budget.initial_setup_min))}</span> <span>${e(h.time_commitment.min_hours_weekly)} sa/hf</span> <span>${e(locationName(h))}</span></div>
+      <div class="card-footer" style="margin-top:auto"><button type="button" class="card-detail-btn" aria-label="${e(h.name)} için detayları incele">Detayları incele</button></div>
+    </div></article>`;
+}
+function renderCatalog() {
+  if (catalogCategory === 'favorites' && !favorites.size) catalogCategory = 'all';
+  filterBar('category-filter-bar', HOBBIES, catalogCategory, true);
+  const items = getFilteredHobbies();
+  const visible = items.slice(0, visibleCatalogLimit);
+  html('hobby-grid', items.length ? visible.map(h => card(h)).join('') : '<p class="empty-state">Bu filtrelerle eşleşen hobi bulunamadı.</p>');
+  $('load-more-container')?.remove();
+  if (visibleCatalogLimit < items.length) {
+    const remaining = items.length - visibleCatalogLimit;
+    const nextBatch = Math.min(ITEMS_PER_PAGE, remaining);
+    const wrap = document.createElement('div');
+    wrap.id = 'load-more-container';
+    wrap.className = 'load-more-wrap';
+    wrap.innerHTML = `<button type="button" id="btn-load-more" class="secondary-btn">Daha fazla hobi yükle (+${nextBatch}) · Kalan: ${remaining}</button><p class="fine-print">Toplam ${items.length} hobiden ${visible.length} tanesi gösteriliyor.</p>`;
+    $('hobby-grid').insertAdjacentElement('afterend', wrap);
+    wrap.querySelector('#btn-load-more').addEventListener('click', () => {
+      visibleCatalogLimit += ITEMS_PER_PAGE;
+      renderCatalog();
     });
   }
 }
-
-function removeLoadMoreButton() {
-  const existing = document.getElementById('load-more-container');
-  if (existing) existing.remove();
+function renderRecommendations() {
+  show($('recommendations-section'), !!results);
+  if (!results) return;
+  const { primaryMatches, alternativeMatches, excludedCount, activeCriteriaCount } = results;
+  const visible = h => recCategory === 'all' || String(h.category) === recCategory;
+  const primary = primaryMatches.filter(visible);
+  const alternatives = alternativeMatches.filter(visible);
+  text('rec-mode-badge', modeName(resultMode));
+  text('rec-heading-title', 'Sana uygun hobiler');
+  text('recommendation-summary-text', `${activeCriteriaCount} etkin kriterine göre ${primaryMatches.length} ana eşleşme ve ${alternativeMatches.length} alternatif var. ${excludedCount} hobi dışarıda kaldı.`);
+  filterBar('rec-category-filter-bar', [...primaryMatches, ...alternativeMatches], recCategory);
+  text('primary-group-count', primary.length);
+  html('top-matches-grid', primary.length ? primary.map((h, i) => card(h, i + 1)).join('') :
+    `<div class="empty-state"><p>${primaryMatches.length ? 'Bu kategoride ana eşleşme bulunamadı.' : 'Bu eşikte tüm kısıtlarını karşılayan hobi bulunamadı'}</p><button type="button" data-revise>Kriterlerini güncelle</button></div>`);
+  show($('alternative-matches-section'), alternatives.length > 0);
+  html('alternative-matches-grid', alternatives.map((h, i) => card(h, i + 1, true)).join(''));
+  show($('btn-upgrade-test'), resultMode !== modes.at(-1));
 }
-
-// ============================================================================
-// HOBBY DETAIL MODAL
-// ============================================================================
-function openHobbyDetail(hobby) {
-  activeHobbyForModal = hobby;
-
-  const banner = document.getElementById('detail-hero-banner');
-  banner.style.backgroundImage = `url('${hobby.imageUrl}')`;
-
-  document.getElementById('modal-category-badge').textContent = hobby.categoryNameTr;
-  document.getElementById('modal-title').textContent = hobby.name;
-  document.getElementById('modal-tagline').textContent = hobby.shortDescription;
-
-  // Metrics
-  document.getElementById('modal-time-val').textContent = `${hobby.time_commitment.min_hours_weekly} sa/hf`;
-  document.getElementById('modal-budget-val').textContent = hobby.budget.initial_setup_min === 0 
-    ? '0 TL (Ücretsiz)' 
-    : `${hobby.budget.initial_setup_min} TL`;
-
-  const winLabels = {
-    immediate_day1: '1. Günde',
-    short_1_week: '1 Haftada',
-    medium_1_month: '1 Ayda',
-    steep_3_months_plus: '3+ Ayda'
+function evaluate() {
+  results = evaluateHobbyRecommendations(HOBBIES, activePrefs, resultMode, { threshold: currentThresholdPercent });
+  renderRecommendations();
+}
+function toggleFavorite(id) {
+  if (favorites.has(id)) favorites.delete(id);
+  else favorites.add(id);
+  save('favorites', [...favorites]);
+  const trigger = document.activeElement;
+  const article = trigger?.closest('.hobby-card');
+  const grid = article?.parentElement;
+  const restore = article && activeModal ? lastFocusedEl : null;
+  renderCatalog();
+  renderRecommendations();
+  const findButton = (parent, cls) => [...(parent?.querySelectorAll('.hobby-card') ?? [])]
+    .find(el => el.dataset.hobby === id)?.querySelector(cls);
+  if (article) (findButton(grid, '.card-fav-btn') ?? $('hobby-search-input')).focus();
+  if (restore) lastFocusedEl = findButton(grid, '.card-detail-btn') ?? $('hobby-search-input');
+  if (currentHobby && activeModal === $('detail-modal')) updateDetailFavorite();
+}
+function updateDetailFavorite() {
+  const pressed = favorites.has(String(currentHobby.id));
+  $('modal-fav-btn').setAttribute('aria-pressed', String(pressed));
+  html('modal-fav-btn', `${icon('heart')} ${pressed ? 'Favorilerimden çıkar' : 'Favorilerime ekle'}`);
+}
+const mandatoryCost = h => list(h.starter_kit).reduce((sum, k) => sum + (k.is_mandatory ? Number(k.approx_cost) || 0 : 0), 0);
+function firstTry(h) {
+  const g = h.first_try_guide;
+  return section(g.task_title, row('Ayıracağın süre', `${g.duration_minutes} dakika`) +
+    section('İhtiyacın olan malzemeler', bullets(g.materials_needed)) +
+    row('Evdeki ücretsiz alternatif', g.home_alternative) + section('Adımlar', bullets(g.steps, 'ol')) +
+    row('Başarı ölçütün', g.success_criterion) + row('Beklenen sonuç', g.expected_outcome) +
+    (g.safety_note ? `<aside class="safety-note"><strong>Güvenliğin için</strong><p>${e(g.safety_note)}</p></aside>` : ''));
+}
+function plan(h) {
+  const days = list(h.seven_day_plan);
+  const total = days.reduce((sum, day) => sum + Number(day.duration_minutes || 0), 0);
+  return row('Haftalık toplam', `${number(total)} dakika (${number(total / 60)} saat)`) +
+    days.map(d => `<article class="plan-day"><h3>${e(d.day)}. gün · ${e(d.title)}</h3>${row('Amacın', d.goal)}${row('Süre', `${d.duration_minutes} dakika`)}<p>${e(d.activity)}</p></article>`).join('');
+}
+function materials(h) {
+  const group = required => {
+    const items = list(h.starter_kit).filter(k => Boolean(k.is_mandatory) === required);
+    return section(required ? 'Zorunlu malzemeler' : 'İsteğe bağlı malzemeler', items.length ?
+      `<ul>${items.map(k => `<li>${e(k.item)} · ${e(formatTL(k.approx_cost))}${k.note ? `<p>${e(k.note)}</p>` : ''}</li>`).join('')}</ul>` : '<p>Bu grupta malzeme yok.</p>');
   };
-  document.getElementById('modal-win-val').textContent = winLabels[hobby.time_commitment.learning_curve_to_first_win] || '1 Günde';
-
-  const locationLabels = {
-    indoor_desk: 'Masa Başı',
-    indoor_room: 'Ev / Oda',
-    outdoor: 'Açık Hava',
-    specialized_venue: 'Özel Mekan'
+  return group(true) + group(false) + row('Minimum zorunlu başlangıç', formatTL(mandatoryCost(h))) +
+    row('Aylık tahmini tekrarlayan gider', formatTL(h.budget.monthly_recurring_min)) +
+    `<p>${e(APP_META.priceDisclaimer)}</p>` + row('Son kontrol', h.budget.price_verified_at || 'Tarih belirtilmedi');
+}
+function resources(h) {
+  return section('Öğrenme kaynakları', `<ul>${list(h.learning_resources).map(r => {
+    const url = safeUrl(r.url);
+    const language = /^(tr|türk)/i.test(r.language) ? 'TR' : /^(en|ing)/i.test(r.language) ? 'EN' : r.language;
+    return `<li>${url ? `<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(r.title)}</a>` : e(r.title)}
+      <span>${e(language)}</span> <span>${e(r.is_search ? 'YouTube araması' : r.type)}</span>
+      ${r.verified === false ? '<small>Bağlantı doğrulanmadı</small>' : ''}</li>`;
+  }).join('')}</ul>`) + section('Sık yapılan hatalar', bullets(h.common_mistakes)) +
+    section('Devam etmek zorlaştığında', list(h.quit_reasons).map(q =>
+      `<details><summary>${e(q.reason)}</summary><p>${e(q.solution)}</p></details>`).join(''));
+}
+function matchPanel(h) {
+  const details = [...list(h.criterionDetails)].sort((a, b) => b.contributionPercent - a.contributionPercent);
+  return `<h3>%${e(number(h.matchPercentage))} uyum</h3>` + section('Neden sana uygun?', bullets(h.reasons)) +
+    section('Dikkat etmen gerekenler', warnings(h).length ? bullets(warnings(h)) : '<p>Ek bir uyarı yok.</p>') +
+    `<details><summary>Kriterlerin katkısını incele</summary><ul>${details.map(d => {
+      const contribution = Number(d.contributionPercent) || 0;
+      return `<li><strong>${e(d.label)}</strong> · %${e(number(contribution))}
+        <progress max="100" value="${Math.max(0, Math.min(100, contribution))}" aria-label="${e(d.label)}"></progress>
+        ${row('Tercihin', d.userChoiceLabel)}${row('Hobinin özelliği', d.hobbyFact)}
+        <p>${e(d.reason)}</p>${d.caveat ? `<p class="card-caveat">${e(d.caveat)}</p>` : ''}</li>`;
+    }).join('')}</ul></details>`;
+}
+function selectTab(key, focus = false) {
+  for (const tab of $$('.detail-tab[data-detail-tab]')) {
+    const selected = tab.dataset.detailTab === key;
+    const panelId = `detail-tab-${tab.dataset.detailTab}`;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-selected', String(selected));
+    tab.setAttribute('aria-controls', panelId);
+    tab.tabIndex = selected ? 0 : -1;
+    tab.classList.toggle('is-active', selected);
+    tab.classList.toggle('active', selected);
+    $(panelId).setAttribute('role', 'tabpanel');
+    show($(panelId), selected);
+    if (selected && focus) tab.focus();
+  }
+}
+function openDetail(h, scored, opener) {
+  currentHobby = h;
+  const img = $('modal-hero-img');
+  $('detail-hero-banner').querySelector('.img-fallback')?.remove();
+  const displayFallback = () => {
+    img.hidden = true;
+    if (!$('detail-hero-banner').querySelector('.img-fallback')) img.insertAdjacentHTML('afterend', fallback(h));
   };
-  document.getElementById('modal-env-val').textContent = locationLabels[hobby.environment.location] || 'Masa Başı';
-
-  // First Action
-  document.getElementById('modal-first-action-time').textContent = `⏱️ ${hobby.first_action.duration_minutes} Dakika Mikro-Eylem`;
-  document.getElementById('modal-first-action-desc').textContent = hobby.first_action.description;
-
-  // Starter Kit
-  const kitList = document.getElementById('modal-starter-kit-list');
-  kitList.innerHTML = '';
-  let mandatoryTotal = 0;
-
-  hobby.starter_kit.forEach(item => {
-    if (item.is_mandatory) {
-      mandatoryTotal += item.approx_cost;
-    }
-    const row = document.createElement('div');
-    row.className = 'kit-item-row';
-    row.innerHTML = `
-      <div class="kit-item-left">
-        <span class="kit-mandatory-tag ${item.is_mandatory ? 'tag-mandatory' : 'tag-optional'}">
-          ${item.is_mandatory ? 'Zorunlu' : 'Opsiyonel'}
-        </span>
-        <span style="font-size: 0.9rem; font-weight: 600;">${item.item}</span>
+  img.onerror = displayFallback;
+  img.hidden = false;
+  img.alt = h.imageAlt || h.name;
+  const src = safeUrl(h.imageUrl, true);
+  if (src) img.src = src;
+  else { img.removeAttribute('src'); displayFallback(); }
+  text('modal-category-badge', categoryName(h));
+  text('modal-difficulty-badge', label(lookup(DIFFICULTY_LABELS, h.difficulty), h.difficulty));
+  text('modal-title', h.name);
+  text('modal-tagline', h.shortDescription);
+  text('modal-time-val', `${h.time_commitment.min_hours_weekly} sa/hf`);
+  text('modal-first-try-val', `${h.first_try_guide.duration_minutes} dakika`);
+  text('modal-budget-val', formatTL(h.budget.initial_setup_min));
+  text('modal-env-val', locationName(h));
+  show($('modal-match-panel'), !!scored);
+  html('modal-match-panel', scored ? matchPanel(scored) : '');
+  html('detail-tab-first-try', firstTry(h));
+  html('detail-tab-plan', plan(h));
+  html('detail-tab-materials', materials(h));
+  html('detail-tab-resources', resources(h));
+  selectTab('first-try');
+  updateDetailFavorite();
+  text('btn-share-hobby', 'Planı kopyala');
+  openModal('detail-modal', 'close-detail-btn', opener);
+}
+async function copyCurrentHobbyPlan() {
+  const h = currentHobby;
+  if (!h) return;
+  const g = h.first_try_guide;
+  const value = [h.name, `${g.task_title} · ${g.duration_minutes} dakika`,
+    ...list(g.steps).map((s, i) => `${i + 1}. ${s}`),
+    `Minimum zorunlu başlangıç: ${formatTL(mandatoryCost(h))}`,
+    ...list(h.quit_reasons).map(q => `${q.reason}\n${q.solution}`)].join('\n\n');
+  let copied = false;
+  try { await navigator.clipboard.writeText(value); copied = true; }
+  catch {
+    const field = document.createElement('textarea');
+    field.value = value;
+    $('detail-modal').append(field);
+    field.select();
+    try { copied = document.execCommand('copy'); } catch { /* Elle kopyalama desteklenir. */ }
+    if (!copied) {
+      field.setAttribute('aria-label', 'Kopyalayacağın plan');
+      field.readOnly = true;
+      field.dataset.copyPlan = '';
+      field.focus();
+      field.select();
+    } else { field.remove(); $('btn-share-hobby').focus(); }
+  }
+  if (currentHobby === h) text('btn-share-hobby', copied ? 'Plan kopyalandı' : 'Seçili planı kopyalayabilirsin');
+}
+function simulator() {
+  const input = $('screentime-slider');
+  const daily = Number(input.value);
+  const s = calculateTimeSimulator(daily);
+  const hoursFmt = s.yearlyHoursFormatted ?? number(s.yearlyHours);
+  const daysFmt = s.yearlyDaysFormatted ?? number(s.yearlyDays);
+  text('st-hours-display', number(s.dailyHours ?? daily));
+  text('st-yearly-hours', `${hoursFmt} saat / yıl`);
+  text('st-yearly-days', `≈ ${daysFmt} tam gün kesintisiz ekran`);
+  text('st-awake-percent', `%${number(s.awakePercent)}`);
+  text('st-achieve-hours-highlight', `${hoursFmt} saat / yıl`);
+  text('st-awake-note', TIME_SIMULATOR_CONFIG.awakeAssumption);
+  text('st-simulator-disclaimer', s.disclaimer ?? TIME_SIMULATOR_CONFIG.disclaimer);
+  html('st-scenarios-grid', (s.scenarios ?? []).map(item =>
+    `<article class="scenario-card">
+      <div class="scenario-card-head">
+        <span class="scenario-icon" aria-hidden="true">${icon(item.icon, 20)}</span>
+        <h4>${e(item.label)}</h4>
       </div>
-      <span class="kit-item-cost">${item.approx_cost === 0 ? 'Ücretsiz' : item.approx_cost + ' TL'}</span>
-    `;
-    kitList.appendChild(row);
-  });
-
-  document.getElementById('modal-starter-total').textContent = mandatoryTotal === 0 ? '0 TL (Maliyetsiz)' : `${mandatoryTotal} TL`;
-
-  // Friction Points
-  const frictionList = document.getElementById('modal-friction-list');
-  frictionList.innerHTML = '';
-  hobby.friction_points.forEach(point => {
-    const li = document.createElement('li');
-    li.textContent = point;
-    frictionList.appendChild(li);
-  });
-
-  updateModalFavBtn(hobby.id);
-  detailModal.classList.remove('hidden');
+      <p>${e(item.cadence)}</p>
+      <strong>${e(item.valueText)} ${e(item.unitText)}</strong>
+      <small>${e(number(item.yearlyHoursUsed))} saat/yıl · Ekran sürenin %${e(number(item.screenSharePercent))}’i · ${e(item.assumption)}</small>
+    </article>`).join(''));
+  save('dailyHours', daily);
 }
-
-function closeHobbyDetail() {
-  detailModal.classList.add('hidden');
-}
-
-// ============================================================================
-// FAVORITES & STORAGE CONTROLS (HER CİHAZA ÖZEL)
-// ============================================================================
-function toggleFavoriteHobby(hobbyId, e) {
-  if (e) e.stopPropagation();
-  if (favoriteHobbyIds.has(hobbyId)) {
-    favoriteHobbyIds.delete(hobbyId);
-    showToast('Favorilerden çıkarıldı');
-  } else {
-    favoriteHobbyIds.add(hobbyId);
-    showToast('Favorilere eklendi ❤️');
-  }
-  setStorage(STORAGE_KEYS.FAVORITES, Array.from(favoriteHobbyIds));
-  updateCategoryFilterPills();
-  renderCatalogGrid();
-  renderTopMatches();
-  updateModalFavBtn(hobbyId);
-}
-
-function updateModalFavBtn(hobbyId) {
-  const modalFavBtn = document.getElementById('modal-fav-btn');
-  if (!modalFavBtn) return;
-  const isFav = favoriteHobbyIds.has(hobbyId);
-  modalFavBtn.innerHTML = isFav ? '❤️ Favorilerimden Çıkar' : '🤍 Favorilere Ekle';
-  modalFavBtn.classList.toggle('active', isFav);
-}
-
-function saveCatalogFilters() {
-  setStorage(STORAGE_KEYS.FILTERS, {
-    category: currentFilteredCategory,
-    budget: activeBudgetFilter,
-    location: activeLocationFilter,
-    search: activeSearchQuery
-  });
-}
-
-function restoreCatalogFilters() {
-  const saved = getStorage(STORAGE_KEYS.FILTERS);
-  if (saved) {
-    if (saved.category) currentFilteredCategory = saved.category;
-    if (saved.budget && budgetFilterSelect) {
-      activeBudgetFilter = saved.budget;
-      budgetFilterSelect.value = saved.budget;
+function bindCards(gridId, recommended) {
+  const grid = $(gridId);
+  grid.addEventListener('error', event => {
+    const img = event.target;
+    if (!(img instanceof HTMLImageElement)) return;
+    const h = hobbiesById.get(img.closest('[data-hobby]')?.dataset.hobby);
+    if (h) { img.insertAdjacentHTML('afterend', fallback(h)); img.remove(); }
+  }, true);
+  grid.addEventListener('click', event => {
+    if (event.target.closest('[data-revise]')) { startWizard(resultMode); return; }
+    const article = event.target.closest('[data-hobby]');
+    if (!article) return;
+    const id = article.dataset.hobby;
+    if (event.target.closest('.card-fav-btn')) {
+      event.stopPropagation();
+      toggleFavorite(id);
+      return;
     }
-    if (saved.location && locationFilterSelect) {
-      activeLocationFilter = saved.location;
-      locationFilterSelect.value = saved.location;
+    const h = hobbiesById.get(id);
+    if (h) openDetail(h, recommended ? results?.allScored.find(item => String(item.id) === id) : null,
+      article.querySelector('.card-detail-btn'));
+  });
+}
+function init() {
+  inject();
+  initClarityConsent();
+  text('hero-eyebrow', `${HOBBIES.length} hobi · Gerçek maliyet ve başlangıç rehberi`);
+  selectMode(selectedTestMode);
+  for (const el of $$('.hero-mode-option[data-select-mode]')) el.addEventListener('click', () => selectMode(el.dataset.selectMode));
+  on('mobile-menu-btn', 'click', () => menu($('mobile-menu-btn').getAttribute('aria-expanded') !== 'true'));
+  for (const id of ['open-wizard-btn', 'nav-wizard-btn', 'manifesto-start-wizard-btn']) on(id, 'click', event => {
+    event.preventDefault();
+    startWizard();
+  });
+  for (const id of ['btn-show-all-hobbies', 'hero-browse-catalog', 'manifesto-view-catalog-btn']) on(id, 'click', event => {
+    event.preventDefault();
+    menu(false);
+    $('catalog-section').scrollIntoView({ behavior: 'smooth' });
+  });
+  on('btn-nav-manifesto', 'click', event => {
+    event.preventDefault();
+    menu(false);
+    ($('manifesto-section') ?? $('screentime-slider').closest('section') ?? $('screentime-slider')).scrollIntoView({ behavior: 'smooth' });
+  });
+  on('btn-methodology', 'click', event => {
+    event.preventDefault();
+    openModal('methodology-modal', 'close-methodology-btn');
+  });
+  for (const id of ['close-methodology-btn', 'btn-close-methodology', 'close-detail-btn', 'btn-close-detail-cta', 'close-wizard-btn']) on(id, 'click', closeModal);
+  for (const id of ['detail-modal', 'wizard-modal', 'methodology-modal']) {
+    on(id, 'click', event => { if (event.target === activeModal) closeModal(); });
+    on(id, 'cancel', event => { event.preventDefault(); closeModal(); });
+  }
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      if (activeModal) { event.preventDefault(); closeModal(); } else menu(false);
     }
-    if (saved.search && hobbySearchInput) {
-      activeSearchQuery = saved.search;
-      hobbySearchInput.value = saved.search;
-    }
-  }
-}
-
-function resetCatalogFilters() {
-  currentFilteredCategory = 'all';
-  activeBudgetFilter = 'all';
-  activeLocationFilter = 'all';
-  activeSearchQuery = '';
-
-  if (budgetFilterSelect) budgetFilterSelect.value = 'all';
-  if (locationFilterSelect) locationFilterSelect.value = 'all';
-  if (hobbySearchInput) hobbySearchInput.value = '';
-
-  saveCatalogFilters();
-  updateCategoryFilterPills();
-  currentVisibleLimit = ITEMS_PER_PAGE;
-  renderCatalogGrid();
-  showToast('Filtreler varsayılana sıfırlandı');
-}
-
-function clearRecommendations() {
-  removeStorage(STORAGE_KEYS.QUIZ_STATE);
-  recommendationsSection.classList.add('hidden');
-  allScoredHobbies = [];
-  topRecommendedHobbies = [];
-  showToast('Öneriler temizlendi');
-}
-
-// Notifications & Utils
-function showToast(message) {
-  let toast = document.querySelector('.toast-notice');
-  if (!toast) {
-    toast = document.createElement('div');
-    toast.className = 'toast-notice';
-    document.body.appendChild(toast);
-  }
-  toast.textContent = message;
-  toast.classList.add('show');
-  setTimeout(() => {
-    toast.classList.remove('show');
-  }, 3000);
-}
-
-function copyCurrentHobbyPlan() {
-  if (!activeHobbyForModal) return;
-  const h = activeHobbyForModal;
-  const planText = `
-🎯 ${h.name} Başlangıç Eylem Planı (Hobin)
-• Kategori: ${h.categoryNameTr}
-• Minimum Başlangıç Maliyeti: ${h.budget.initial_setup_min} TL
-• Haftalık Süre: ${h.time_commitment.min_hours_weekly} saat
-
-🚀 İLK 20 DAKİKA EYLEMİ:
-${h.first_action.description}
-
-⚠️ DİKKAT EDİLECEK RİSKLER (FRICTION):
-${h.friction_points.map(p => `- ${p}`).join('\n')}
-  `.trim();
-
-  navigator.clipboard.writeText(planText).then(() => {
-    showToast('Plan panoya kopyalandı! 📋');
-  }).catch(() => {
-    showToast('Kopyalandı!');
-  });
-}
-
-function initEventListeners() {
-  openWizardBtn.addEventListener('click', openWizard);
-  navWizardBtn.addEventListener('click', openWizard);
-  closeWizardBtn.addEventListener('click', closeWizard);
-  wizardNextBtn.addEventListener('click', handleWizardNext);
-  wizardPrevBtn.addEventListener('click', handleWizardPrev);
-
-  btnRecalculate.addEventListener('click', openWizard);
-
-  const btnUpgradeTest = document.getElementById('btn-upgrade-test');
-  if (btnUpgradeTest) {
-    btnUpgradeTest.addEventListener('click', () => {
-      if (btnUpgradeTest.dataset.mode) startTestInMode(btnUpgradeTest.dataset.mode);
-    });
-  }
-
-  document.querySelectorAll('[data-launch-mode]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const mode = btn.getAttribute('data-launch-mode');
-      if (mode && MODE_KEYS.includes(mode)) {
-        startTestInMode(mode);
-      }
-    });
-  });
-
-  closeDetailBtn.addEventListener('click', closeHobbyDetail);
-  btnCloseDetailCta.addEventListener('click', closeHobbyDetail);
-  btnShareHobby.addEventListener('click', copyCurrentHobbyPlan);
-
-  btnMethodology.addEventListener('click', () => methodologyModal.classList.remove('hidden'));
-  closeMethodologyBtn.addEventListener('click', () => methodologyModal.classList.add('hidden'));
-  btnCloseMethodology.addEventListener('click', () => methodologyModal.classList.add('hidden'));
-
-  [wizardModal, detailModal, methodologyModal].forEach(modal => {
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        modal.classList.add('hidden');
-      }
-    });
-  });
-
-  document.getElementById('btn-show-all-hobbies').addEventListener('click', () => {
-    document.getElementById('catalog-section').scrollIntoView({ behavior: 'smooth' });
-  });
-
-  categoryFilterBar.addEventListener('click', (e) => {
-    const pill = e.target.closest('.filter-pill');
-    if (!pill) return;
-    categoryFilterBar.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
-    pill.classList.add('active');
-    currentFilteredCategory = pill.getAttribute('data-category');
-    currentVisibleLimit = ITEMS_PER_PAGE;
-    saveCatalogFilters();
-    renderCatalogGrid();
-  });
-
-  if (recCategoryFilterBar) {
-    recCategoryFilterBar.addEventListener('click', (e) => {
-      const pill = e.target.closest('.filter-pill');
-      if (!pill) return;
-      recCategoryFilterBar.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-      recActiveCategory = pill.getAttribute('data-category');
-      renderTopMatches();
-
-      const quizState = getStorage(STORAGE_KEYS.QUIZ_STATE, {});
-      quizState.recActiveCategory = recActiveCategory;
-      setStorage(STORAGE_KEYS.QUIZ_STATE, quizState);
-    });
-  }
-
-  if (matchThresholdSlider) {
-    matchThresholdSlider.addEventListener('input', (e) => {
-      currentThresholdPercent = Number(e.target.value);
-      updateThresholdAndFilter(false);
-
-      const quizState = getStorage(STORAGE_KEYS.QUIZ_STATE, {});
-      quizState.threshold = currentThresholdPercent;
-      setStorage(STORAGE_KEYS.QUIZ_STATE, quizState);
-    });
-  }
-
-  hobbySearchInput.addEventListener('input', (e) => {
-    activeSearchQuery = e.target.value;
-    currentVisibleLimit = ITEMS_PER_PAGE;
-    saveCatalogFilters();
-    renderCatalogGrid();
-  });
-
-  budgetFilterSelect.addEventListener('change', (e) => {
-    activeBudgetFilter = e.target.value;
-    currentVisibleLimit = ITEMS_PER_PAGE;
-    saveCatalogFilters();
-    renderCatalogGrid();
-  });
-
-  locationFilterSelect.addEventListener('change', (e) => {
-    activeLocationFilter = e.target.value;
-    currentVisibleLimit = ITEMS_PER_PAGE;
-    saveCatalogFilters();
-    renderCatalogGrid();
-  });
-
-  // Filtreleri sıfırla butonu
-  const btnResetCatalogFilters = document.getElementById('btn-reset-catalog-filters');
-  if (btnResetCatalogFilters) {
-    btnResetCatalogFilters.addEventListener('click', resetCatalogFilters);
-  }
-
-  // Önerileri temizle butonu
-  const btnClearRecommendations = document.getElementById('btn-clear-recommendations');
-  if (btnClearRecommendations) {
-    btnClearRecommendations.addEventListener('click', clearRecommendations);
-  }
-
-  // Detay modalındaki favori butonu
-  const modalFavBtn = document.getElementById('modal-fav-btn');
-  if (modalFavBtn) {
-    modalFavBtn.addEventListener('click', () => {
-      if (activeHobbyForModal) {
-        toggleFavoriteHobby(activeHobbyForModal.id);
-      }
-    });
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      wizardModal.classList.add('hidden');
-      detailModal.classList.add('hidden');
-      methodologyModal.classList.add('hidden');
+    if (event.key !== 'Tab' || !activeModal) return;
+    const elements = [...activeModal.querySelectorAll('button, a[href], input, textarea, select, summary, [tabindex]')]
+      .filter(el => !el.disabled && el.tabIndex >= 0 && el.getClientRects().length);
+    const edge = event.shiftKey ? elements[0] : elements.at(-1);
+    if (edge && document.activeElement === edge) {
+      event.preventDefault();
+      (event.shiftKey ? elements.at(-1) : elements[0]).focus();
     }
   });
-
-  initScreentimeCalculator();
-}
-
-function initScreentimeCalculator() {
-  const slider = document.getElementById('screentime-slider');
-  const hoursDisplay = document.getElementById('st-hours-display');
-  const sliderCaption = document.getElementById('st-slider-caption');
-  const yearlyHoursEl = document.getElementById('st-yearly-hours');
-  const yearlyDaysEl = document.getElementById('st-yearly-days');
-  const awakePercentEl = document.getElementById('st-awake-percent');
-  const hobbiesMasteryEl = document.getElementById('st-hobbies-mastery');
-  const calcInstrument = document.getElementById('st-calc-instrument');
-  const calcBooks = document.getElementById('st-calc-books');
-  const calcLoaves = document.getElementById('st-calc-loaves');
-  const calcSport = document.getElementById('st-calc-sport');
-  const calcCraft = document.getElementById('st-calc-craft');
-  const calcLanguage = document.getElementById('st-calc-language');
-
-  if (!slider) return;
-
-  // Cihazda önceden kaydedilmiş ekran süresi varsa yükle
-  const savedSt = getStorage(STORAGE_KEYS.SCREENTIME);
-  if (savedSt !== null && !isNaN(savedSt)) {
-    slider.value = savedSt;
-  }
-
-  function updateValues(hours) {
-    const formattedHours = Number.isInteger(hours) ? hours : hours.toFixed(1);
-    if (hoursDisplay) hoursDisplay.textContent = formattedHours;
-    if (sliderCaption) sliderCaption.textContent = `Günde ${formattedHours} Saat`;
-
-    const yearlyHours = Math.round(hours * 365);
-    const yearlyDays = Math.round(yearlyHours / 24);
-    const awakePercent = Math.min(100, Math.round((hours / 16) * 100));
-    const masteryCount = Math.max(1, Math.floor(yearlyHours / 365));
-
-    if (yearlyHoursEl) yearlyHoursEl.textContent = `${yearlyHours.toLocaleString('tr-TR')} Saat / Yıl`;
-    if (yearlyDaysEl) yearlyDaysEl.textContent = `= Tam ${yearlyDays} gün kesintisiz ekran!`;
-    if (awakePercentEl) awakePercentEl.textContent = `%${awakePercent} Kayıp`;
-    if (hobbiesMasteryEl) hobbiesMasteryEl.textContent = masteryCount > 1 ? `${masteryCount} - ${masteryCount + 1}` : '1 - 2';
-
-    const achieveHoursHighlight = document.getElementById('st-achieve-hours-highlight');
-    if (achieveHoursHighlight) achieveHoursHighlight.textContent = `${yearlyHours.toLocaleString('tr-TR')} Saatte`;
-
-    const lossDescDays = document.getElementById('loss-desc-days');
-    if (lossDescDays) {
-      lossDescDays.textContent = `${yearlyDays} gün kayıp • Odak tükenişi & 0 kalıcı eser`;
+  on('wizard-step-content', 'click', event => {
+    const btn = event.target.closest('button');
+    if (!btn) return;
+    if (btn.hasAttribute('data-change-mode')) wizardIndex = -1;
+    else if (btn.dataset.wizardMode) selectMode(btn.dataset.wizardMode);
+    else if (btn.hasAttribute('data-choice')) {
+      const s = getActiveSteps(selectedTestMode)[wizardIndex];
+      const choice = s.choices[Number(btn.dataset.choice)];
+      if (choice) draft[s.key] = choice.value;
+      else delete draft[s.key];
     }
-
-    if (calcInstrument) calcInstrument.textContent = Math.max(2, Math.round(yearlyHours / 180));
-    if (calcBooks) calcBooks.textContent = Math.max(4, Math.round(yearlyHours / 35));
-    if (calcLoaves) calcLoaves.textContent = `${Math.max(25, Math.round(yearlyHours / 10))}+`;
-    if (calcSport) calcSport.textContent = Math.max(30, Math.round(yearlyHours / 7));
-    if (calcCraft) calcCraft.textContent = `${Math.max(10, Math.round(yearlyHours / 22))}+`;
-    if (calcLanguage) {
-      calcLanguage.textContent = yearlyHours >= 700 ? 'C1' : (yearlyHours >= 450 ? 'B2' : (yearlyHours >= 250 ? 'B1' : 'A2'));
-    }
-  }
-
-  slider.addEventListener('input', (e) => {
-    const val = parseFloat(e.target.value);
-    updateValues(val);
-    setStorage(STORAGE_KEYS.SCREENTIME, val);
+    renderWizard();
+    ($('wizard-step-content').querySelector('[aria-pressed="true"]') ?? $('wizard-next-btn')).focus();
   });
-
-  // initial call
-  updateValues(parseFloat(slider.value));
-
-  // Navigation and CTA buttons
-  const btnNavManifesto = document.getElementById('btn-nav-manifesto');
-  if (btnNavManifesto) {
-    btnNavManifesto.addEventListener('click', () => {
-      document.getElementById('screen-time-manifesto')?.scrollIntoView({ behavior: 'smooth' });
+  on('wizard-prev-btn', 'click', () => { wizardIndex = Math.max(-1, wizardIndex - 1); renderWizard(); });
+  on('wizard-next-btn', 'click', () => {
+    if (wizardIndex === getActiveSteps(selectedTestMode).length - 1) finishWizard();
+    else { wizardIndex++; renderWizard(); }
+  });
+  on('btn-recalculate', 'click', () => startWizard(resultMode ?? selectedTestMode));
+  on('btn-upgrade-test', 'click', () => startWizard(modes[Math.min(modes.length - 1, modes.indexOf(resultMode) + 1)]));
+  on('btn-clear-recommendations', 'click', () => {
+    results = null; resultMode = null; activePrefs = {}; answers = {}; draft = {};
+    save('answers', {});
+    renderRecommendations();
+    $('open-wizard-btn').focus();
+  });
+  const threshold = $('match-threshold-slider');
+  for (const key of ['min', 'max', 'step']) {
+    if (Number.isFinite(MATCH_THRESHOLDS[key])) threshold[key] = String(MATCH_THRESHOLDS[key]);
+  }
+  threshold.value = read('threshold', MATCH_THRESHOLDS.default ?? MATCH_THRESHOLDS.defaultPercent ?? threshold.value);
+  function updateThreshold() {
+    currentThresholdPercent = Number(threshold.value);
+    text('slider-val-display', `%${number(currentThresholdPercent)}`);
+    save('threshold', currentThresholdPercent);
+    if (results) evaluate();
+  }
+  on('match-threshold-slider', 'input', updateThreshold);
+  updateThreshold();
+  html('budget-filter-select', '<option value="all">Tüm bütçeler</option>' + entries(BUDGET_TIERS)
+    .filter(([key]) => key !== 'flexible')
+    .map(([key, item]) => `<option value="${e(key)}">${e(item.label)} (${e(item.rangeLabel)})</option>`).join(''));
+  html('location-filter-select', '<option value="all">Tüm mekanlar</option>' + locationList.map(([key, item]) =>
+    `<option value="${e(key)}">${e(label(item, key))}</option>`).join(''));
+  text('catalog-price-note', `${APP_META.priceDisclaimer} Son kontrol: Aralık 2026.`);
+  on('category-filter-bar', 'click', event => {
+    const btn = event.target.closest('[data-category]');
+    if (btn) { catalogCategory = btn.dataset.category; visibleCatalogLimit = ITEMS_PER_PAGE; renderCatalog(); }
+  });
+  on('rec-category-filter-bar', 'click', event => {
+    const btn = event.target.closest('[data-category]');
+    if (btn) { recCategory = btn.dataset.category; renderRecommendations(); }
+  });
+  on('hobby-search-input', 'input', () => { visibleCatalogLimit = ITEMS_PER_PAGE; renderCatalog(); });
+  for (const id of ['budget-filter-select', 'location-filter-select']) on(id, 'change', () => { visibleCatalogLimit = ITEMS_PER_PAGE; renderCatalog(); });
+  on('btn-reset-catalog-filters', 'click', () => {
+    catalogCategory = 'all';
+    visibleCatalogLimit = ITEMS_PER_PAGE;
+    $('hobby-search-input').value = '';
+    $('budget-filter-select').value = $('location-filter-select').value = 'all';
+    renderCatalog();
+  });
+  bindCards('hobby-grid', false);
+  bindCards('top-matches-grid', true);
+  bindCards('alternative-matches-grid', true);
+  const tabs = $$('.detail-tab[data-detail-tab]');
+  for (const [i, tab] of tabs.entries()) {
+    tab.addEventListener('click', () => selectTab(tab.dataset.detailTab));
+    tab.addEventListener('keydown', event => {
+      const offset = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!offset) return;
+      event.preventDefault();
+      selectTab(tabs[(i + offset + tabs.length) % tabs.length].dataset.detailTab, true);
     });
   }
-
-  const manifestoStartWizard = document.getElementById('manifesto-start-wizard-btn');
-  if (manifestoStartWizard) {
-    manifestoStartWizard.addEventListener('click', openWizard);
-  }
-
-  const manifestoViewCatalog = document.getElementById('manifesto-view-catalog-btn');
-  if (manifestoViewCatalog) {
-    manifestoViewCatalog.addEventListener('click', () => {
-      document.getElementById('catalog-section')?.scrollIntoView({ behavior: 'smooth' });
-    });
-  }
+  on('modal-fav-btn', 'click', () => {
+    if (!currentHobby) return;
+    const grid = lastFocusedEl?.closest('.hobby-card')?.parentElement;
+    const id = String(currentHobby.id);
+    toggleFavorite(id);
+    lastFocusedEl = [...(grid?.querySelectorAll('.hobby-card') ?? [])]
+      .find(el => el.dataset.hobby === id)?.querySelector('.card-detail-btn') ?? $('hobby-search-input');
+  });
+  on('btn-share-hobby', 'click', () => {
+    $('detail-modal').querySelector('[data-copy-plan]')?.remove();
+    void copyCurrentHobbyPlan();
+  });
+  on('detail-modal', 'focusout', event => {
+    if (event.target.hasAttribute('data-copy-plan')) event.target.remove();
+  });
+  $('screentime-slider').value = read('dailyHours', TIME_SIMULATOR_CONFIG.defaultDailyHours ?? $('screentime-slider').value);
+  on('screentime-slider', 'input', simulator);
+  simulator();
+  renderCatalog();
+  renderRecommendations();
 }
-
-document.addEventListener('DOMContentLoaded', () => {
-  restoreCatalogFilters();
-  updateCategoryFilterPills();
-  renderCatalogGrid();
-  initEventListeners();
-
-  // Her cihazda daha önce tamamlanmış hobi testi varsa otomatik yükle
-  const savedQuiz = getStorage(STORAGE_KEYS.QUIZ_STATE);
-  if (savedQuiz && savedQuiz.completed) {
-    finishWizardAndShowResults(true); // Sessizce sonuçları açar, sayfayı zıplatmaz
-  }
-});
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+else init();
