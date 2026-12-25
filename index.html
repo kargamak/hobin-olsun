@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#FAF9F6">
+  <meta name="theme-color" content="#F6F1E6">
   <meta name="description" content="Bütçene, vaktine ve yaşam alanına uygun hobileri keşfet. 440 hobinin başlangıç maliyetlerini ve ilk deneme rehberlerini incele.">
   <title>Hobin Olsun — Sana gerçekten uyan bir hobi bul</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,6 +27,7 @@
     <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17V5l12-3v12M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/></symbol>
     <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.4-3.4c-.9-1-.3-2.6 1.2-2.6H18c2 0 3-1.6 3-3.5C21 7 17 3 12 3Z"/><circle cx="7.5" cy="11" r="0.8"/><circle cx="11" cy="7.5" r="0.8"/><circle cx="16" cy="8.5" r="0.8"/></symbol>
     <symbol id="i-chef-hat" viewBox="0 0 24 24"><path d="M6 15a5 5 0 1 1 1-10 5.5 5.5 0 0 1 10 0 5 5 0 1 1 1 10v6H6Zm0 3h12"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6m0-10h.01"/></symbol>
   </svg>
 
   <a class="skip-link" href="#main-content">İçeriğe geç</a>
@@ -40,7 +41,7 @@
         <button type="button" id="btn-nav-manifesto">Neden Hobin Olsun?</button>
         <button type="button" id="btn-show-all-hobbies">Hobi kataloğu</button>
         <button type="button" id="btn-methodology">Nasıl çalışır?</button>
-        <button type="button" class="btn-primary compact" id="nav-wizard-btn">Hobimi bul</button>
+        <button type="button" class="nav-cta-btn compact" id="nav-wizard-btn">Hobimi bul</button>
       </nav>
     </div>
   </header>
@@ -48,7 +49,7 @@
   <main id="main-content">
     <section class="hero-section wrap" aria-labelledby="hero-title">
       <div class="hero-content">
-        <p class="eyebrow" id="hero-eyebrow">440 hobi · Gerçek maliyet ve başlangıç rehberi</p>
+        <p class="eyebrow" id="hero-eyebrow">440 hobi · Şeffaf başlangıç maliyeti ve rehber</p>
         <h1 class="hero-title" id="hero-title">Sana gerçekten uyan bir hobi bul</h1>
         <p class="hero-subtitle">Bütçene, haftalık vaktine ve yaşam alanına göre filtrelenen öneriler; gizli maliyet dökümü ve ilk deneme rehberiyle birlikte.</p>
         <fieldset class="hero-mode-selector" aria-label="Test derinliğini seç" aria-describedby="hero-mode-note">
@@ -76,7 +77,7 @@
       <div class="wrap">
         <div class="section-intro">
           <p class="eyebrow">Ekran süren ve sen</p>
-          <h2 id="manifesto-title">Biraz kaydırma, biraz kil.</h2>
+          <h2 id="manifesto-title">Kaydırmaya giden vakti kendine geri al.</h2>
           <p>Günün akıp giderken kendine ne kadar vakit kaldığını fark etmek zor. Telefonda geçirdiğin süreyi seç, küçük bir bölümünün bir yılda neye dönüşebileceğine bak.</p>
         </div>
         <div class="simulator">
@@ -101,15 +102,15 @@
             <span>Uyanık kaldığın sürenin payı</span><small id="st-awake-note">Günde 16 saat uyanık kalma varsayımına göre hesaplanır.</small>
           </div>
         </div>
-        <h3 class="scenario-title">Bu vaktin bir kısmıyla neler yapabilirsin?</h3>
-        <p id="st-simulator-disclaimer">Aşağıdaki 6 seçenek birbirinden bağımsız alternatiflerdir. Aynı anda değil, ekran sürenin yalnızca %20’sini (günde 48 dakika) tek bir alışkanlığa ayırsaydın oluşacak tahmini yıllık karşılıkları gösterir.</p>
+        <h3 class="scenario-title">Bu vaktin <span class="fraction-highlight">sadece 5’te 1’i</span> ile neler yapabilirsin?</h3>
+        <p id="st-simulator-disclaimer">Seçenekler bağımsız alternatiflerdir; ekran sürenin yalnızca <strong class="fraction-emphasis">5’te 1’ini (günde 48 dakika)</strong> tek bir hobiye ayırsaydın:</p>
         <div class="scenarios-grid" id="st-scenarios-grid">
-          <article class="scenario-card"><div class="scenario-card-head"><span class="scenario-icon" aria-hidden="true"><svg class="icon"><use href="#i-activity"/></svg></span><h4>Spor</h4></div><p>Haftada ~3,7 antrenman</p><strong>194 antrenman</strong><small>292 saat/yıl · Ekran sürenin %20’si · Hazırlık ve antrenman için 1,5 saat varsayılır.</small></article>
-          <article class="scenario-card"><div class="scenario-card-head"><span class="scenario-icon" aria-hidden="true"><svg class="icon"><use href="#i-book-open"/></svg></span><h4>Okuma</h4></div><p>Günde 48 dakika</p><strong>36 kitap</strong><small>292 saat/yıl · Ekran sürenin %20’si · Bir kitabı ortalama 8 saatte bitirdiğin varsayılır.</small></article>
-          <article class="scenario-card"><div class="scenario-card-head"><span class="scenario-icon" aria-hidden="true"><svg class="icon"><use href="#i-globe"/></svg></span><h4>Dil öğrenme</h4></div><p>Günde 48 dakika</p><strong>292 saat pratik</strong><small>292 saat/yıl · Ekran sürenin %20’si · Düzenli pratikle temel-orta düzey iletişim pratiği; ilerleme hızı kişiden kişiye değişir.</small></article>
-          <article class="scenario-card"><div class="scenario-card-head"><span class="scenario-icon" aria-hidden="true"><svg class="icon"><use href="#i-music"/></svg></span><h4>Enstrüman</h4></div><p>Haftada 5,6 saat</p><strong>14 başlangıç parçası</strong><small>292 saat/yıl · Ekran sürenin %20’si · Bir başlangıç parçası için ortalama 20 saat pratik ayrılır.</small></article>
-          <article class="scenario-card"><div class="scenario-card-head"><span class="scenario-icon" aria-hidden="true"><svg class="icon"><use href="#i-palette"/></svg></span><h4>El işi</h4></div><p>Haftada 5,6 saat</p><strong>36 el yapımı eser</strong><small>292 saat/yıl · Ekran sürenin %20’si · Bir eseri tamamlamak için ortalama 8 saat ayrılır.</small></article>
-          <article class="scenario-card"><div class="scenario-card-head"><span class="scenario-icon" aria-hidden="true"><svg class="icon"><use href="#i-chef-hat"/></svg></span><h4>Mutfak</h4></div><p>Haftada ~2,8 yeni tarif</p><strong>146 yeni tarif</strong><small>292 saat/yıl · Ekran sürenin %20’si · Hazırlık ve pişirme süresiyle her yeni tarif için ortalama 2 saat ayrılır.</small></article>
+          <article class="scenario-card"><div class="scenario-card-head"><span class="scenario-icon" aria-hidden="true"><svg class="icon"><use href="#i-activity"/></svg></span><h4>Spor</h4><button type="button" class="scenario-toggle-btn" aria-label="Spor varsayımını gör" aria-expanded="false" aria-controls="scenario-note-sport"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button></div><strong class="scenario-value">194 antrenman</strong><p class="scenario-cadence">Haftada ~3,7 antrenman</p><div class="scenario-popover" id="scenario-note-sport"><span class="scenario-popover-meta">292 saat/yıl · 5’te 1’i · Kalan: 1.168 saat/yıl</span><span>Hazırlık ve antrenman için 1,5 saat varsayılır.</span></div></article>
+          <article class="scenario-card"><div class="scenario-card-head"><span class="scenario-icon" aria-hidden="true"><svg class="icon"><use href="#i-book-open"/></svg></span><h4>Okuma</h4><button type="button" class="scenario-toggle-btn" aria-label="Okuma varsayımını gör" aria-expanded="false" aria-controls="scenario-note-reading"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button></div><strong class="scenario-value">36 kitap</strong><p class="scenario-cadence">Günde 48 dakika</p><div class="scenario-popover" id="scenario-note-reading"><span class="scenario-popover-meta">292 saat/yıl · 5’te 1’i · Kalan: 1.168 saat/yıl</span><span>Bir kitabı ortalama 8 saatte bitirdiğin varsayılır.</span></div></article>
+          <article class="scenario-card"><div class="scenario-card-head"><span class="scenario-icon" aria-hidden="true"><svg class="icon"><use href="#i-globe"/></svg></span><h4>Dil öğrenme</h4><button type="button" class="scenario-toggle-btn" aria-label="Dil öğrenme varsayımını gör" aria-expanded="false" aria-controls="scenario-note-language"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button></div><strong class="scenario-value">292 saat pratik</strong><p class="scenario-cadence">Günde 48 dakika</p><div class="scenario-popover" id="scenario-note-language"><span class="scenario-popover-meta">292 saat/yıl · 5’te 1’i · Kalan: 1.168 saat/yıl</span><span>Düzenli pratikle temel-orta düzey iletişim pratiği; ilerleme hızı kişiden kişiye değişir.</span></div></article>
+          <article class="scenario-card"><div class="scenario-card-head"><span class="scenario-icon" aria-hidden="true"><svg class="icon"><use href="#i-music"/></svg></span><h4>Enstrüman</h4><button type="button" class="scenario-toggle-btn" aria-label="Enstrüman varsayımını gör" aria-expanded="false" aria-controls="scenario-note-music"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button></div><strong class="scenario-value">14 başlangıç parçası</strong><p class="scenario-cadence">Haftada 5,6 saat</p><div class="scenario-popover" id="scenario-note-music"><span class="scenario-popover-meta">292 saat/yıl · 5’te 1’i · Kalan: 1.168 saat/yıl</span><span>Bir başlangıç parçası için ortalama 20 saat pratik ayrılır.</span></div></article>
+          <article class="scenario-card"><div class="scenario-card-head"><span class="scenario-icon" aria-hidden="true"><svg class="icon"><use href="#i-palette"/></svg></span><h4>El işi</h4><button type="button" class="scenario-toggle-btn" aria-label="El işi varsayımını gör" aria-expanded="false" aria-controls="scenario-note-craft"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button></div><strong class="scenario-value">36 el yapımı eser</strong><p class="scenario-cadence">Haftada 5,6 saat</p><div class="scenario-popover" id="scenario-note-craft"><span class="scenario-popover-meta">292 saat/yıl · 5’te 1’i · Kalan: 1.168 saat/yıl</span><span>Bir eseri tamamlamak için ortalama 8 saat ayrılır.</span></div></article>
+          <article class="scenario-card"><div class="scenario-card-head"><span class="scenario-icon" aria-hidden="true"><svg class="icon"><use href="#i-chef-hat"/></svg></span><h4>Mutfak</h4><button type="button" class="scenario-toggle-btn" aria-label="Mutfak varsayımını gör" aria-expanded="false" aria-controls="scenario-note-cooking"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button></div><strong class="scenario-value">146 yeni tarif</strong><p class="scenario-cadence">Haftada ~2,8 yeni tarif</p><div class="scenario-popover" id="scenario-note-cooking"><span class="scenario-popover-meta">292 saat/yıl · 5’te 1’i · Kalan: 1.168 saat/yıl</span><span>Hazırlık ve pişirme süresiyle her yeni tarif için ortalama 2 saat ayrılır.</span></div></article>
         </div>
         <div class="manifesto-cta">
           <div class="manifesto-cta-copy">
@@ -136,7 +137,7 @@
         </div>
         <div class="threshold-control">
           <label for="match-threshold-slider">Minimum uyum eşiği <output id="slider-val-display" for="match-threshold-slider">%75</output></label>
-          <input type="range" id="match-threshold-slider" min="40" max="95" step="5" value="75">
+          <input type="range" id="match-threshold-slider" min="40" max="90" step="5" value="75">
         </div>
         <div class="filter-bar" id="rec-category-filter-bar" role="group" aria-label="Önerileri kategoriye göre filtrele"></div>
         <div class="rec-group rec-group-primary">
@@ -184,7 +185,7 @@
       <div class="wrap">
         <h2 id="features-title">Neden Hobin Olsun?</h2>
         <div class="features-grid">
-          <article><h3>Gizli maliyetlere son</h3><p>Başlangıç malzemelerini ve zamanla yenilemen gerekenleri birlikte gör. İlk alışverişini buna göre planla.</p></article>
+          <article><h3>Şeffaf maliyet dökümü</h3><p>Başlangıç malzemelerini ve zamanla yenilemen gerekenleri birlikte gör. İlk alışverişini buna göre planla.</p></article>
           <article><h3>Adım adım ilk deneme rehberi</h3><p>İlk oturumda ne hazırlayacağını, nereden başlayacağını ve elinden ne çıkacağını önceden bil.</p></article>
           <article><h3>Başlarken zorlanabileceğin noktalar</h3><p>Ses, dağınıklık veya alan ihtiyacı günlük hayatını nasıl etkiler? Başlamadan önce kendine yer aç.</p></article>
         </div>
@@ -255,7 +256,7 @@
         <h3>Önce sınırların, sonra tercihlerin</h3>
         <p>Kesin bir kısıt belirttiğinde, o sınırı aşan hobiler elenir. Esnek bir tercihte ise küçük farklar uyum puanına yansır. Böylece yakın alternatifleri de inceleyebilirsin.</p>
         <h3>Uyum puanın nasıl oluşuyor?</h3>
-        <p>v5 değerlendirmesinde en büyük pay, bir hobiden ne beklediğine ait. Yanıtların sekiz başlıkta ağırlıklandırılır.</p>
+        <p>Değerlendirmede en büyük pay, bir hobiden ne beklediğine ait. Hızlı test 8 temel soruyu, Dengeli test 14 soruyu, Detaylı test 20 soruyu kapsar. Hiçbir kısa test %100 kesinlik iddia etmez; en yüksek olası uyum Hızlı testte %94, Dengeli testte %96, Detaylı testte %97 olarak sınırlandırılır. Çok sayıda “Fark etmez” yanıtında puanlar daha temkinli hesaplanır.</p>
         <dl class="weights">
           <div><dt>Temel motivasyon</dt><dd>%35</dd></div>
           <div><dt>Bütçe</dt><dd>%20</dd></div>
@@ -271,14 +272,15 @@
     </article>
   </div>
 
-  <footer class="site-footer"><div class="wrap">© 2026 Hobin Olsun · <button type="button" class="consent-link" id="consent-settings-btn">Analitik tercihleri</button></div></footer>
+  <footer class="site-footer"><div class="wrap">© 2026 Hobin Olsun · <button type="button" class="consent-link" id="footer-methodology-btn">Nasıl çalışır?</button> · <button type="button" class="consent-link" id="consent-settings-btn">Analitik tercihleri</button></div></footer>
 
   <div class="consent-banner" id="consent-banner" role="dialog" aria-labelledby="consent-title" hidden>
-    <p id="consent-title">Siteyi geliştirmek için Microsoft Clarity ile anonim kullanım analizi yapmak istiyoruz. Girdiğin metinler maskelenir. İzin vermezsen Clarity yüklenmez.</p>
+    <p id="consent-title">Temel ziyaret sayımı çerezsiz yapılır. Siteyi geliştirmek için Microsoft Clarity ile anonim kullanım analizi yapmak istiyoruz; girdiğin metinler maskelenir, izin vermezsen Clarity yüklenmez.</p>
     <div class="consent-actions">
-      <button type="button" class="btn-text-link" id="consent-decline">Reddet</button>
-      <button type="button" class="btn-primary" id="consent-accept">Kabul et</button>
+      <button type="button" class="consent-btn" id="consent-decline">Reddet</button>
+      <button type="button" class="consent-btn" id="consent-accept">Kabul et</button>
     </div>
   </div>
+  <span class="sr-only" id="live-status" aria-live="polite"></span>
 </body>
 </html>

@@ -157,7 +157,7 @@ export const SOCIAL_LABELS = Object.freeze({
 });
 
 export const MATCH_THRESHOLDS = Object.freeze({
-  default: 75, min: 40, max: 95, step: 5, primaryMin: 60, alternativeMin: 40,
+  default: 75, min: 40, max: 90, step: 5, primaryMin: 60, alternativeMin: 40,
 });
 
 export const TIME_SIMULATOR_CONFIG = Object.freeze({
@@ -168,7 +168,7 @@ export const TIME_SIMULATOR_CONFIG = Object.freeze({
   maxDailyHours: 9,
   step: 0.5,
   hobbyShareRatio: 0.2,
-  disclaimer: 'Aşağıdaki 6 seçenek birbirinden bağımsız alternatiflerdir. Aynı anda değil, ekran sürenin yalnızca %20’sini (günde 48 dakika) tek bir alışkanlığa ayırsaydın oluşacak tahmini yıllık karşılıkları gösterir.',
+  disclaimer: 'Seçenekler bağımsız alternatiflerdir; ekran sürenin yalnızca 5’te 1’ini (günde 48 dakika) tek bir hobiye ayırsaydın:',
   awakeAssumption: 'Günde 16 saat uyanık kalma varsayımına göre hesaplanır.',
 });
 
@@ -236,7 +236,7 @@ export function calculateTimeSimulator(dailyHours = defaultDailyHours) {
   const allocatedWeeklyHours = +(allocatedYearlyHours / weeksPerYear).toFixed(1);
   const screenSharePercent = yearlyHours === 0 ? 0 : Math.round((allocatedYearlyHours / yearlyHours) * 100);
   const remainingHours = Math.max(0, yearlyHours - allocatedYearlyHours);
-  const disclaimer = `Aşağıdaki 6 seçenek birbirinden bağımsız alternatiflerdir. Aynı anda değil, ekran sürenin yalnızca %${screenSharePercent}’ini (günde ${formatDailyMinutes(allocatedDailyMinutes)}) tek bir alışkanlığa ayırsaydın oluşacak tahmini yıllık karşılıkları gösterir.`;
+  const disclaimer = `Seçenekler bağımsız alternatiflerdir; ekran sürenin yalnızca 5’te 1’ini (günde ${formatDailyMinutes(allocatedDailyMinutes)}) tek bir hobiye ayırsaydın:`;
 
   const scenarios = scenarioDefinitions.map(({ hoursPerUnit, cadenceMode, ...details }) => {
     const count = Math.floor(allocatedYearlyHours / hoursPerUnit);
@@ -269,6 +269,7 @@ export function calculateTimeSimulator(dailyHours = defaultDailyHours) {
     awakePercent,
     allocatedYearlyHours,
     allocatedDailyMinutes,
+    allocatedDailyLabel: formatDailyMinutes(allocatedDailyMinutes),
     allocatedWeeklyHours,
     screenSharePercent,
     disclaimer,

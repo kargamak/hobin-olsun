@@ -88,9 +88,10 @@ for (const p of PROFILES) {
     check(h.reasons.length >= 1, `${p.id}: primary ${h.id} missing dynamic reasons`);
   }
 
-  // Score range sanity
+  // Score range sanity + mode-aware ceiling (never 100%)
+  const modeCap = { quick: 94, balanced: 96, detailed: 97 }[p.mode] ?? 96;
   for (const h of res.allScored) {
-    check(h.matchPercentage >= 0 && h.matchPercentage <= 100 && !Number.isNaN(h.matchPercentage), `${p.id}: invalid score ${h.matchPercentage} for ${h.id}`);
+    check(h.matchPercentage >= 0 && h.matchPercentage <= modeCap && h.matchPercentage < 100 && !Number.isNaN(h.matchPercentage), `${p.id}: invalid score ${h.matchPercentage} for ${h.id} (cap ${modeCap})`);
   }
 
   const top3 = res.primaryMatches.slice(0, 3).map(x => `${x.id}(${x.matchPercentage}%)`).join(', ');
@@ -109,10 +110,123 @@ const uB = evaluateHobbyRecommendations(HOBBIES, PROFILES[12].prefs, 'balanced',
 const uD = evaluateHobbyRecommendations(HOBBIES, PROFILES[13].prefs, 'detailed', { threshold: 75 });
 const avg = arr => Math.round(arr.slice(0, 10).reduce((s, x) => s + x.matchPercentage, 0) / Math.min(10, arr.length));
 console.log(`\nUndecided avg top-10: quick=${avg(uQ.allScored)}%, balanced=${avg(uB.allScored)}%, detailed=${avg(uD.allScored)}%`);
+check(uQ.allScored[0].matchPercentage < 90, `P12_undecided top match must be <90% (got ${uQ.allScored[0].matchPercentage}%)`);
 
 // Criterion sensitivity check: changing budgetLimit from zero to flexible increases or preserves eligible primary count
 const flexCraft = evaluateHobbyRecommendations(HOBBIES, { ...PROFILES[0].prefs, budgetLimit: 'flexible' }, 'quick', { threshold: 75 });
 check(flexCraft.primaryMatches.length >= bugRes.primaryMatches.length, `Relaxing budget should not decrease matches (${flexCraft.primaryMatches.length} < ${bugRes.primaryMatches.length})`);
+
+// Multi-select tests
+const multiMotRes = evaluateHobbyRecommendations(HOBBIES, {
+  interest: ['craft_making', 'mental_focus'],
+  budgetLimit: 'zero',
+  weeklyHours: 5,
+  screenAttitude: 'no_screen',
+  location: 'indoor_desk',
+  physicalIntensity: 'sedentary',
+  messTolerance: 'clean',
+  noiseTolerance: 'silent',
+}, 'quick', { threshold: 75 });
+const origItem = multiMotRes.allScored.find(x => x.id === 'origami-folding');
+const sudItem = multiMotRes.allScored.find(x => x.id === 'sudoku-logic-puzzles');
+check(multiMotRes.primaryMatches.length > 0, 'Multi-motivation should return primary matches');
+check(origItem && sudItem && origItem.score > sudItem.score, `Dual-motivation origami (${origItem?.matchPercentage}%) should outscore single-axis sudoku (${sudItem?.matchPercentage}%)`);
+check(sudItem && !sudItem.isCoreMotivationMismatch, 'Sudoku must not be marked core motivation mismatch when mental_focus is also selected');
+
+const multiLocRes = evaluateHobbyRecommendations(HOBBIES, {
+  interest: 'any',
+  budgetLimit: 'flexible',
+  weeklyHours: 5,
+  screenAttitude: 'no_screen',
+  location: ['indoor_desk', 'outdoor'],
+  physicalIntensity: ['sedentary', 'light'],
+  messTolerance: 'heavy',
+  noiseTolerance: 'any',
+}, 'quick', { threshold: 75 });
+const outdoorMatch = multiLocRes.allScored.find(x => x.environment.location === 'outdoor' && !x.requires_screen);
+check(outdoorMatch && !outdoorMatch.hardViolations.some(v => v.includes('Masanda çalışmak')), 'Multi-location including outdoor must not trigger indoor_desk hard violation');
+check(multiLocRes.allScored.some(x => x.environment.location === 'indoor_desk' && x.scoreBreakdown.location.fit === 1), 'Multi-location should award fit=1 to indoor_desk');
+check(multiLocRes.allScored.some(x => x.environment.location === 'outdoor' && x.scoreBreakdown.location.fit === 1), 'Multi-location should award fit=1 to outdoor');
+check(multiLocRes.allScored.some(x => (x.motivation?.physical_movement ?? 0) <= 0.25 && x.scoreBreakdown.physical.fit === 1), 'Multi-physical should award fit=1 to sedentary');
+check(multiLocRes.allScored.some(x => (x.motivation?.physical_movement ?? 0) > 0.25 && (x.motivation?.physical_movement ?? 0) <= 0.6 && x.scoreBreakdown.physical.fit === 1), 'Multi-physical should award fit=1 to light');
+
+const allLocSelected = evaluateHobbyRecommendations(HOBBIES, {
+  interest: 'craft_making',
+  location: ['indoor_desk', 'indoor_room', 'outdoor', 'specialized_venue'],
+}, 'quick', { threshold: 75 });
+const anyLocSelected = evaluateHobbyRecommendations(HOBBIES, {
+  interest: 'craft_making',
+  location: 'any',
+}, 'quick', { threshold: 75 });
+check(
+  allLocSelected.activeCriteriaCount === anyLocSelected.activeCriteriaCount &&
+  allLocSelected.primaryMatches.map(x => x.id).join(',') === anyLocSelected.primaryMatches.map(x => x.id).join(','),
+  'Selecting all location options must behave identically to location=any'
+);
+
+const multiPriorityRes = evaluateHobbyRecommendations(HOBBIES, {
+  interest: 'any',
+  budgetLimit: 'zero',
+  screenAttitude: 'no_screen',
+  priority: ['budget', 'no_screen'],
+}, 'detailed', { threshold: 75 });
+for (const h of multiPriorityRes.primaryMatches) {
+  check(h.budget.initial_setup_min === 0 && !h.requires_screen, `Multi-priority [budget, no_screen] violated by ${h.id}`);
+}
+check(multiPriorityRes.allScored.filter(x => x.budget.initial_setup_min > 0 && x.requires_screen).every(x => x.hardViolations.length >= 2), 'Hobby violating both priorities should report >=2 hardViolations');
+
+// v6 tests: 20/20 criteria coverage, monthlyBudget, firstWinSpeed, and score spread (anti-clustering)
+for (const profileId of ['P04_dorm_student', 'P09_social_active', 'P08_digital_maker_med', 'P11_noise_sensitive']) {
+  const p = PROFILES.find(item => item.id === profileId);
+  const r = evaluateHobbyRecommendations(HOBBIES, p.prefs, p.mode, { threshold: 75 });
+  const sample = r.allScored[0];
+  check(
+    sample.criterionDetails.every(d => d.hobbyFact !== 'Bu özellik için yeterli bilgi yok.'),
+    `${profileId}: all active criteria must resolve real/inferred hobby data (no missing-info fallback)`
+  );
+}
+
+const monthlyTest = evaluateHobbyRecommendations(HOBBIES, {
+  interest: 'any',
+  monthlyBudget: 'up_to_200',
+}, 'balanced', { threshold: 75 });
+const zeroMonthlyItem = monthlyTest.allScored.find(x => (x.budget?.monthly_recurring_min ?? 0) === 0);
+const overMonthlyItem = monthlyTest.allScored.find(x => (x.budget?.monthly_recurring_min ?? 0) >= 300);
+check(zeroMonthlyItem && zeroMonthlyItem.scoreBreakdown.monthly.fit === 1, 'monthlyBudget up_to_200 must give fit=1 to 0 TL monthly hobbies');
+check(overMonthlyItem && overMonthlyItem.scoreBreakdown.monthly.fit < 0.7 && overMonthlyItem.scoreBreakdown.monthly.fit !== 0.5, `monthlyBudget up_to_200 must penalize >=300 TL monthly hobbies (got ${overMonthlyItem?.scoreBreakdown.monthly.fit})`);
+
+const firstWinTest = evaluateHobbyRecommendations(HOBBIES, {
+  interest: 'any',
+  firstWinSpeed: 'immediate',
+}, 'balanced', { threshold: 75 });
+const day1Item = firstWinTest.allScored.find(x => x.time_commitment?.learning_curve_to_first_win === 'immediate_day1');
+const week1Item = firstWinTest.allScored.find(x => x.time_commitment?.learning_curve_to_first_win === 'short_1_week');
+check(day1Item && week1Item && day1Item.scoreBreakdown.firstWin.fit > week1Item.scoreBreakdown.firstWin.fit, 'firstWinSpeed immediate must rank immediate_day1 above short_1_week');
+
+const typicalBalancedRes = evaluateHobbyRecommendations(HOBBIES, {
+  interest: ['craft_making', 'mental_focus'],
+  budgetLimit: 'medium',
+  weeklyHours: 4,
+  screenAttitude: 'no_screen',
+  location: ['indoor_desk', 'indoor_room'],
+  physicalIntensity: ['sedentary', 'light'],
+  messTolerance: 'moderate',
+  noiseTolerance: 'moderate',
+  sessionLength: 'deep',
+  firstWinSpeed: 'patient',
+  monthlyBudget: 'up_to_200',
+  storageFootprint: 'box',
+  mentalState: ['zen', 'creative_spark'],
+  socialStyle: 'solo',
+}, 'balanced', { threshold: 75 });
+const scoreCounts = new Map();
+for (const h of typicalBalancedRes.primaryMatches) {
+  scoreCounts.set(h.matchPercentage, (scoreCounts.get(h.matchPercentage) || 0) + 1);
+}
+const maxTie = Math.max(0, ...scoreCounts.values());
+console.log(`\nv6 typical balanced spread: primary=${typicalBalancedRes.primaryMatches.length}, distinctScores=${scoreCounts.size}, maxTie=${maxTie}`);
+check(scoreCounts.size >= 10, `Expected >=10 distinct scores in typical balanced test, got ${scoreCounts.size}`);
+check(maxTie <= 25, `Expected maxTie <=25 in typical balanced test, got ${maxTie}`);
 
 console.log('\n=== 35 SYNTHETIC PROFILE RESULTS ===');
 for (const row of summaryRows) console.log(row);

@@ -47,6 +47,24 @@ const bullets = (values, tag = 'ul') => `<${tag}>${list(values).map(v => `<li>${
 const section = (title, body) => `<section><h3>${e(title)}</h3>${body}</section>`;
 const row = (title, value) => `<p><strong>${e(title)}</strong> ${e(value)}</p>`;
 const icon = (name, size = 18) => getIcon(name, '', size) || '';
+const scrollBehavior = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+const announce = msg => { const el = $('live-status'); if (el) { el.textContent = ''; requestAnimationFrame(() => { el.textContent = msg; }); } };
+const TR_MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const formatVerifiedDate = ym => {
+  const m = /^(\d{4})-(\d{2})$/.exec(String(ym ?? ''));
+  return m ? `${TR_MONTHS[Number(m[2]) - 1] ?? m[2]} ${m[1]}` : (ym || 'Tarih belirtilmedi');
+};
+const DRAFT_KEY = 'hobin-olsun.v6.draft';
+function readDraft() {
+  try { const v = JSON.parse(sessionStorage.getItem(DRAFT_KEY)); return v && typeof v === 'object' && !Array.isArray(v) ? v : null; }
+  catch { return null; }
+}
+function saveDraft(value) {
+  try {
+    if (value && Object.keys(value).length) sessionStorage.setItem(DRAFT_KEY, JSON.stringify(value));
+    else sessionStorage.removeItem(DRAFT_KEY);
+  } catch { /* ignore */ }
+}
 const safeUrl = (value, local = false) => {
   if (!value) return '';
   try {
@@ -67,7 +85,21 @@ function save(key, value) {
 const modes = ['quick', 'balanced', 'detailed'];
 const modeNames = { quick: 'Hızlı', balanced: 'Dengeli', detailed: 'Detaylı' };
 const modeName = mode => label(lookup(TEST_MODES, mode), modeNames[mode]);
-const step = (mode, key, title, choices) => ({ mode, key, title, choices });
+const step = (mode, key, title, choices, options = {}) => ({
+  mode, key, title, choices,
+  type: options.type ?? 'choice',
+  range: options.range ?? null,
+  multi: Boolean(options.multi),
+  maxSelect: options.maxSelect ?? null,
+});
+const isExclusiveChoice = value => value === 'any' || value === 'flexible';
+function formatWeeklyRange(val, max) {
+  const count = HOBBIES.filter(h => (h.time_commitment?.min_hours_weekly ?? 0) <= val).length;
+  return {
+    label: val >= max ? `${max}+ saat / hafta` : `En fazla ${val} saat / hafta`,
+    meta: count === HOBBIES.length ? `Tüm ${count} hobi bu süreye uyuyor` : `${count} hobi bu süreye uyuyor`,
+  };
+}
 const ALL_WIZARD_STEPS = [
   // Quick (8 core questions matching scoringEngine.js v5 weights)
   step('quick', 'interest', 'Bir hobiden en çok ne bekliyorsun?', [
@@ -77,18 +109,17 @@ const ALL_WIZARD_STEPS = [
     { value: 'digital_creative', label: 'Dijital dünyada üretmek' },
     { value: 'collecting_curation', label: 'Keşfetmek, tatmak ve biriktirmek' },
     { value: 'any', label: 'Henüz bilmiyorum, her alana açığım' },
-  ]),
+  ], { multi: true }),
   step('quick', 'budgetLimit', 'Başlangıçta ne kadar bütçe ayırabilirsin?', [
     { value: 'zero', label: 'Ücretsiz (0 TL)' },
-    { value: 'low', label: 'Düşük (1–800 TL)' },
-    { value: 'medium', label: 'Orta (801–2.500 TL)' },
+    { value: 'low', label: '800 TL’ye kadar' },
+    { value: 'medium', label: '2.500 TL’ye kadar' },
     { value: 'flexible', label: 'Esnek (bütçe kısıtı yok)' },
   ]),
-  step('quick', 'weeklyHours', 'Haftada ortalama kaç saat ayırabilirsin?', [
-    { value: '2', label: 'Haftada 1–2 saat' },
-    { value: '4', label: 'Haftada 3–5 saat' },
-    { value: '7', label: 'Haftada 6+ saat' },
-  ]),
+  step('quick', 'weeklyHours', 'Haftada ortalama kaç saat ayırabilirsin?', [], {
+    type: 'range',
+    range: { min: 1, max: 6, step: 1, defaultValue: 3 },
+  }),
   step('quick', 'screenAttitude', 'Ekran kullanımına nasıl bakıyorsun?', [
     { value: 'no_screen', label: 'Sıfır ekran (analog ve dokunsal)' },
     { value: 'screen_preferred', label: 'Ekran başında dijital üretim' },
@@ -100,13 +131,13 @@ const ALL_WIZARD_STEPS = [
     { value: 'outdoor', label: 'Açık havada ve doğada' },
     { value: 'specialized_venue', label: 'Özel salon veya atölyede' },
     { value: 'any', label: 'Fark etmez, esneğim' },
-  ]),
+  ], { multi: true }),
   step('quick', 'physicalIntensity', 'Nasıl bir fiziksel aktivite seviyesi arıyorsun?', [
     { value: 'sedentary', label: 'Dingin / hareketsiz (masa başı)' },
     { value: 'light', label: 'Hafif ve dengeli hareket' },
     { value: 'active', label: 'Yüksek tempolu ve terleten aktivite' },
     { value: 'flexible', label: 'Fark etmez, esneğim' },
-  ]),
+  ], { multi: true }),
   step('quick', 'messTolerance', 'Dağınıklık ve temizlik toleransın nedir?', [
     { value: 'clean', label: 'Sıfır dağınıklık, temiz kalsın' },
     { value: 'moderate', label: 'Makul, kolay toplanabilir' },
@@ -144,7 +175,7 @@ const ALL_WIZARD_STEPS = [
     { value: 'challenge', label: 'Problem çözme ve meydan okuma' },
     { value: 'creative_spark', label: 'Yaratıcı kıvılcım ve estetik ifade' },
     { value: 'any', label: 'Fark etmez' },
-  ]),
+  ], { multi: true }),
   step('balanced', 'socialStyle', 'Tek başına mı, başkalarıyla mı yapmayı seversin?', [
     { value: 'solo', label: 'Tek başıma, kendi ritmimde' },
     { value: 'social', label: 'Topluluk veya arkadaşlarla' },
@@ -161,7 +192,7 @@ const ALL_WIZARD_STEPS = [
     { value: 'digital_skill', label: 'Dijital ürün veya yeni beceri' },
     { value: 'experience_curation', label: 'Deneyim, lezzet ve koleksiyon' },
     { value: 'any', label: 'Fark etmez' },
-  ]),
+  ], { multi: true }),
   step('detailed', 'structureStyle', 'Hangi çalışma tarzı sana daha rahat gelir?', [
     { value: 'forgiving', label: 'Hata kaldıran ve serbest akış' },
     { value: 'precise', label: 'Titiz, ölçülü ve kuralcı' },
@@ -173,7 +204,7 @@ const ALL_WIZARD_STEPS = [
     { value: 'visual', label: 'Görsel ve tasarımsal' },
     { value: 'intellectual', label: 'Soyut mantık ve zeka' },
     { value: 'any', label: 'Fark etmez' },
-  ]),
+  ], { multi: true }),
   step('detailed', 'pacingStyle', 'Nasıl bir öğrenme ritmi seversin?', [
     { value: 'repetitive_flow', label: 'Ritmik ve tekrara dayalı akış' },
     { value: 'dynamic_variety', label: 'Her seansta yeni senaryo' },
@@ -188,10 +219,14 @@ const ALL_WIZARD_STEPS = [
     { value: 'calm', label: 'Sessizlik ve temizlik' },
     { value: 'portability', label: 'Taşınabilirlik' },
     { value: 'firstWin', label: 'Hızlı ilk sonuç' },
-  ]),
+    { value: 'any', label: 'Özel bir kırmızı çizgim yok' },
+  ], { multi: true, maxSelect: 2 }),
 ];
 const ITEMS_PER_PAGE = 18;
+const RECOMMENDATIONS_PER_PAGE = 12;
 let visibleCatalogLimit = ITEMS_PER_PAGE;
+let visiblePrimaryLimit = RECOMMENDATIONS_PER_PAGE;
+let visibleAltLimit = RECOMMENDATIONS_PER_PAGE;
 const getActiveSteps = mode => ALL_WIZARD_STEPS.filter(s => modes.indexOf(s.mode) <= modes.indexOf(mode));
 const validMode = mode => modes.includes(mode) ? mode : 'quick';
 let selectedTestMode = validMode(read('mode', $$('.hero-mode-option.is-selected')[0]?.dataset.selectMode));
@@ -211,11 +246,13 @@ let lastFocusedEl = null;
 let previousOverflow = '';
 const favorites = new Set(list(read('favorites', [])).map(String).filter(id => hobbiesById.has(id)));
 
-function modeNote(mode) {
+function modeNote(mode, detailed = false) {
   const count = getActiveSteps(mode).length;
   const summary = getTestModeSummary(mode, count);
-  const note = typeof summary === 'string' ? summary : summary?.description ?? summary?.note;
-  return `${modeName(mode)} · ${count} soru${note ? ` · ${note}` : ''}`;
+  const desc = typeof summary === 'string' ? summary : summary?.description ?? summary?.note ?? '';
+  if (!detailed) return desc || `${modeName(mode)} · ${count} soru`;
+  const dur = summary?.duration ? ` · ${summary.duration}` : '';
+  return `${modeName(mode)} (${count} soru${dur})${desc ? ` — ${desc}` : ''}`;
 }
 function selectMode(mode) {
   selectedTestMode = validMode(mode);
@@ -258,7 +295,7 @@ function openModal(id, focusId, opener) {
   if (activeModal instanceof HTMLDialogElement && !activeModal.open) activeModal.showModal();
   $(focusId).focus();
 }
-function renderWizard() {
+function renderWizard(focusHeading = false) {
   const steps = getActiveSteps(selectedTestMode);
   const pickMode = wizardIndex < 0;
   const current = steps[wizardIndex];
@@ -270,27 +307,75 @@ function renderWizard() {
   text('wizard-prev-btn', wizardIndex === 0 ? 'Modu değiştir' : 'Geri');
   text('wizard-next-btn', pickMode ? 'Teste başla' : wizardIndex === steps.length - 1 ? 'Önerilerimi gör' : 'Devam et');
   if (pickMode) {
-    html('wizard-step-content', `<h2>Nasıl bir test istersin?</h2>${modes.map(mode =>
-      `<button type="button" class="wizard-option${mode === selectedTestMode ? ' is-selected' : ''}" data-wizard-mode="${mode}" aria-pressed="${mode === selectedTestMode}">${e(modeNote(mode))}</button>`).join('')}`);
+    html('wizard-step-content', `<h2 tabindex="-1">Nasıl bir test istersin?</h2>${modes.map(mode =>
+      `<button type="button" class="wizard-option${mode === selectedTestMode ? ' is-selected' : ''}" data-wizard-mode="${mode}" aria-pressed="${mode === selectedTestMode}">${e(modeNote(mode, true))}</button>`).join('')}`);
+    if (focusHeading) $('wizard-step-content').querySelector('h2')?.focus({ preventScroll: true });
+    return;
+  }
+  if (current.type === 'range') {
+    const { min, max, step: stepVal, defaultValue } = current.range;
+    const isAny = draft[current.key] === 'any';
+    const rawVal = Number(draft[current.key]);
+    const val = Number.isFinite(rawVal) && rawVal >= min ? Math.min(max, rawVal) : defaultValue;
+    if (!isAny) draft[current.key] = String(val);
+    const info = isAny
+      ? { label: 'Süre kısıtı yok (Fark etmez)', meta: `Tüm ${HOBBIES.length} hobi süre filtresinden geçer` }
+      : formatWeeklyRange(val, max);
+    html('wizard-step-content', `<h2 tabindex="-1">${e(current.title)}</h2>
+      <p class="wizard-hint">Üst sınırını belirle; daha az süre isteyen hobiler de önerilere dahil edilir.</p>
+      <div class="wizard-range-card">
+        <output id="wizard-range-output" for="wizard-range-input">${e(info.label)}</output>
+        <p class="wizard-range-meta" id="wizard-range-meta">${e(info.meta)}</p>
+        <input type="range" id="wizard-range-input" min="${min}" max="${max}" step="${stepVal}" value="${val}" aria-label="${e(current.title)}" aria-valuetext="${e(info.label)}">
+        <div class="range-ends" aria-hidden="true"><span>1 saat</span><span>3–4 saat</span><span>6+ saat</span></div>
+        <button type="button" class="wizard-range-any-btn${isAny ? ' is-selected' : ''}" data-range-any aria-pressed="${isAny}">Süre kısıtım yok (Fark etmez)</button>
+      </div>`);
+    if (focusHeading) $('wizard-step-content').querySelector('h2')?.focus({ preventScroll: true });
     return;
   }
   const choices = current.choices;
-  html('wizard-step-content', `<h2>${e(current.title)}</h2>
+  const currentValues = list(draft[current.key]).map(String);
+  const nonExclusiveChoices = choices.filter(c => !isExclusiveChoice(c.value));
+  const selectedNonExclusive = currentValues.filter(v => !isExclusiveChoice(v));
+  const limitReached = Boolean(current.multi && current.maxSelect && selectedNonExclusive.length >= current.maxSelect);
+  let hint = '';
+  if (current.key === 'priority') {
+    hint = `Seçtiğin başlıkta uymayan hobiler ana listeden elenir · En fazla ${current.maxSelect} seçebilirsin${selectedNonExclusive.length ? ` (${selectedNonExclusive.length}/${current.maxSelect})` : ''}`;
+  } else if (current.multi) {
+    if (current.maxSelect) {
+      hint = `En fazla ${current.maxSelect} seçenek işaretleyebilirsin${selectedNonExclusive.length ? ` · ${selectedNonExclusive.length}/${current.maxSelect} seçildi` : ''}`;
+    } else {
+      const allSelected = nonExclusiveChoices.length > 0 && selectedNonExclusive.length >= nonExclusiveChoices.length;
+      hint = `Birden fazla seçebilirsin${allSelected ? ' · Tümü seçili (fark etmez gibi değerlendirilir)' : selectedNonExclusive.length ? ` · ${selectedNonExclusive.length} seçildi` : ''}`;
+    }
+  }
+  html('wizard-step-content', `<h2 tabindex="-1">${e(current.title)}</h2>${hint ? `<p class="wizard-hint">${e(hint)}</p>` : ''}
     <div class="wizard-options">${choices.map((choice, i) => {
-      const selected = draft[current.key] === choice.value;
-      return `<button type="button" class="wizard-option${selected ? ' is-selected' : ''}" data-choice="${i}" aria-pressed="${selected}">${e(choice.label)}</button>`;
+      const selected = currentValues.includes(String(choice.value));
+      const exclusive = isExclusiveChoice(choice.value);
+      const disabled = Boolean(limitReached && !selected && !exclusive);
+      const classes = ['wizard-option'];
+      if (current.multi) classes.push('is-multi');
+      if (exclusive) classes.push('is-exclusive');
+      if (selected) classes.push('is-selected');
+      if (disabled) classes.push('is-limit-reached');
+      const check = `<span class="option-check${!current.multi ? ' is-single' : ''}" aria-hidden="true">${selected ? '✓' : ''}</span>`;
+      return `<button type="button" class="${classes.join(' ')}" data-choice="${i}" aria-pressed="${selected}"${disabled ? ' disabled' : ''}>${check}<span>${e(choice.label)}</span></button>`;
     }).join('')}</div>`);
+  if (focusHeading) $('wizard-step-content').querySelector('h2')?.focus({ preventScroll: true });
 }
 function startWizard(mode = selectedTestMode) {
   selectMode(mode);
-  draft = { ...answers };
+  const savedDraft = readDraft();
+  draft = savedDraft ? { ...answers, ...savedDraft } : { ...answers };
   wizardIndex = 0;
-  renderWizard();
+  renderWizard(false);
   openModal('wizard-modal', 'close-wizard-btn');
 }
 function finishWizard() {
   answers = { ...draft };
   save('answers', answers);
+  saveDraft(null);
   resultMode = selectedTestMode;
   activePrefs = Object.fromEntries(getActiveSteps(resultMode)
     .filter(s => answers[s.key] !== undefined)
@@ -298,7 +383,7 @@ function finishWizard() {
   recCategory = 'all';
   closeModal();
   evaluate();
-  $('recommendations-section').scrollIntoView({ block: 'start' });
+  $('recommendations-section').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
 }
 
 function getFilteredHobbies() {
@@ -339,8 +424,8 @@ function card(h, rank, alternative = false) {
   const notes = warnings(h);
   return `<article class="hobby-card${recommended ? ' top-match-card' : ''}${alternative ? ' is-alternative' : ''}" data-hobby="${e(h.id)}" style="display:flex;flex-direction:column;height:100%">
     <div class="card-media">${src ? `<img src="${e(src)}" alt="${e(h.imageAlt || h.name)}" loading="lazy" width="800" height="500">` : fallback(h)}
-      ${recommended ? `<span class="card-rank-badge">#${rank}</span>` : ''}
-      <button type="button" class="card-fav-btn" aria-label="${e(h.name)} için favori seçimini değiştir" aria-pressed="${fav}">${icon('heart')}</button></div>
+      ${recommended ? `<span class="card-rank-badge">${alternative ? `Alt. #${rank}` : `#${rank}`}</span>` : ''}
+      <button type="button" class="card-fav-btn" aria-label="${e(h.name)} için favori seçimini değiştir" aria-pressed="${fav}">${icon(fav ? 'heartFilled' : 'heart')}</button></div>
     <div class="card-body" style="display:flex;flex-direction:column;flex:1">
       <div class="card-meta-top"><span class="category-badge">${e(categoryName(h))}</span>
       ${recommended ? `<span class="match-score-pill">%${e(number(h.matchPercentage))} uyum</span>` : ''}</div>
@@ -348,7 +433,7 @@ function card(h, rank, alternative = false) {
       ${alternative ? '<strong class="alternative-badge">Alternatif</strong>' : ''}
       ${recommended ? `<div class="card-reasons"><strong>Neden sana uygun?</strong>${h.reasons?.length ? bullets(h.reasons.slice(0, 3)) : '<p>Belirgin bir uyum gerekçesi bulunamadı.</p>'}</div>` : ''}
       ${recommended && notes.length ? `<p class="card-caveat">${e(notes[0])}</p>` : ''}
-      <div class="card-specs"><span>${e(formatTL(h.budget.initial_setup_min))}</span> <span>${e(h.time_commitment.min_hours_weekly)} sa/hf</span> <span>${e(locationName(h))}</span></div>
+      <div class="card-specs"><span>${e(formatTL(h.budget.initial_setup_min))}</span> <span>${e(h.time_commitment.min_hours_weekly)} saat/hafta</span> <span>${e(locationName(h))}</span></div>
       <div class="card-footer" style="margin-top:auto"><button type="button" class="card-detail-btn" aria-label="${e(h.name)} için detayları incele">Detayları incele</button></div>
     </div></article>`;
 }
@@ -385,13 +470,45 @@ function renderRecommendations() {
   text('recommendation-summary-text', `${activeCriteriaCount} etkin kriterine göre ${primaryMatches.length} ana eşleşme ve ${alternativeMatches.length} alternatif var. ${excludedCount} hobi dışarıda kaldı.`);
   filterBar('rec-category-filter-bar', [...primaryMatches, ...alternativeMatches], recCategory);
   text('primary-group-count', primary.length);
-  html('top-matches-grid', primary.length ? primary.map((h, i) => card(h, i + 1)).join('') :
+  const visiblePrimary = primary.slice(0, visiblePrimaryLimit);
+  html('top-matches-grid', visiblePrimary.length ? visiblePrimary.map((h, i) => card(h, i + 1)).join('') :
     `<div class="empty-state"><p>${primaryMatches.length ? 'Bu kategoride ana eşleşme bulunamadı.' : 'Bu eşikte tüm kısıtlarını karşılayan hobi bulunamadı'}</p><button type="button" data-revise>Kriterlerini güncelle</button></div>`);
+  $('rec-load-more-container')?.remove();
+  if (visiblePrimaryLimit < primary.length) {
+    const remaining = primary.length - visiblePrimaryLimit;
+    const nextBatch = Math.min(RECOMMENDATIONS_PER_PAGE, remaining);
+    const wrap = document.createElement('div');
+    wrap.id = 'rec-load-more-container';
+    wrap.className = 'load-more-wrap';
+    wrap.innerHTML = `<button type="button" id="btn-load-more-recs" class="secondary-btn">Daha fazla öneri gör (+${nextBatch}) · Kalan: ${remaining}</button><p class="fine-print">Toplam ${primary.length} ana eşleşmeden ${visiblePrimary.length} tanesi gösteriliyor.</p>`;
+    $('top-matches-grid').insertAdjacentElement('afterend', wrap);
+    wrap.querySelector('#btn-load-more-recs').addEventListener('click', () => {
+      visiblePrimaryLimit += RECOMMENDATIONS_PER_PAGE;
+      renderRecommendations();
+    });
+  }
   show($('alternative-matches-section'), alternatives.length > 0);
-  html('alternative-matches-grid', alternatives.map((h, i) => card(h, i + 1, true)).join(''));
+  const visibleAlts = alternatives.slice(0, visibleAltLimit);
+  html('alternative-matches-grid', visibleAlts.map((h, i) => card(h, i + 1, true)).join(''));
+  $('alt-load-more-container')?.remove();
+  if (visibleAltLimit < alternatives.length) {
+    const remaining = alternatives.length - visibleAltLimit;
+    const nextBatch = Math.min(RECOMMENDATIONS_PER_PAGE, remaining);
+    const wrap = document.createElement('div');
+    wrap.id = 'alt-load-more-container';
+    wrap.className = 'load-more-wrap';
+    wrap.innerHTML = `<button type="button" id="btn-load-more-alts" class="secondary-btn">Daha fazla alternatif gör (+${nextBatch}) · Kalan: ${remaining}</button><p class="fine-print">Toplam ${alternatives.length} alternatiften ${visibleAlts.length} tanesi gösteriliyor.</p>`;
+    $('alternative-matches-grid').insertAdjacentElement('afterend', wrap);
+    wrap.querySelector('#btn-load-more-alts').addEventListener('click', () => {
+      visibleAltLimit += RECOMMENDATIONS_PER_PAGE;
+      renderRecommendations();
+    });
+  }
   show($('btn-upgrade-test'), resultMode !== modes.at(-1));
 }
 function evaluate() {
+  visiblePrimaryLimit = RECOMMENDATIONS_PER_PAGE;
+  visibleAltLimit = RECOMMENDATIONS_PER_PAGE;
   results = evaluateHobbyRecommendations(HOBBIES, activePrefs, resultMode, { threshold: currentThresholdPercent });
   renderRecommendations();
 }
@@ -414,7 +531,7 @@ function toggleFavorite(id) {
 function updateDetailFavorite() {
   const pressed = favorites.has(String(currentHobby.id));
   $('modal-fav-btn').setAttribute('aria-pressed', String(pressed));
-  html('modal-fav-btn', `${icon('heart')} ${pressed ? 'Favorilerimden çıkar' : 'Favorilerime ekle'}`);
+  html('modal-fav-btn', `${icon(pressed ? 'heartFilled' : 'heart')} ${pressed ? 'Favorilerimden çıkar' : 'Favorilerime ekle'}`);
 }
 const mandatoryCost = h => list(h.starter_kit).reduce((sum, k) => sum + (k.is_mandatory ? Number(k.approx_cost) || 0 : 0), 0);
 function firstTry(h) {
@@ -439,7 +556,7 @@ function materials(h) {
   };
   return group(true) + group(false) + row('Minimum zorunlu başlangıç', formatTL(mandatoryCost(h))) +
     row('Aylık tahmini tekrarlayan gider', formatTL(h.budget.monthly_recurring_min)) +
-    `<p>${e(APP_META.priceDisclaimer)}</p>` + row('Son kontrol', h.budget.price_verified_at || 'Tarih belirtilmedi');
+    `<p>${e(APP_META.priceDisclaimer)}</p>` + row('Son kontrol', formatVerifiedDate(h.budget.price_verified_at));
 }
 function resources(h) {
   return section('Öğrenme kaynakları', `<ul>${list(h.learning_resources).map(r => {
@@ -456,10 +573,11 @@ function matchPanel(h) {
   const details = [...list(h.criterionDetails)].sort((a, b) => b.contributionPercent - a.contributionPercent);
   return `<h3>%${e(number(h.matchPercentage))} uyum</h3>` + section('Neden sana uygun?', bullets(h.reasons)) +
     section('Dikkat etmen gerekenler', warnings(h).length ? bullets(warnings(h)) : '<p>Ek bir uyarı yok.</p>') +
-    `<details><summary>Kriterlerin katkısını incele</summary><ul>${details.map(d => {
+    `<details><summary>Kriterlerin uyumunu ve puan payını incele</summary><ul>${details.map(d => {
+      const fitPct = Math.round((Number(d.fit) || 0) * 100);
       const contribution = Number(d.contributionPercent) || 0;
-      return `<li><strong>${e(d.label)}</strong> · %${e(number(contribution))}
-        <progress max="100" value="${Math.max(0, Math.min(100, contribution))}" aria-label="${e(d.label)}"></progress>
+      return `<li><strong>${e(d.label)}</strong> · Uyum: %${e(number(fitPct))} <span class="criterion-weight-share">(Puan payı: %${e(number(contribution))})</span>
+        <progress max="100" value="${Math.max(0, Math.min(100, fitPct))}" aria-label="${e(d.label)} uyumu %${e(number(fitPct))}"></progress>
         ${row('Tercihin', d.userChoiceLabel)}${row('Hobinin özelliği', d.hobbyFact)}
         <p>${e(d.reason)}</p>${d.caveat ? `<p class="card-caveat">${e(d.caveat)}</p>` : ''}</li>`;
     }).join('')}</ul></details>`;
@@ -497,7 +615,7 @@ function openDetail(h, scored, opener) {
   text('modal-difficulty-badge', label(lookup(DIFFICULTY_LABELS, h.difficulty), h.difficulty));
   text('modal-title', h.name);
   text('modal-tagline', h.shortDescription);
-  text('modal-time-val', `${h.time_commitment.min_hours_weekly} sa/hf`);
+  text('modal-time-val', `${h.time_commitment.min_hours_weekly} saat/hafta`);
   text('modal-first-try-val', `${h.first_try_guide.duration_minutes} dakika`);
   text('modal-budget-val', formatTL(h.budget.initial_setup_min));
   text('modal-env-val', locationName(h));
@@ -536,7 +654,11 @@ async function copyCurrentHobbyPlan() {
       field.select();
     } else { field.remove(); $('btn-share-hobby').focus(); }
   }
-  if (currentHobby === h) text('btn-share-hobby', copied ? 'Plan kopyalandı' : 'Seçili planı kopyalayabilirsin');
+  if (currentHobby === h) {
+    const msg = copied ? 'Plan kopyalandı' : 'Seçili planı kopyalayabilirsin';
+    text('btn-share-hobby', msg);
+    announce(msg);
+  }
 }
 function simulator() {
   const input = $('screentime-slider');
@@ -544,22 +666,28 @@ function simulator() {
   const s = calculateTimeSimulator(daily);
   const hoursFmt = s.yearlyHoursFormatted ?? number(s.yearlyHours);
   const daysFmt = s.yearlyDaysFormatted ?? number(s.yearlyDays);
+  const remainingFmt = s.scenarios?.[0]?.remainingHoursFormatted ?? number(s.yearlyHours - s.allocatedYearlyHours);
+  input.setAttribute('aria-valuetext', `Günde ${number(s.dailyHours ?? daily)} saat ekran süresi`);
   text('st-hours-display', number(s.dailyHours ?? daily));
   text('st-yearly-hours', `${hoursFmt} saat / yıl`);
   text('st-yearly-days', `≈ ${daysFmt} tam gün kesintisiz ekran`);
   text('st-awake-percent', `%${number(s.awakePercent)}`);
   text('st-achieve-hours-highlight', `${hoursFmt} saat / yıl`);
   text('st-awake-note', TIME_SIMULATOR_CONFIG.awakeAssumption);
-  text('st-simulator-disclaimer', s.disclaimer ?? TIME_SIMULATOR_CONFIG.disclaimer);
+  html('st-simulator-disclaimer', `Seçenekler bağımsız alternatiflerdir; ekran sürenin yalnızca <strong class="fraction-emphasis">5’te 1’ini (günde ${e(s.allocatedDailyLabel)})</strong> tek bir hobiye ayırsaydın · Kalan ekran süresi: ${e(remainingFmt)} saat/yıl.`);
   html('st-scenarios-grid', (s.scenarios ?? []).map(item =>
     `<article class="scenario-card">
       <div class="scenario-card-head">
-        <span class="scenario-icon" aria-hidden="true">${icon(item.icon, 20)}</span>
+        <span class="scenario-icon" aria-hidden="true">${icon(item.icon, 18)}</span>
         <h4>${e(item.label)}</h4>
+        <button type="button" class="scenario-toggle-btn" aria-label="${e(item.label)} varsayımını gör" aria-expanded="false" aria-controls="scenario-note-${e(item.id)}">${icon('info', 16)}</button>
       </div>
-      <p>${e(item.cadence)}</p>
-      <strong>${e(item.valueText)} ${e(item.unitText)}</strong>
-      <small>${e(number(item.yearlyHoursUsed))} saat/yıl · Ekran sürenin %${e(number(item.screenSharePercent))}’i · ${e(item.assumption)}</small>
+      <strong class="scenario-value">${e(item.valueText)} ${e(item.unitText)}</strong>
+      <p class="scenario-cadence">${e(item.cadence)}</p>
+      <div class="scenario-popover" id="scenario-note-${e(item.id)}">
+        <span class="scenario-popover-meta">${e(number(item.yearlyHoursUsed))} saat/yıl · 5’te 1’i · Kalan: ${e(item.remainingHoursFormatted)} saat/yıl</span>
+        <span>${e(item.assumption)}</span>
+      </div>
     </article>`).join(''));
   save('dailyHours', daily);
 }
@@ -589,7 +717,7 @@ function bindCards(gridId, recommended) {
 function init() {
   inject();
   initClarityConsent();
-  text('hero-eyebrow', `${HOBBIES.length} hobi · Gerçek maliyet ve başlangıç rehberi`);
+  text('hero-eyebrow', `${HOBBIES.length} hobi · Şeffaf başlangıç maliyeti ve rehber`);
   selectMode(selectedTestMode);
   for (const el of $$('.hero-mode-option[data-select-mode]')) el.addEventListener('click', () => selectMode(el.dataset.selectMode));
   on('mobile-menu-btn', 'click', () => menu($('mobile-menu-btn').getAttribute('aria-expanded') !== 'true'));
@@ -600,14 +728,14 @@ function init() {
   for (const id of ['btn-show-all-hobbies', 'hero-browse-catalog', 'manifesto-view-catalog-btn']) on(id, 'click', event => {
     event.preventDefault();
     menu(false);
-    $('catalog-section').scrollIntoView({ behavior: 'smooth' });
+    $('catalog-section').scrollIntoView({ behavior: scrollBehavior() });
   });
   on('btn-nav-manifesto', 'click', event => {
     event.preventDefault();
     menu(false);
-    ($('manifesto-section') ?? $('screentime-slider').closest('section') ?? $('screentime-slider')).scrollIntoView({ behavior: 'smooth' });
+    ($('manifesto-section') ?? $('screentime-slider').closest('section') ?? $('screentime-slider')).scrollIntoView({ behavior: scrollBehavior() });
   });
-  on('btn-methodology', 'click', event => {
+  for (const id of ['btn-methodology', 'footer-methodology-btn']) on(id, 'click', event => {
     event.preventDefault();
     openModal('methodology-modal', 'close-methodology-btn');
   });
@@ -629,30 +757,68 @@ function init() {
       (event.shiftKey ? elements.at(-1) : elements[0]).focus();
     }
   });
+  on('wizard-step-content', 'input', event => {
+    if (event.target.id !== 'wizard-range-input') return;
+    const s = getActiveSteps(selectedTestMode)[wizardIndex];
+    if (s?.type !== 'range') return;
+    const val = Number(event.target.value);
+    draft[s.key] = String(val);
+    saveDraft(draft);
+    const info = formatWeeklyRange(val, s.range.max);
+    text('wizard-range-output', info.label);
+    text('wizard-range-meta', info.meta);
+    event.target.setAttribute('aria-valuetext', info.label);
+    $('wizard-step-content').querySelector('[data-range-any]')?.classList.remove('is-selected');
+    $('wizard-step-content').querySelector('[data-range-any]')?.setAttribute('aria-pressed', 'false');
+  });
   on('wizard-step-content', 'click', event => {
     const btn = event.target.closest('button');
-    if (!btn) return;
+    if (!btn || btn.disabled) return;
+    let clickedIdx = null;
     if (btn.hasAttribute('data-change-mode')) wizardIndex = -1;
     else if (btn.dataset.wizardMode) selectMode(btn.dataset.wizardMode);
-    else if (btn.hasAttribute('data-choice')) {
+    else if (btn.hasAttribute('data-range-any')) {
       const s = getActiveSteps(selectedTestMode)[wizardIndex];
-      const choice = s.choices[Number(btn.dataset.choice)];
-      if (choice) draft[s.key] = choice.value;
-      else delete draft[s.key];
+      if (draft[s.key] === 'any') delete draft[s.key];
+      else draft[s.key] = 'any';
+      saveDraft(draft);
+      renderWizard(false);
+      $('wizard-step-content').querySelector('[data-range-any]')?.focus();
+      return;
+    } else if (btn.hasAttribute('data-choice')) {
+      clickedIdx = Number(btn.dataset.choice);
+      const s = getActiveSteps(selectedTestMode)[wizardIndex];
+      const choice = s.choices[clickedIdx];
+      if (!choice) delete draft[s.key];
+      else if (!s.multi) draft[s.key] = choice.value;
+      else if (isExclusiveChoice(choice.value)) draft[s.key] = choice.value;
+      else {
+        const next = list(draft[s.key]).map(String).filter(v => !isExclusiveChoice(v));
+        const pos = next.indexOf(String(choice.value));
+        if (pos >= 0) next.splice(pos, 1);
+        else if (!s.maxSelect || next.length < s.maxSelect) next.push(String(choice.value));
+        if (next.length) draft[s.key] = next;
+        else delete draft[s.key];
+      }
+      saveDraft(draft);
     }
-    renderWizard();
-    ($('wizard-step-content').querySelector('[aria-pressed="true"]') ?? $('wizard-next-btn')).focus();
+    renderWizard(false);
+    const target = clickedIdx !== null
+      ? $('wizard-step-content').querySelector(`[data-choice="${clickedIdx}"]`)
+      : $('wizard-step-content').querySelector('[aria-pressed="true"]');
+    (target ?? $('wizard-next-btn')).focus();
   });
-  on('wizard-prev-btn', 'click', () => { wizardIndex = Math.max(-1, wizardIndex - 1); renderWizard(); });
+  on('wizard-prev-btn', 'click', () => { wizardIndex = Math.max(-1, wizardIndex - 1); renderWizard(true); });
   on('wizard-next-btn', 'click', () => {
     if (wizardIndex === getActiveSteps(selectedTestMode).length - 1) finishWizard();
-    else { wizardIndex++; renderWizard(); }
+    else { wizardIndex++; renderWizard(true); }
   });
   on('btn-recalculate', 'click', () => startWizard(resultMode ?? selectedTestMode));
   on('btn-upgrade-test', 'click', () => startWizard(modes[Math.min(modes.length - 1, modes.indexOf(resultMode) + 1)]));
   on('btn-clear-recommendations', 'click', () => {
     results = null; resultMode = null; activePrefs = {}; answers = {}; draft = {};
     save('answers', {});
+    saveDraft(null);
     renderRecommendations();
     $('open-wizard-btn').focus();
   });
@@ -681,7 +847,7 @@ function init() {
   });
   on('rec-category-filter-bar', 'click', event => {
     const btn = event.target.closest('[data-category]');
-    if (btn) { recCategory = btn.dataset.category; renderRecommendations(); }
+    if (btn) { recCategory = btn.dataset.category; visiblePrimaryLimit = RECOMMENDATIONS_PER_PAGE; visibleAltLimit = RECOMMENDATIONS_PER_PAGE; renderRecommendations(); }
   });
   on('hobby-search-input', 'input', () => { visibleCatalogLimit = ITEMS_PER_PAGE; renderCatalog(); });
   for (const id of ['budget-filter-select', 'location-filter-select']) on(id, 'change', () => { visibleCatalogLimit = ITEMS_PER_PAGE; renderCatalog(); });
@@ -722,6 +888,32 @@ function init() {
   });
   $('screentime-slider').value = read('dailyHours', TIME_SIMULATOR_CONFIG.defaultDailyHours ?? $('screentime-slider').value);
   on('screentime-slider', 'input', simulator);
+  const closeScenarioPopovers = (except = null) => {
+    for (const btn of $$('#st-scenarios-grid .scenario-toggle-btn[aria-expanded="true"]')) {
+      const card = btn.closest('.scenario-card');
+      if (card === except) continue;
+      card?.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  };
+  const toggleScenarioPopover = btn => {
+    const card = btn.closest('.scenario-card');
+    const nextOpen = btn.getAttribute('aria-expanded') !== 'true';
+    closeScenarioPopovers(card);
+    card?.classList.toggle('is-open', nextOpen);
+    btn.setAttribute('aria-expanded', String(nextOpen));
+  };
+  on('st-scenarios-grid', 'click', event => {
+    const card = event.target.closest('.scenario-card');
+    const btn = card?.querySelector('.scenario-toggle-btn');
+    if (btn) toggleScenarioPopover(btn);
+  });
+  document.addEventListener('click', event => {
+    if (!event.target.closest('#st-scenarios-grid .scenario-card')) closeScenarioPopovers();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeScenarioPopovers();
+  });
   simulator();
   renderCatalog();
   renderRecommendations();
