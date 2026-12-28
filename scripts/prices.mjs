@@ -104,7 +104,7 @@ function roundTo(amount, step) {
 
 function validateNonNegativeNumber(raw, context) {
   const num = Number(raw);
-  if (raw === '' || raw == null || !Number.isFinite(num) || num < 0) {
+  if (typeof raw === 'boolean' || !String(raw ?? '').trim() || !Number.isFinite(num) || num < 0) {
     throw new Error(`Geçersiz tutar (${context}): ${raw}`);
   }
   return num;
@@ -116,13 +116,13 @@ function writeHobbies(hobbies) {
 }
 
 function syncHobbies(hobbies, dateOverride) {
-  const verifiedAt = dateOverride || APP_META.priceVerifiedAt;
-  if (!/^\d{4}-\d{2}$/.test(verifiedAt)) {
-    throw new Error(`Geçersiz tarih formatı (--date=YYYY-MM bekleniyor): ${verifiedAt}`);
+  if (dateOverride !== undefined && !/^[1-9]\d{3}-(0[1-9]|1[0-2])$/.test(dateOverride)) {
+    throw new Error(`Geçersiz tarih (--date=YYYY-MM bekleniyor): ${dateOverride}`);
   }
   let changed = 0;
   for (const h of hobbies) {
     if (!h.budget) h.budget = { currency: 'TRY', is_estimated: true };
+    const verifiedAt = dateOverride ?? h.budget.price_verified_at ?? APP_META.priceVerifiedAt;
     const mandSum = (h.starter_kit || [])
       .filter((k) => k.is_mandatory)
       .reduce((sum, k) => sum + (Number(k.approx_cost) || 0), 0);
@@ -240,15 +240,17 @@ function cmdImport(flags) {
   }
 
   for (const [hobbyId, bucket] of grouped.entries()) {
-    if (bucket.items.length === 0) {
-      throw new Error(`"${hobbyId}" için starter_kit boş olamaz.`);
-    }
     const h = byId.get(hobbyId);
+    // Tek bir hobinin tüm satırları gerekli. Eksik veya yinelenen satırlar fiyatı değiştirmesin.
+    const expectedItems = new Set(h.starter_kit.map(k => k.item));
+    if (bucket.items.length !== h.starter_kit.length || bucket.items.some(k => !expectedItems.delete(k.item))) {
+      throw new Error(`${hobbyId} için eksik, yinelenen veya tanınmayan ekipman. Güncel CSV'nin tüm ekipman satırlarını kullan.`);
+    }
     h.budget.monthly_recurring_min = bucket.monthly;
     h.starter_kit = bucket.items;
   }
 
-  const changed = syncHobbies(hobbies, flags.date);
+  const changed = syncHobbies([...grouped.keys()].map(id => byId.get(id)), flags.date);
   writeHobbies(hobbies);
   console.log(`CSV içe aktarıldı: ${grouped.size} hobi işlendi, ${changed} bütçe kaydı senkronlandı.`);
 }
@@ -271,7 +273,10 @@ function cmdScale(flags) {
   }
   const category = flags.category ? String(flags.category) : null;
   const hobbies = cloneHobbies();
-  let touched = 0;
+  if (category && !hobbies.some(h => h.category === category)) {
+    throw new Error(`Bilinmeyen kategori: ${category}`);
+  }
+  const touched = [];
 
   for (const h of hobbies) {
     if (category && h.category !== category) continue;
@@ -290,12 +295,12 @@ function cmdScale(flags) {
       if (nextMonthly !== prevMonthly) modified = true;
       h.budget.monthly_recurring_min = nextMonthly;
     }
-    if (modified) touched++;
+    if (modified) touched.push(h);
   }
 
-  const changed = syncHobbies(hobbies, flags.date);
-  writeHobbies(hobbies);
-  console.log(`Ölçekleme tamamlandı (factor=${factor}, round=${roundStep}${category ? `, category=${category}` : ''}): ${touched} hobi güncellendi, ${changed} bütçe kaydı senkronlandı.`);
+  const changed = syncHobbies(touched, flags.date);
+  if (touched.length) writeHobbies(hobbies);
+  console.log(`Ölçekleme tamamlandı (factor=${factor}, round=${roundStep}${category ? `, category=${category}` : ''}): ${touched.length} hobi güncellendi, ${changed} bütçe kaydı senkronlandı.`);
 }
 
 function cmdApply(flags) {
@@ -341,7 +346,7 @@ function cmdApply(flags) {
     applied++;
   }
 
-  const changed = syncHobbies(hobbies, flags.date);
+  const changed = syncHobbies(Object.keys(patch).map(id => byId.get(id)), flags.date);
   writeHobbies(hobbies);
   console.log(`Yama uygulandı: ${applied} hobi güncellendi, ${changed} bütçe kaydı senkronlandı.`);
 }
