@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { scheduleFor } from '../src/schedule.js';
 import { HOBBIES } from '../src/data/hobbies.js';
 import { HOBBY_MEDIA } from '../src/data/hobbyMedia.js';
 import { getBudgetTier } from '../src/config/appConfig.js';
@@ -46,7 +47,7 @@ for (const h of HOBBIES) {
   const mandSum = (h.starter_kit || []).filter(k => k.is_mandatory).reduce((s, k) => s + (Number(k.approx_cost) || 0), 0);
   if (mandSum !== b.initial_setup_min) errors.push(`${tag} Budget mismatch: initial_setup_min=${b.initial_setup_min} vs mandatorySum=${mandSum}`);
   if (b.tier !== getBudgetTier(b.initial_setup_min)) errors.push(`${tag} Budget tier mismatch: ${b.tier} vs expected ${getBudgetTier(b.initial_setup_min)}`);
-  if (!b.price_verified_at) warnings.push(`${tag} Missing price_verified_at`);
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(b.price_verified_at)) errors.push(`${tag} Missing price_verified_at`);
   if ((h.starter_kit || []).length === 0) errors.push(`${tag} Empty starter_kit`);
 
   // 5. Motivation vector bounds
@@ -74,13 +75,13 @@ for (const h of HOBBIES) {
   const plan = h.seven_day_plan;
   if (!Array.isArray(plan) || plan.length !== 7) errors.push(`${tag} seven_day_plan must have exactly 7 days (got ${plan?.length})`);
   else {
-    const totalMin = plan.reduce((s, d) => s + (Number(d.duration_minutes) || 0), 0);
-    const expectedMin = (h.time_commitment?.min_hours_weekly || 1) * 60;
-    if (totalMin <= 0) errors.push(`${tag} seven_day_plan total duration is 0`);
-    else if (totalMin < expectedMin * 0.45 || totalMin > expectedMin * 1.65) {
-      warnings.push(`${tag} 7-day total (${totalMin} dk) drifts from min_hours_weekly (${expectedMin} dk)`);
+    const { total, hours } = scheduleFor(h);
+    if (!Number.isFinite(h.time_commitment?.min_hours_weekly) || h.time_commitment.min_hours_weekly <= 0) {
+      errors.push(`${tag} Invalid minimum weekly hours`);
     }
+    if (total <= 0 || !Number.isFinite(hours) || Math.round(hours * 60) < total) errors.push(`${tag} Weekly hours below plan`);
     for (const d of plan) {
+      if (!Number.isInteger(d.duration_minutes) || d.duration_minutes < 0) errors.push(`${tag} Invalid duration day ${d.day}`);
       if (!d.title || !d.goal || !d.activity) errors.push(`${tag} Incomplete day ${d.day} in seven_day_plan`);
     }
   }

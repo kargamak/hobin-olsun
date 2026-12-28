@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { choicesFor, getActiveSteps, restoreAnswers } from '../src/quiz.js';
+import { scheduleFor } from '../src/schedule.js';
 import { HOBBIES } from '../src/data/hobbies.js';
 import { BUDGET_TIERS, MONTHLY_BUDGET_TIERS } from '../src/config/appConfig.js';
 import { evaluateHobbyRecommendations as evaluate, isHardConstraintViolated } from '../src/scoringEngine.js';
@@ -145,8 +147,8 @@ for (const [prefs, field, boundary, key] of [
   [{ budgetLimit: 'medium' }, 'setup', Math.round(MED_MAX * 1.1), 'budget'],
   [{ monthlyBudget: 'low' }, 'monthly', Math.round(M_LOW * 1.1), 'monthly'],
   [{ monthlyBudget: 'medium' }, 'monthly', Math.round(M_MED * 1.1), 'monthly'],
-  [{ monthlyBudget: 'up_to_200' }, 'monthly', Math.round(M_LOW * 1.1), 'monthly'],
-  [{ monthlyBudget: 'up_to_500' }, 'monthly', Math.round(M_MED * 1.1), 'monthly'],
+  [{ monthlyBudget: 'up_to_200' }, 'monthly', 220, 'monthly'],
+  [{ monthlyBudget: 'up_to_500' }, 'monthly', 550, 'monthly'],
   [{ weeklyHours: 4 }, 'hours', 5, 'time'],
 ]) {
   const delta = field === 'hours' ? 0.01 : 1;
@@ -221,4 +223,41 @@ assert.equal(getHobby('tie-dye-textile').group, 'excluded');
 assert.equal(getHobby('gorunur-onarim').group, 'primary');
 assert.equal(craft.allScored.find(h => h.name === 'Şiş örgüsü').group, 'alternative');
 assert.ok(craft.primaryMatches.every(h => h.time_commitment.min_hours_weekly <= 2 && h.environment.mess_level === 'clean'));
+// Saved budgets must stay selectable and never silently increase.
+for (const [key, old, expected] of [['budgetLimit', 'low', '800'], ['budgetLimit', 'medium', '2500'],
+  ['monthlyBudget', 'up_to_200', '200'], ['monthlyBudget', 'up_to_500', '500']]) {
+  const saved = restoreAnswers({ [key]: old });
+  assert.equal(saved[key], expected);
+  assert.deepEqual(restoreAnswers(saved), saved);
+  const step = getActiveSteps('detailed').find(s => s.key === key);
+  assert.ok(choicesFor(step, saved).some(c => c.value === expected));
+  const cost = key === 'budgetLimit' ? 'setup' : 'monthly';
+  assert.equal(score({ ...goal, ...saved, priority: 'budget' }, { [cost]: Number(expected) + 1 }).group, 'excluded');
+}
+
+const screenFree = evaluate(HOBBIES, { priority: 'no_screen' }, 'detailed');
+assert.ok(screenFree.filterOnly);
+assert.equal(screenFree.filteredMatches.length, HOBBIES.filter(h => !h.requires_screen).length);
+assert.ok(screenFree.filteredMatches.every(h => !h.requires_screen));
+assert.equal(screenFree.filteredMatches.length + screenFree.excludedCount, HOBBIES.length);
+assert.ok(screenFree.filteredMatches.length > 0);
+assert.ok(!evaluate(HOBBIES, {}).filterOnly);
+for (const id of ['geocaching', 'k-pop-koreografisi', 'film-kulubu-ve-film-cozumleme']) {
+  const h = HOBBIES.find(h => h.id === id);
+  assert.ok(isHardConstraintViolated(h, { screenAttitude: 'no_screen' }), id);
+}
+
+const pasta = HOBBIES.find(h => h.id === 'taze-makarna-yapimi');
+assert.equal(scheduleFor(pasta).total, 190);
+assert.ok(isHardConstraintViolated(pasta, { weeklyHours: 2, priority: 'time' }));
+for (const sessionLength of ['micro', 'deep']) {
+  const prefs = { sessionLength, priority: 'time' };
+  const result = evaluate(HOBBIES, prefs, 'detailed');
+  assert.ok(result.primaryMatches.length);
+  for (const h of result.allScored) {
+    const longest = Math.max(...h.seven_day_plan.map(d => d.duration_minutes));
+    assert.equal(h.group === 'excluded', sessionLength === 'micro' ? longest > 30 : longest < 60, h.id);
+    assert.ok(scheduleFor(h).hours * 60 >= scheduleFor(h).total - 1e-8);
+  }
+}
 console.log('Scoring rules and catalog examples passed.');

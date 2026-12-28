@@ -1,9 +1,11 @@
+import { formatHours, scheduleFor } from './schedule.js';
+import { choicesFor, getActiveSteps, isExclusiveChoice, modes, restoreAnswers } from './quiz.js';
 import { inject, track } from '@vercel/analytics';
 import { initClarityConsent } from './clarity.js';
 import { HOBBIES } from './data/hobbies.js';
 import { evaluateHobbyRecommendations, getMissingPriorityAnswers } from './scoringEngine.js';
 import {
-  APP_META, TEST_MODES, BUDGET_TIERS, MONTHLY_BUDGET_TIERS, CATEGORIES, LOCATION_OPTIONS,
+  APP_META, TEST_MODES, BUDGET_TIERS, CATEGORIES, LOCATION_OPTIONS,
   DIFFICULTY_LABELS, LEARNING_CURVE_LABELS, MESS_LABELS, NOISE_LABELS,
   SOCIAL_LABELS, MATCH_THRESHOLDS, TIME_SIMULATOR_CONFIG, formatTL,
   formatBudgetRange, formatVerifiedDate, getBudgetTier, getTestModeSummary, calculateTimeSimulator,
@@ -77,148 +79,20 @@ function save(key, value) {
   catch { /* Depolama kapalıyken oturum bellekte sürer. */ }
 }
 
-const modes = ['quick', 'balanced', 'detailed'];
 const modeNames = { quick: 'Hızlı', balanced: 'Dengeli', detailed: 'Detaylı' };
 const modeName = mode => label(lookup(TEST_MODES, mode), modeNames[mode]);
-const step = (mode, key, title, choices, options = {}) => ({
-  mode, key, title, choices,
-  type: options.type ?? 'choice',
-  range: options.range ?? null,
-  multi: Boolean(options.multi),
-  maxSelect: options.maxSelect ?? null,
-});
-const isExclusiveChoice = value => value === 'any' || value === 'flexible';
 function formatWeeklyRange(val, max) {
-  const count = HOBBIES.filter(h => (h.time_commitment?.min_hours_weekly ?? 0) <= val).length;
+  const count = val >= max ? HOBBIES.length : HOBBIES.filter(h => scheduleFor(h).hours <= val).length;
   return {
     label: val >= max ? `${max}+ saat / hafta` : `En fazla ${val} saat / hafta`,
     meta: count === HOBBIES.length ? `Tüm ${count} hobi bu süreye uyuyor` : `${count} hobi bu süreye uyuyor`,
   };
 }
-const ALL_WIZARD_STEPS = [
-  // Quick (8 core questions)
-  step('quick', 'interest', 'Bir hobiden en çok ne bekliyorsun?', [
-    { value: 'craft_making', label: 'Elimle somut bir şey üretmek' },
-    { value: 'mental_focus', label: 'Zihnimi zorlamak ve odaklanmak' },
-    { value: 'physical_movement', label: 'Bedenimi hareket ettirmek' },
-    { value: 'digital_creative', label: 'Dijital dünyada üretmek' },
-    { value: 'collecting_curation', label: 'Keşfetmek, tatmak ve biriktirmek' },
-    { value: 'any', label: 'Henüz bilmiyorum, her alana açığım' },
-  ], { multi: true }),
-  step('quick', 'budgetLimit', 'Başlangıçta ne kadar bütçe ayırabilirsin?', [
-    { value: 'zero', label: 'Ücretsiz (0 TL)' },
-    { value: 'low', label: `${formatTL(BUDGET_TIERS.low.max)}’ye kadar` },
-    { value: 'medium', label: `${formatTL(BUDGET_TIERS.medium.max)}’ye kadar` },
-    { value: 'flexible', label: 'Esnek (bütçe kısıtı yok)' },
-  ]),
-  step('quick', 'weeklyHours', 'Haftada ortalama kaç saat ayırabilirsin?', [], {
-    type: 'range',
-    range: { min: 1, max: 6, step: 1, defaultValue: 3 },
-  }),
-  step('quick', 'screenAttitude', 'Ekran kullanımına nasıl bakıyorsun?', [
-    { value: 'no_screen', label: 'Sıfır ekran (analog ve dokunsal)' },
-    { value: 'screen_preferred', label: 'Ekran başında dijital üretim' },
-    { value: 'flexible', label: 'Fark etmez, ikisine de açığım' },
-  ]),
-  step('quick', 'location', 'Hobini nerede yapmak istersin?', [
-    { value: 'indoor_desk', label: 'Çalışma masasında' },
-    { value: 'indoor_room', label: 'Evde ayrı bir köşede / mutfakta' },
-    { value: 'outdoor', label: 'Açık havada ve doğada' },
-    { value: 'specialized_venue', label: 'Özel salon veya atölyede' },
-    { value: 'any', label: 'Fark etmez, esneğim' },
-  ], { multi: true }),
-  step('quick', 'physicalIntensity', 'Nasıl bir fiziksel aktivite seviyesi arıyorsun?', [
-    { value: 'sedentary', label: 'Dingin / hareketsiz (masa başı)' },
-    { value: 'light', label: 'Hafif ve dengeli hareket' },
-    { value: 'active', label: 'Yüksek tempolu ve terleten aktivite' },
-    { value: 'flexible', label: 'Fark etmez, esneğim' },
-  ], { multi: true }),
-  step('quick', 'messTolerance', 'Dağınıklık ve temizlik toleransın nedir?', [
-    { value: 'clean', label: 'Sıfır dağınıklık, temiz kalsın' },
-    { value: 'moderate', label: 'Makul, kolay toplanabilir' },
-    { value: 'heavy', label: 'Dağınıklık sorun değil' },
-  ]),
-  step('quick', 'noiseTolerance', 'Ortamında ses düzeyi nasıl olmalı?', [
-    { value: 'silent', label: 'Çok sessiz olmalı' },
-    { value: 'moderate', label: 'Hafif ses sorun değil' },
-    { value: 'any', label: 'Fark etmez' },
-  ]),
-  // Balanced (+6 = 14)
-  step('balanced', 'sessionLength', 'Tek bir oturumda ne kadar zaman ayırmak istersin?', [
-    { value: 'micro', label: '15–30 dakikalık kısa seanslar' },
-    { value: 'deep', label: '1–2+ saatlik derinleşme seansları' },
-    { value: 'any', label: 'Fark etmez' },
-  ]),
-  step('balanced', 'firstWinSpeed', 'İlk somut sonucu ne kadar çabuk görmek istersin?', [
-    { value: 'immediate', label: 'İlk günden somut sonuç' },
-    { value: 'patient', label: 'Sabırlıyım, sürece yayılabilir' },
-    { value: 'any', label: 'Fark etmez' },
-  ]),
-  step('balanced', 'monthlyBudget', 'Başladıktan sonra aylık ne kadar sarf gideri kabul edersin?',
-    Object.values(MONTHLY_BUDGET_TIERS).map(({ id, label: textLabel }) => ({ value: id, label: textLabel }))),
-  step('balanced', 'storageFootprint', 'Ekipman için evde ne kadar yer ayırabilirsin?', [
-    { value: 'pocket', label: 'Tek çekmece veya küçük çanta' },
-    { value: 'box', label: 'Orta boy bir kutu / raf' },
-    { value: 'dedicated', label: 'Geniş alan ayırabilirim' },
-  ]),
-  step('balanced', 'mentalState', 'Bu hobi sana en çok ne hissettirmeli?', [
-    { value: 'zen', label: 'Zihni boşaltma ve dinginlik' },
-    { value: 'challenge', label: 'Problem çözme ve meydan okuma' },
-    { value: 'creative_spark', label: 'Yaratıcı kıvılcım ve estetik ifade' },
-    { value: 'any', label: 'Fark etmez' },
-  ], { multi: true }),
-  step('balanced', 'socialStyle', 'Tek başına mı, başkalarıyla mı yapmayı seversin?', [
-    { value: 'solo', label: 'Tek başıma, kendi ritmimde' },
-    { value: 'social', label: 'Topluluk veya arkadaşlarla' },
-    { value: 'any', label: 'Fark etmez' },
-  ]),
-  // Detailed (+6 = 20)
-  step('detailed', 'portability', 'Hobini yanında taşımak ister misin?', [
-    { value: 'portable', label: 'Taşınabilir olsun (çanta/seyahat)' },
-    { value: 'fixed', label: 'Evde sabit yerde olabilir' },
-    { value: 'any', label: 'Fark etmez' },
-  ]),
-  step('detailed', 'outputType', 'Sonunda elinde ne kalmasını istersin?', [
-    { value: 'physical_object', label: 'Somut fiziksel bir eser' },
-    { value: 'digital_skill', label: 'Dijital ürün veya yeni beceri' },
-    { value: 'experience_curation', label: 'Deneyim, lezzet ve koleksiyon' },
-    { value: 'any', label: 'Fark etmez' },
-  ], { multi: true }),
-  step('detailed', 'structureStyle', 'Hangi çalışma tarzı sana daha rahat gelir?', [
-    { value: 'forgiving', label: 'Hata kaldıran ve serbest akış' },
-    { value: 'precise', label: 'Titiz, ölçülü ve kuralcı' },
-    { value: 'any', label: 'Fark etmez' },
-  ]),
-  step('detailed', 'sensoryPreference', 'Hangi duyunun çalışması seni daha çok çeker?', [
-    { value: 'tactile', label: 'Dokunsal ve el emeği' },
-    { value: 'gustatory', label: 'Tat ve koku' },
-    { value: 'visual', label: 'Görsel ve tasarımsal' },
-    { value: 'intellectual', label: 'Soyut mantık ve zeka' },
-    { value: 'any', label: 'Fark etmez' },
-  ], { multi: true }),
-  step('detailed', 'pacingStyle', 'Nasıl bir öğrenme ritmi seversin?', [
-    { value: 'repetitive_flow', label: 'Ritmik ve tekrara dayalı akış' },
-    { value: 'dynamic_variety', label: 'Her seansta yeni senaryo' },
-    { value: 'any', label: 'Fark etmez' },
-  ]),
-  step('detailed', 'priority', 'Senin için pazarlık dışı öncelik hangisi?', [
-    { value: 'interest', label: 'İlgi alanım ve motivasyonum' },
-    { value: 'budget', label: 'Bütçe sınırım' },
-    { value: 'no_screen', label: 'Sıfır ekran' },
-    { value: 'time', label: 'Zaman ve pratiklik' },
-    { value: 'location', label: 'Ortam / mekan' },
-    { value: 'calm', label: 'Sessizlik ve temizlik' },
-    { value: 'portability', label: 'Yanımda taşıyabilmeliyim' },
-    { value: 'firstWin', label: 'Hızlı ilk sonuç (ilk gün)' },
-    { value: 'any', label: 'Özel bir kırmızı çizgim yok' },
-  ], { multi: true, maxSelect: 2 }),
-];
 const ITEMS_PER_PAGE = 18;
 const RECOMMENDATIONS_PER_PAGE = 12;
 let visibleCatalogLimit = ITEMS_PER_PAGE;
 let visiblePrimaryLimit = RECOMMENDATIONS_PER_PAGE;
 let visibleAltLimit = RECOMMENDATIONS_PER_PAGE;
-const getActiveSteps = mode => ALL_WIZARD_STEPS.filter(s => modes.indexOf(s.mode) <= modes.indexOf(mode));
 const validMode = mode => modes.includes(mode) ? mode : 'quick';
 let selectedTestMode = validMode(read('mode', $$('.hero-mode-option.is-selected')[0]?.dataset.selectMode));
 let answers = read('answers', {});
@@ -347,7 +221,7 @@ function renderWizard(focusHeading = false) {
         ? { label: 'Süre kısıtı yok', meta: 'Tüm hobiler süre açısından uygun.' }
         : formatWeeklyRange(val, max);
     html('wizard-step-content', `<h2 tabindex="-1">${e(current.title)}</h2>
-      <p class="wizard-hint">Süreni aşan hobiler puan kaybeder. Aşım %25’i geçerse hobi yalnızca alternatif olabilir.</p>
+      <p class="wizard-hint">Haftalık süre ilk haftanın programını da kapsar. Süreni aşan hobiler puan kaybeder. Aşım %25’i geçerse hobi yalnızca alternatif olabilir.</p>
       <div class="wizard-range-card">
         <output id="wizard-range-output" for="wizard-range-input">${e(info.label)}</output>
         <p class="wizard-range-meta" id="wizard-range-meta">${e(info.meta)}</p>
@@ -358,7 +232,7 @@ function renderWizard(focusHeading = false) {
     if (focusHeading) $('wizard-step-content').querySelector('h2')?.focus({ preventScroll: true });
     return;
   }
-  const choices = current.choices;
+  const choices = choicesFor(current, draft);
   const currentValues = list(draft[current.key]).map(String);
   const nonExclusiveChoices = choices.filter(c => !isExclusiveChoice(c.value));
   const selectedNonExclusive = currentValues.filter(v => !isExclusiveChoice(v));
@@ -370,7 +244,7 @@ function renderWizard(focusHeading = false) {
     $('wizard-next-btn').disabled = invalid;
     hint = invalid
       ? 'Devam etmek için eksik cevabı tamamla veya ilgili kırmızı çizgiyi kaldır.'
-      : `Bu sınırlara uymayan hobiler iki listeden de elenir · En fazla ${current.maxSelect} seçebilirsin${selectedNonExclusive.length ? ` (${selectedNonExclusive.length}/${current.maxSelect})` : ''}`;
+      : `Seçtiğin sınırlar iki liste için de geçerli · En fazla ${current.maxSelect} seçebilirsin${selectedNonExclusive.length ? ` (${selectedNonExclusive.length}/${current.maxSelect})` : ''}`;
   } else if (current.multi) {
     if (current.maxSelect) {
       hint = `En fazla ${current.maxSelect} seçenek işaretleyebilirsin${selectedNonExclusive.length ? ` · ${selectedNonExclusive.length}/${current.maxSelect} seçildi` : ''}`;
@@ -398,7 +272,7 @@ function renderWizard(focusHeading = false) {
 function startWizard(mode = selectedTestMode) {
   selectMode(mode);
   const savedDraft = readDraft();
-  draft = { ...(savedDraft ?? answers) };
+  draft = restoreAnswers(savedDraft ?? answers);
   wizardIndex = 0;
   renderWizard(false);
   openModal('wizard-modal', 'close-wizard-btn');
@@ -464,7 +338,7 @@ function card(h, rank, alternative = false) {
       ${alternative ? '<strong class="alternative-badge">Alternatif</strong>' : ''}
       ${recommended ? `<div class="card-reasons"><strong>Neden sana uygun?</strong>${h.reasons?.length ? bullets(h.reasons.slice(0, 3)) : '<p>Belirgin bir uyum gerekçesi bulunamadı.</p>'}</div>` : ''}
       ${recommended && notes.length ? `<p class="card-caveat">${e(notes[0])}</p>` : ''}
-      <div class="card-specs"><span>${e(formatTL(h.budget.initial_setup_min))}</span> <span>${e(h.time_commitment.min_hours_weekly)} saat/hafta</span> <span>${e(locationName(h))}</span></div>
+      <div class="card-specs"><span>${e(formatTL(h.budget.initial_setup_min))}</span> <span>${e(formatHours(scheduleFor(h).hours))}/hafta</span> <span>${e(locationName(h))}</span></div>
       <div class="card-footer" style="margin-top:auto"><button type="button" class="card-detail-btn" aria-label="${e(h.name)} için detayları incele">Detayları incele</button></div>
     </div></article>`;
 }
@@ -489,7 +363,8 @@ function renderCatalog() {
     });
   }
 }
-function emptyMatchMessage({ activeCriteriaCount, primaryMatches, meta }) {
+function emptyMatchMessage({ activeCriteriaCount, primaryMatches, meta, filterOnly, filteredMatches }) {
+  if (filterOnly) return filteredMatches.length ? 'Bu kategoride uygun hobi yok.' : 'Bu kırmızı çizgilere uyan hobi yok.';
   if (!activeCriteriaCount) return 'Uyum puanı hesaplamak için en az bir tercih belirt.';
   if (primaryMatches.length) return 'Bu kategoride ana eşleşme bulunamadı.';
   if (meta.maxCeiling && meta.threshold > meta.maxCeiling) {
@@ -501,13 +376,17 @@ function emptyMatchMessage({ activeCriteriaCount, primaryMatches, meta }) {
 function renderRecommendations() {
   show($('recommendations-section'), !!results);
   if (!results) return;
-  const { primaryMatches, alternativeMatches, excludedCount, activeCriteriaCount } = results;
+  const { alternativeMatches, excludedCount, activeCriteriaCount, filterOnly } = results;
+  const primaryMatches = filterOnly ? results.filteredMatches : results.primaryMatches;
   const visible = h => recCategory === 'all' || String(h.category) === recCategory;
   const primary = primaryMatches.filter(visible);
   const alternatives = alternativeMatches.filter(visible);
   text('rec-mode-badge', modeName(resultMode));
   text('rec-heading-title', 'Sana uygun hobiler');
-  text('recommendation-summary-text', activeCriteriaCount
+  text('primary-group-label', filterOnly ? 'Sınırlarına uyan hobiler' : 'Sana en uygun hobiler');
+  text('recommendation-summary-text', filterOnly
+    ? `Kırmızı çizgilerine uyan ${primaryMatches.length} hobi var. Uyum puanı için bir tercih daha belirt.`
+    : activeCriteriaCount
     ? `${activeCriteriaCount} ölçüte göre ${primaryMatches.length} ana öneri ve ${alternativeMatches.length} alternatif var. ${excludedCount} hobi dışarıda kaldı.`
     : 'Henüz bir tercih seçmedin. “Fark etmez” yanıtları puanını etkilemez.');
   show($('match-threshold-slider').closest('.threshold-control'), activeCriteriaCount > 0);
@@ -515,7 +394,7 @@ function renderRecommendations() {
   filterBar('rec-category-filter-bar', [...primaryMatches, ...alternativeMatches], recCategory);
   text('primary-group-count', primary.length);
   const visiblePrimary = primary.slice(0, visiblePrimaryLimit);
-  html('top-matches-grid', visiblePrimary.length ? visiblePrimary.map((h, i) => card(h, i + 1)).join('') :
+  html('top-matches-grid', visiblePrimary.length ? visiblePrimary.map((h, i) => card(h, filterOnly ? null : i + 1)).join('') :
     `<div class="empty-state"><p>${e(emptyMatchMessage(results))}</p><button type="button" data-revise>Tercihlerini güncelle</button></div>`);
   $('rec-load-more-container')?.remove();
   if (visiblePrimaryLimit < primary.length) {
@@ -751,7 +630,7 @@ function openDetail(h, scored, opener, source = 'catalog') {
   text('modal-difficulty-badge', label(lookup(DIFFICULTY_LABELS, h.difficulty), h.difficulty));
   text('modal-title', h.name);
   text('modal-tagline', h.shortDescription);
-  text('modal-time-val', `${h.time_commitment.min_hours_weekly} saat/hafta`);
+  text('modal-time-val', `${formatHours(scheduleFor(h).hours)}/hafta`);
   text('modal-first-try-val', `${h.first_try_guide.duration_minutes} dakika`);
   text('modal-budget-val', formatTL(h.budget.initial_setup_min));
   text('modal-env-val', locationName(h));
@@ -896,7 +775,7 @@ function bindCards(gridId, recommended) {
     }
     const h = hobbiesById.get(id);
     const source = gridId === 'hobby-grid' ? 'catalog' : gridId === 'top-matches-grid' ? 'recommendation_primary' : 'recommendation_alt';
-    if (h) openDetail(h, recommended ? results?.allScored.find(item => String(item.id) === id) : null,
+    if (h) openDetail(h, recommended && !results?.filterOnly ? results?.allScored.find(item => String(item.id) === id) : null,
       article.querySelector('.card-detail-btn'), source);
   });
 }
@@ -980,7 +859,7 @@ function init() {
     } else if (btn.hasAttribute('data-choice')) {
       clickedIdx = Number(btn.dataset.choice);
       const s = getActiveSteps(selectedTestMode)[wizardIndex];
-      const choice = s.choices[clickedIdx];
+      const choice = choicesFor(s, draft)[clickedIdx];
       if (!choice) delete draft[s.key];
       else if (!s.multi) draft[s.key] = choice.value;
       else if (isExclusiveChoice(choice.value)) draft[s.key] = choice.value;

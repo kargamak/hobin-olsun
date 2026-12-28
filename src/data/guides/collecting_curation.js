@@ -3,7 +3,7 @@ export const COLLECTING_CURATION_GUIDES = {
   "street-photography": {
     "shortDescription": "Her gün geçtiğin sıradan sokaklara bir dedektif ve hikaye avcısı gözüyle bakıyorsun. Pahalı bir makineye ihtiyacın yok; cebindeki telefonla ışığın, gölgenin ve insan anlarının yakaladığı kesişimleri belgeleyebilirsin.",
     "difficulty": "Orta",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0,
       "mental_focus": 0.6,
@@ -599,7 +599,7 @@ export const COLLECTING_CURATION_GUIDES = {
   "birdwatching-nature": {
     "shortDescription": "Her gün önünden geçtiğin ağaçların aslında görünmez bir trafikle dolu olduğunu fark ediyorsun. İsimlerini, ötüşlerini ve mevsimsel göçlerini tanıdıkça şehir parkları bile sana canlı bir belgesele dönüşür.",
     "difficulty": "Kolay",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0,
       "mental_focus": 0.75,
@@ -1803,7 +1803,7 @@ export const COLLECTING_CURATION_GUIDES = {
   "mushroom-foraging": {
     "shortDescription": "Orman yürüyüşlerini sadece adım atmak olmaktan çıkarıp doğanın gizli mantar ağlarını, ağaç ortaklıklarını ve spor izlerini okuyan bir keşif oyununa çevirirsin. Bedava doğa gözlemi, botanik dikkat ve mevsim takibiyle çevrene bambaşka bir gözle bakarsın.",
     "difficulty": "Zor",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.05,
       "mental_focus": 0.75,
@@ -2250,7 +2250,7 @@ export const COLLECTING_CURATION_GUIDES = {
   "film-analog-photography": {
     "shortDescription": "36 karelik sınırlı bir film rulosuyla her deklanşöre basmadan önce ışığı, kompozisyonu ve pozlama üçgenini zihninde ölçersin. Fotoğrafı anında ekranda görmeden banyo sonucunu beklemenin heyecanı sana sabırlı bir görme biçimi kazandırır.",
     "difficulty": "Orta",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.4,
       "mental_focus": 0.8,
@@ -4727,7 +4727,7 @@ export const COLLECTING_CURATION_GUIDES = {
   "su-alti-peyzaji-aquascaping": {
     "shortDescription": "Taşları, mangrov köklerini ve canlı su bitkilerini altın oran kurallarıyla yerleştirerek cam bir tankın içinde minyatür bir doğa manzarası yaratabilirsin. Balıktan önce peyzaj kompozisyonuna, yosun dengesine ve bitki budamasına odaklanan canlı bir tasarım sanatıdır.",
     "difficulty": "Zor",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.85,
       "mental_focus": 0.8,
@@ -5308,7 +5308,7 @@ export const COLLECTING_CURATION_GUIDES = {
   "hayvan-barinagi-gonullulugu": {
     "shortDescription": "Yerel barınaklardaki veya bakımevlerindeki sahipsiz hayvanlara yürüyüş, sosyalleşme, temizlik ve sahiplendirme fotoğrafları konularında destek olabilirsin. Düzenli zaman ayırdığında çekingen bir canlının insanlara tekrar güvenmeye başlamasına bizzat eşlik edersin.",
     "difficulty": "Kolay",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.15,
       "mental_focus": 0.4,
@@ -5447,7 +5447,7 @@ export const COLLECTING_CURATION_GUIDES = {
   "agac-tanima": {
     "shortDescription": "Her gün önünden geçtiğin park ve sokaklardaki ağaçları yaprak şekli, gövde kabuğu, tomurcuk ve meyvelerinden isimleriyle tanımaya başlayabilirsin. Şehirdeki sıradan bir yürüyüş, yaşayan dev bir botanik müzesini gezmeye dönüşür.",
     "difficulty": "Kolay",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.15,
       "mental_focus": 0.6,
@@ -5580,7 +5580,7 @@ export const COLLECTING_CURATION_GUIDES = {
   "yaban-hayati-iz-takibi": {
     "shortDescription": "Orman patikalarındaki çamurda, karda veya dere kenarındaki kumda hayvanların bıraktığı ayak izlerini, tüy ve beslenme kalıntılarını bir dedektif gibi okuyabilirsin. Hiçbir vahşi hayvanı görmeden bile gece o patikadan kimin geçtiğini ve neler yaptığını çözersin.",
     "difficulty": "Orta",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.1,
       "mental_focus": 0.85,
@@ -6280,7 +6280,7 @@ export const COLLECTING_CURATION_GUIDES = {
   "futbol-formasi-koleksiyonculugu": {
     "shortDescription": "Bir sezonun unutulmaz maçını, sponsor logosunu ve kumaş dokusunu dolabında canlı tutarsın. Doğru ürün kodunu okumayı öğrendiğinde her forma küçük bir tarih dedektifliğine dönüşür.",
     "difficulty": "Orta",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.1,
       "mental_focus": 0.7,
@@ -6990,7 +6990,7 @@ export const COLLECTING_CURATION_GUIDES = {
   "vintage-oyuncak-koleksiyonculugu": {
     "shortDescription": "Çocukluğun teneke arabalarını, 80'ler aksiyon figürlerini ya da kurmalı oyuncakları yeniden keşfedersin. Her çizik ve üretim damgası kendi döneminin zanaatını anlatır.",
     "difficulty": "Orta",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.2,
       "mental_focus": 0.7,
@@ -7416,7 +7416,7 @@ export const COLLECTING_CURATION_GUIDES = {
   "animasyon-cizimi-koleksiyonculugu": {
     "shortDescription": "Klasik çizgi filmlerin ve animelerin kamera altına girmeden önceki orijinal kurşun kalem eskizlerini (genga/douga) veya boyalı selüloit asetatlarını (cel) toplarsın. Her kâğıtta çizerin silgi izini ve sahne notlarını yakından görürsün.",
     "difficulty": "Zor",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.1,
       "mental_focus": 0.9,
@@ -7558,7 +7558,7 @@ export const COLLECTING_CURATION_GUIDES = {
   "kent-tabelalari-arsivciligi": {
     "shortDescription": "Yürürken başını biraz yukarı kaldırıp kaybolmaya yüz tutmuş el boyaması esnaf tabelalarını, eski apartman yazılarını ve neonları fotoğraflarsın. Şehrin sokakları senin açık hava müzen olur.",
     "difficulty": "Kolay",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.1,
       "mental_focus": 0.6,
@@ -7842,7 +7842,7 @@ export const COLLECTING_CURATION_GUIDES = {
   "aile-arsivciligi": {
     "shortDescription": "Dolapların dibindeki ayakkabı kutularında unutulmuş eski fotoğrafları, düğün davetiyelerini ve el yazısı mektupları kurtarırsın. Aile büyükleriyle yapılan kısa sohbetler her karenin arkasındaki ismi yeniden canlandırır.",
     "difficulty": "Orta",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.2,
       "mental_focus": 0.7,

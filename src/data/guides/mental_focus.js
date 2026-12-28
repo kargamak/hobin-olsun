@@ -6137,7 +6137,7 @@ export const MENTAL_FOCUS_GUIDES = {
   "kalimba": {
     "shortDescription": "Avucuna sığan ahşap bir kutunun üzerindeki metal tuşlara başparmaklarınla dokunarak müzik kutusunu andıran huzurlu ezgiler yaratırsın. Akort bozulsa bile nota mantığı o kadar sadedir ki ilk 15 dakikada tanıdık bir melodi çalabilirsin.",
     "difficulty": "Kolay",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.05,
       "mental_focus": 0.7,
@@ -11069,7 +11069,7 @@ export const MENTAL_FOCUS_GUIDES = {
   "film-kulubu-ve-film-cozumleme": {
     "shortDescription": "Filmleri sadece vakit geçirmek için izlemek yerine kadraj, ses tasarımı ve kurgu tercihlerini fark ederek yeni bir göz kazanabilirsin. Gösterim sonrası yapılan sohbetlerle aynı sahneye başkalarının penceresinden bakmanın keyfini çıkaracaksın.",
     "difficulty": "Kolay",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.0,
       "mental_focus": 0.85,

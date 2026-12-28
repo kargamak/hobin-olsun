@@ -1,5 +1,7 @@
 import { BUDGET_TIERS, MONTHLY_BUDGET_TIERS, MATCH_THRESHOLDS, TEST_MODES, formatTL } from './config/appConfig.js';
 
+import { formatHours, scheduleFor } from './schedule.js';
+
 export const BASE_WEIGHTS = Object.freeze({
   interest: 35,
   budget: 20,
@@ -200,8 +202,8 @@ const MONTHLY_LIMITS = Object.freeze({
   low: MONTHLY_BUDGET_TIERS.low.max,
   medium: MONTHLY_BUDGET_TIERS.medium.max,
   // Geriye dönük localStorage / test uyumluluğu:
-  up_to_200: MONTHLY_BUDGET_TIERS.low.max,
-  up_to_500: MONTHLY_BUDGET_TIERS.medium.max,
+  up_to_200: 200,
+  up_to_500: 500,
 });
 
 const GUSTATORY_RE = /mutfak|kahve|çay|fermant|ekşi maya|tadım|yemek|baharat|çikolata|peynir|parfüm|kokteyl|şarap|turşu|reçel|pasta|kurabiye|ekmek|barista|gastronomi|aroma/i;
@@ -265,7 +267,7 @@ const LIMITS = {
 // Sınıra kadar %100 → %90. Sınırın üstünde aynı noktadan kesintisiz azalır.
 function scoreLimit(key, required, limit) {
   if (required === null || limit === null) return result(null, '');
-  const format = key === 'time' ? value => `${value} saat` : value => value ? formatTL(value) : '0 TL';
+  const format = key === 'time' ? formatHours : value => value ? formatTL(value) : '0 TL';
   const { title, tolerance } = LIMITS[key];
   const fact = key === 'time'
     ? `Haftada en az ${format(required)} gerekiyor.`
@@ -333,7 +335,7 @@ function scoreCriterion(key, choice, c) {
     case 'monthly':
       return scoreLimit(key, monthly, budgetLimit(choice, true));
     case 'time': {
-      const hours = number(time.min_hours_weekly);
+      const hours = number(c.schedule.hours);
       const limit = number(choice);
       // En sağdaki “6+ saat” seçeneği bir üst sınır belirtmez.
       return scoreLimit(key, hours, limit >= 6 ? Math.max(limit, hours) : limit);
@@ -368,15 +370,20 @@ function scoreCriterion(key, choice, c) {
     }
     case 'sessionLength': {
       const overhead = number(time.prep_cleanup_overhead_minutes) ?? 10;
-      const hours = number(time.min_hours_weekly) ?? 2;
+      const { longest } = c.schedule;
+      const hours = c.schedule.hours ?? 2;
       if (choice === 'micro' || choice === 'short') {
         const fit = clamp(1 - Math.max(0, overhead - 5) / 35 - Math.max(0, (hours - 2) * 0.14));
-        return result(fit, `Hazırlık ${overhead} dk, haftada en az ${hours} saat.`);
+        if (longest) return result(longest > 30 ? Math.min(0.7, 30 / longest) : 1,
+          `Programdaki en uzun gün ${longest} dk.`);
+        return result(fit, `Hazırlık ${overhead} dk, haftada en az ${formatHours(hours)}.`);
       }
       if (choice === 'deep' || choice === 'long') {
+        if (longest) return result(longest >= 60 ? 1 : Math.min(0.7, longest / 60),
+          `Programdaki en uzun gün ${longest} dk.`);
         const depth = Math.max(motivation.tangible_making, motivation.mental_focus, motivation.creativity);
         const fit = clamp(0.55 + Math.min(0.28, (hours - 1) * 0.09) + 0.17 * depth);
-        return result(fit, `Derinleşme odaklı; haftada en az ${hours} saat.`);
+        return result(fit, `Derinleşme odaklı, haftada en az ${formatHours(hours)}.`);
       }
       return result(null, '');
     }
@@ -539,7 +546,7 @@ function describe(criterion, evaluation) {
 
 const PRIORITIES = {
   ...Object.fromEntries(CRITERIA.flatMap(([key, field]) => [[token(key), [key]], [token(field), [key]]])),
-  calm: ['noise', 'mess'], budget: ['budget', 'monthly'], cost: ['budget', 'monthly'],
+  time: ['time', 'sessionLength'], calm: ['noise', 'mess'], budget: ['budget', 'monthly'], cost: ['budget', 'monthly'],
   screen: ['screenAttitude'], no_screen: ['screenAttitude'], space: ['location'], cleanliness: ['mess'],
 };
 
@@ -551,7 +558,9 @@ function priorityRequirements(choices) {
     missing.budget = 'Önce başlangıç veya aylık bütçe sınırı belirle.';
   }
   const hours = number(choices.get('time'));
-  if (hours === null || hours >= 6) missing.time = 'Önce haftalık bir üst sınır belirle (1–5 saat).';
+  if ((hours === null || hours >= 6) && !choices.has('sessionLength')) {
+    missing.time = 'Önce haftalık üst sınır veya oturum süresi seç.';
+  }
   return missing;
 }
 
@@ -587,7 +596,8 @@ function prepareProfile(preferences) {
 
   const missing = Object.entries(priorityRequirements(choices))
     .filter(([key]) => priorities.has(key)).map(([, message]) => message);
-  return { criteria, choices, required, filters, noScreen, missing };
+  const filterOnly = !criteria.length && !missing.length && (noScreen || filters.length > 0);
+  return { criteria, choices, required, filters, noScreen, missing, filterOnly };
 }
 
 function violationsFor(context, details, profile) {
@@ -613,7 +623,7 @@ function assess(hobby, profile) {
   const context = {
     hobby, tags, motivation: inferMotivation(hobby), screen: screenRequirement(hobby, tags),
     choices,
-    time: hobby.time_commitment ?? {}, env: hobby.environment ?? {}, ...prices(hobby),
+    schedule: scheduleFor(hobby), time: hobby.time_commitment ?? {}, env: hobby.environment ?? {}, ...prices(hobby),
   };
   const details = criteria.map(criterion => {
     const { key, choice } = criterion;
@@ -722,7 +732,7 @@ function scoreHobby(hobby, profile, threshold) {
   const score = fit * ceiling;
   const matchPercentage = Math.round(score);
   const floor = Math.max(MATCH_THRESHOLDS.min, threshold - 20);
-  let group = 'excluded';
+  let group = profile.filterOnly && !violations.length ? 'eligible' : 'excluded';
   if (hasData && !violations.length) {
     if (matchPercentage >= threshold && !alternativeOnly) group = 'primary';
     else if (matchPercentage >= floor) group = 'alternative';
@@ -742,17 +752,18 @@ export function evaluateHobbyRecommendations(hobbies = [], userPreferences = {},
   const preferences = userPreferences ?? {};
   const profile = prepareProfile(preferences);
   const threshold = Math.min(100, number(options?.threshold) ?? MATCH_THRESHOLDS.default);
-  const rank = { primary: 0, alternative: 1, excluded: 2 };
+  const rank = { primary: 0, eligible: 0, alternative: 1, excluded: 2 };
   const allScored = hobbies.map(hobby =>
     scoreHobby(hobby, profile, threshold));
   allScored.sort((a, b) => rank[a.group] - rank[b.group] || b.score - a.score);
   const primaryMatches = allScored.filter(item => item.group === 'primary');
   const alternativeMatches = allScored.filter(item => item.group === 'alternative');
+  const filteredMatches = allScored.filter(item => item.group === 'eligible');
   const interest = profile.choices.get('interest');
   const firstInterest = Array.isArray(interest) ? interest[0] : interest;
   return {
-    primaryMatches, alternativeMatches,
-    excludedCount: allScored.length - primaryMatches.length - alternativeMatches.length,
+    primaryMatches, alternativeMatches, filteredMatches, filterOnly: profile.filterOnly,
+    excludedCount: allScored.length - primaryMatches.length - alternativeMatches.length - filteredMatches.length,
     allScored, activeCriteriaCount: profile.criteria.length,
     meta: {
       mode: selectedMode, threshold, totalEvaluated: allScored.length,

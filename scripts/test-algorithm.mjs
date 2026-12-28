@@ -1,4 +1,5 @@
 import './test-scoring-rules.mjs';
+import { scheduleFor } from '../src/schedule.js';
 import { HOBBIES } from '../src/data/hobbies.js';
 import { evaluateHobbyRecommendations, calculateHobbyScores } from '../src/scoringEngine.js';
 import { getBudgetTier, BUDGET_TIERS, MONTHLY_BUDGET_TIERS } from '../src/config/appConfig.js';
@@ -90,13 +91,13 @@ for (const p of PROFILES) {
         `${p.id}: primary ${h.id} exceeds budget tolerance`);
     }
     const hours = p.prefs.weeklyHours;
-    if (hours < 6) check(h.time_commitment.min_hours_weekly <= hours * 1.25, `${p.id}: excessive hours ${h.id}`);
+    if (hours < 6) check(scheduleFor(h).hours <= hours * 1.25, `${p.id}: excessive hours ${h.id}`);
     const monthly = {
       none: 0,
       low: MONTHLY_LOW_MAX,
       medium: MONTHLY_MED_MAX,
-      up_to_200: MONTHLY_LOW_MAX,
-      up_to_500: MONTHLY_MED_MAX,
+      up_to_200: 200,
+      up_to_500: 500,
     }[p.prefs.monthlyBudget];
     if (monthly != null) check(h.budget.monthly_recurring_min * 100 <= monthly * 110, `${p.id}: excessive monthly cost ${h.id}`);
     if (p.expectNoScreen) check(!h.requires_screen, `${p.id}: primary ${h.id} violates no_screen`);

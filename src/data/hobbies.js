@@ -447,7 +447,7 @@ export const HOBBIES = [
         "item": "Un ve tuz",
         "is_mandatory": true,
         "approx_cost": 250,
-        "note": "Aylık 100 TL küçük miktarda un yenileme tahminidir. Fırın enerjisi kullanıma bağlıdır."
+        "note": "Aylık tahmin, küçük miktarda un yenileme giderini kapsar. Fırın enerjisi kullanıma bağlıdır."
       },
       {
         "item": "Olgun ekşi maya",
@@ -9200,7 +9200,7 @@ export const HOBBIES = [
       "kompozisyon"
     ],
     "difficulty": "Orta",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0,
       "mental_focus": 0.6,
@@ -9972,7 +9972,7 @@ export const HOBBIES = [
       "sabır"
     ],
     "difficulty": "Kolay",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0,
       "mental_focus": 0.75,
@@ -19113,7 +19113,7 @@ export const HOBBIES = [
       "av"
     ],
     "difficulty": "Zor",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.05,
       "mental_focus": 0.75,
@@ -19689,7 +19689,7 @@ export const HOBBIES = [
       "fotoğraf"
     ],
     "difficulty": "Orta",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.4,
       "mental_focus": 0.8,
@@ -44358,7 +44358,7 @@ export const HOBBIES = [
       "kolay enstrüman"
     ],
     "difficulty": "Kolay",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.05,
       "mental_focus": 0.7,
@@ -49108,7 +49108,7 @@ export const HOBBIES = [
       "pop"
     ],
     "difficulty": "Orta",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0,
       "mental_focus": 0.75,
@@ -58465,7 +58465,7 @@ export const HOBBIES = [
       "yürüyüş"
     ],
     "difficulty": "Kolay",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.1,
       "mental_focus": 0.65,
@@ -61745,7 +61745,7 @@ export const HOBBIES = [
       "doğa tasarımı"
     ],
     "difficulty": "Zor",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.85,
       "mental_focus": 0.8,
@@ -62486,7 +62486,7 @@ export const HOBBIES = [
       "dayanışma"
     ],
     "difficulty": "Kolay",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.15,
       "mental_focus": 0.4,
@@ -62665,7 +62665,7 @@ export const HOBBIES = [
       "yaprak"
     ],
     "difficulty": "Kolay",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.15,
       "mental_focus": 0.6,
@@ -62838,7 +62838,7 @@ export const HOBBIES = [
       "ekoloji"
     ],
     "difficulty": "Orta",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.1,
       "mental_focus": 0.85,
@@ -73929,7 +73929,7 @@ export const HOBBIES = [
       "görsel anlatım"
     ],
     "difficulty": "Kolay",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0,
       "mental_focus": 0.85,
@@ -79335,7 +79335,7 @@ export const HOBBIES = [
       "koleksiyon"
     ],
     "difficulty": "Orta",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.1,
       "mental_focus": 0.7,
@@ -80245,7 +80245,7 @@ export const HOBBIES = [
       "bitpazarı"
     ],
     "difficulty": "Orta",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.2,
       "mental_focus": 0.7,
@@ -80791,7 +80791,7 @@ export const HOBBIES = [
       "sanat arşivi"
     ],
     "difficulty": "Zor",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.1,
       "mental_focus": 0.9,
@@ -80973,7 +80973,7 @@ export const HOBBIES = [
       "kent hafızası"
     ],
     "difficulty": "Kolay",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.1,
       "mental_focus": 0.6,
@@ -81337,7 +81337,7 @@ export const HOBBIES = [
       "anı koruma"
     ],
     "difficulty": "Orta",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.2,
       "mental_focus": 0.7,

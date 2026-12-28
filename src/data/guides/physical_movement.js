@@ -7492,7 +7492,7 @@ export const PHYSICAL_MOVEMENT_GUIDES = {
   "k-pop-koreografisi": {
     "shortDescription": "K-pop koreografisinde sevdiğin şarkıların ikonik nakarat adımlarını parça parça çözerek müzik videosundaki enerjinin tam ortasına atlarsın. Videoyu yüzde 75 hıza alıp sadece ilk 15 saniyelik nakaratı çıkardığında bile harika bir başarı hissi yaşarsın.",
     "difficulty": "Orta",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0,
       "mental_focus": 0.75,
@@ -14769,7 +14769,7 @@ export const PHYSICAL_MOVEMENT_GUIDES = {
   "geocaching": {
     "shortDescription": "Şehrin tam ortasında ya da doğa patikalarında GPS koordinatlarıyla gizlenmiş küçük kutuları bularak günlük yürüyüşlerini bir hazine avına çevirebilirsin. Fark etmeden geçtiğin sokak köşelerine ve manzara noktalarına meraklı bir gözle bakmanı sağlar.",
     "difficulty": "Kolay",
-    "requires_screen": false,
+    "requires_screen": true,
     "motivation": {
       "tangible_making": 0.1,
       "mental_focus": 0.65,
