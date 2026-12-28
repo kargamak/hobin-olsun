@@ -3,8 +3,15 @@ const CLARITY_ID = 'zy9u2xmt8u';
 const CONSENT_KEY = 'hobin-olsun.v5.clarityConsent';
 
 let loaded = false;
+let permitted = false;
+
+export function trackClarityEvent(name) {
+  if (!permitted || typeof window.clarity !== 'function') return;
+  try { window.clarity('event', name); } catch { /* Analitik engellenmiş olabilir. */ }
+}
 
 function loadClarity() {
+  permitted = true;
   if (loaded) return;
   loaded = true;
   (function (c, l, a, r, i, t, y) {
@@ -23,8 +30,12 @@ function writeConsent(value) {
 }
 
 function stopClarity() {
-  // Clarity'nin yazdığı çerezler için izni geri çek; yükleniyse sayfa yenilenince tekrar yüklenmez.
-  if (typeof window.clarity === 'function') window.clarity('consent', false);
+  permitted = false;
+  if (!loaded) return;
+  try { window.clarity?.('consent', false); } finally {
+    // Yeniden yüklemede izin kaldırıldığı için izleme betiği çalışmayacak.
+    window.location.reload();
+  }
 }
 
 export function initClarityConsent() {
@@ -41,6 +52,10 @@ export function initClarityConsent() {
   decline.addEventListener('click', () => { writeConsent('denied'); hide(); stopClarity(); });
   reopen?.addEventListener('click', show);
 
+  window.addEventListener('storage', event => {
+    if (event.key !== CONSENT_KEY && event.key !== null) return;
+    if (readConsent() !== 'granted') stopClarity();
+  });
   const stored = readConsent();
   if (stored === 'granted') loadClarity();
   else if (stored !== 'denied') show();

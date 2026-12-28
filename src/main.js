@@ -1,7 +1,7 @@
 import { formatHours, scheduleFor } from './schedule.js';
 import { choicesFor, getActiveSteps, isExclusiveChoice, modes, restoreAnswers } from './quiz.js';
 import { inject, track } from '@vercel/analytics';
-import { initClarityConsent } from './clarity.js';
+import { initClarityConsent, trackClarityEvent } from './clarity.js';
 import { HOBBIES } from './data/hobbies.js';
 import { evaluateHobbyRecommendations, getMissingPriorityAnswers } from './scoringEngine.js';
 import {
@@ -126,9 +126,7 @@ const RESOURCE_TYPE_LABELS = {
 const safeAccentColor = color => (typeof color === 'string' && CSS.supports('background-color', color) && !/[;"'<>]/.test(color) ? color : '');
 function trackDetailEvent(name, props = {}) {
   try { track(name, props); } catch { /* analytics engellenmiş olabilir */ }
-  if (typeof window.clarity === 'function') {
-    try { window.clarity('event', name); } catch { /* ignore */ }
-  }
+  trackClarityEvent(name);
 }
 
 function modeNote(mode, detailed = false) {
@@ -342,6 +340,13 @@ function card(h, rank, alternative = false) {
       <div class="card-footer" style="margin-top:auto"><button type="button" class="card-detail-btn" aria-label="${e(h.name)} için detayları incele">Detayları incele</button></div>
     </div></article>`;
 }
+function focusNewCard(gridId, firstIndex) {
+  const card = $(gridId).children[firstIndex];
+  if (!card) return;
+  card.tabIndex = -1;
+  card.focus({ preventScroll: true });
+  card.scrollIntoView({ block: 'nearest' });
+}
 function renderCatalog() {
   if (catalogCategory === 'favorites' && !favorites.size) catalogCategory = 'all';
   filterBar('category-filter-bar', HOBBIES, catalogCategory, true);
@@ -360,6 +365,7 @@ function renderCatalog() {
     wrap.querySelector('#btn-load-more').addEventListener('click', () => {
       visibleCatalogLimit += ITEMS_PER_PAGE;
       renderCatalog();
+      focusNewCard('hobby-grid', visible.length);
     });
   }
 }
@@ -408,6 +414,7 @@ function renderRecommendations() {
     wrap.querySelector('#btn-load-more-recs').addEventListener('click', () => {
       visiblePrimaryLimit += RECOMMENDATIONS_PER_PAGE;
       renderRecommendations();
+      focusNewCard('top-matches-grid', visiblePrimary.length);
     });
   }
   show($('alternative-matches-section'), alternatives.length > 0);
@@ -425,6 +432,7 @@ function renderRecommendations() {
     wrap.querySelector('#btn-load-more-alts').addEventListener('click', () => {
       visibleAltLimit += RECOMMENDATIONS_PER_PAGE;
       renderRecommendations();
+      focusNewCard('alternative-matches-grid', visibleAlts.length);
     });
   }
   show($('btn-upgrade-test'), resultMode !== modes.at(-1));
@@ -674,13 +682,20 @@ async function copyCurrentHobbyPlan() {
   const h = currentHobby;
   if (!h) return;
   const g = h.first_try_guide;
-  const value = [h.name, `${g.task_title} · ${g.duration_minutes} dakika`,
+  const session = detailSession;
+  const value = [
+    h.name, `${g.task_title} · ${g.duration_minutes} dakika`,
+    g.materials_needed, g.safety_note,
     ...list(g.steps).map((s, i) => `${i + 1}. ${s}`),
     `Minimum zorunlu başlangıç: ${formatTL(mandatoryCost(h))}`,
-    ...list(h.quit_reasons).map(q => `${q.reason}\n${q.solution}`)].join('\n\n');
+    `7 günlük program · ${scheduleFor(h).total} dk`,
+    ...h.seven_day_plan.map(d => `${d.day}. gün · ${d.title} (${d.duration_minutes} dk)\n${d.activity}\nHedef: ${d.goal}`),
+    ...list(h.quit_reasons).map(q => `${q.reason}\n${q.solution}`),
+  ].filter(Boolean).join('\n\n');
   let copied = false;
   try { await navigator.clipboard.writeText(value); copied = true; }
   catch {
+    if (session !== detailSession) return;
     const field = document.createElement('textarea');
     field.value = value;
     $('detail-modal').append(field);
@@ -694,6 +709,7 @@ async function copyCurrentHobbyPlan() {
       field.select();
     } else { field.remove(); $('btn-share-hobby').focus(); }
   }
+  if (session !== detailSession) return;
   if (detailSession) {
     if (copied) detailSession.didAct = true;
     trackDetailEvent('detail_copy_plan', {
@@ -914,11 +930,19 @@ function init() {
   text('catalog-price-note', `${APP_META.priceDisclaimer} Son kontrol: ${formatVerifiedDate(APP_META.priceVerifiedAt)}.`);
   on('category-filter-bar', 'click', event => {
     const btn = event.target.closest('[data-category]');
-    if (btn) { catalogCategory = btn.dataset.category; visibleCatalogLimit = ITEMS_PER_PAGE; renderCatalog(); }
+    if (!btn) return;
+    catalogCategory = btn.dataset.category;
+    visibleCatalogLimit = ITEMS_PER_PAGE;
+    renderCatalog();
+    $('category-filter-bar').querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
   });
   on('rec-category-filter-bar', 'click', event => {
     const btn = event.target.closest('[data-category]');
-    if (btn) { recCategory = btn.dataset.category; visiblePrimaryLimit = RECOMMENDATIONS_PER_PAGE; visibleAltLimit = RECOMMENDATIONS_PER_PAGE; renderRecommendations(); }
+    if (!btn) return;
+    recCategory = btn.dataset.category;
+    visiblePrimaryLimit = visibleAltLimit = RECOMMENDATIONS_PER_PAGE;
+    renderRecommendations();
+    $('rec-category-filter-bar').querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
   });
   on('hobby-search-input', 'input', () => { visibleCatalogLimit = ITEMS_PER_PAGE; renderCatalog(); });
   for (const id of ['budget-filter-select', 'location-filter-select']) on(id, 'change', () => { visibleCatalogLimit = ITEMS_PER_PAGE; renderCatalog(); });

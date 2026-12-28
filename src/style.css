@@ -620,7 +620,8 @@ a.resource-card:hover { border-color: var(--brand); background: var(--brand-soft
 }
 
 .consent-banner{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:1000;max-width:44rem;margin-inline:auto;display:flex;gap:1rem;align-items:center;flex-wrap:wrap;padding:1rem 1.25rem;background:var(--bg-surface);color:var(--text-primary);border:1px solid var(--control-border);border-radius:12px;box-shadow:0 8px 30px rgba(43,43,43,.16)}
-.consent-banner[hidden]{display:none}
+.consent-banner[hidden],
+body:has(.modal-overlay.is-open) .consent-banner { display: none; }
 .consent-banner p{margin:0;flex:1 1 18rem;font-size:.875rem;color:var(--text-secondary)}
 .consent-actions{display:flex;gap:.5rem;flex-wrap:wrap}
 .consent-btn{min-height:44px;padding:10px 20px;border:1px solid var(--brand);border-radius:var(--radius-pill);background:var(--bg-surface);color:var(--brand-hover);font-weight:700}
