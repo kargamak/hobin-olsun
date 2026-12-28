@@ -33,8 +33,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 350,
-      "monthly_recurring_min": 0,
+      "initial_setup_min": 500,
+      "monthly_recurring_min": 250,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -54,19 +54,19 @@ export const HOBBIES = [
       {
         "item": "Seramik kili",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Tahmini TL. Pişirim yaptıracaksan önce atölyenin kabul ettiği kili sor."
       },
       {
         "item": "Sünger ve ahşap şekillendirme çubuğu",
         "is_mandatory": false,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "İlk kâse için parmakların yeter."
       },
       {
         "item": "Atölyede ilk pişirim payı",
         "is_mandatory": false,
-        "approx_cost": 700,
+        "approx_cost": 950,
         "note": "Parça için tahmini bütçe. Aylık ücret yok, yeni kil ve pişirim kullandıkça ödenir."
       }
     ],
@@ -226,8 +226,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 700,
-      "monthly_recurring_min": 0,
+      "initial_setup_min": 1000,
+      "monthly_recurring_min": 250,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -247,19 +247,19 @@ export const HOBBIES = [
       {
         "item": "Önceden kesilmiş ve delinmiş deri parçaları",
         "is_mandatory": true,
-        "approx_cost": 500,
+        "approx_cost": 700,
         "note": "Tahmini TL. Üst üste gelince delikleri eşleşen parçalar seç."
       },
       {
         "item": "İki küt uçlu saraç iğnesi ve mumlu ip",
         "is_mandatory": true,
-        "approx_cost": 200,
+        "approx_cost": 300,
         "note": "İğne ile ipin hazır deliklerden birlikte geçebilmesi gerekir."
       },
       {
         "item": "Dikiş mengenesi",
         "is_mandatory": false,
-        "approx_cost": 400,
+        "approx_cost": 550,
         "note": "Küçük işlerde mandal kullanabilirsin. Yeni deri gideri proje başınadır."
       }
     ],
@@ -419,8 +419,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 600,
-      "monthly_recurring_min": 100,
+      "initial_setup_min": 900,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -440,13 +440,13 @@ export const HOBBIES = [
       {
         "item": "Mutfak terazisi",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Tahmini TL. Evde gram ölçen terazin varsa kullan."
       },
       {
         "item": "Un ve tuz",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Aylık 100 TL küçük miktarda un yenileme tahminidir. Fırın enerjisi kullanıma bağlıdır."
       },
       {
@@ -458,7 +458,7 @@ export const HOBBIES = [
       {
         "item": "Hamur kazıyıcı",
         "is_mandatory": false,
-        "approx_cost": 50,
+        "approx_cost": 100,
         "note": "Evdeki esnek spatula da iş görür."
       }
     ],
@@ -618,8 +618,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 750,
-      "monthly_recurring_min": 0,
+      "initial_setup_min": 1100,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -639,19 +639,19 @@ export const HOBBIES = [
       {
         "item": "Kaba formu kesilmiş ıhlamur kaşık taslağı",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Tahmini TL. İlk hafta için çanağı önceden oyulmuş bir taslak seç."
       },
       {
         "item": "Kılıflı ahşap oyma bıçağı",
         "is_mandatory": true,
-        "approx_cost": 400,
+        "approx_cost": 550,
         "note": "Sapı eline oturan, ahşap oymaya uygun bir bıçak kullan."
       },
       {
         "item": "Kesilmeye dayanıklı eldiven",
         "is_mandatory": true,
-        "approx_cost": 200,
+        "approx_cost": 300,
         "note": "Ahşabı tutan eline uygun beden seç. Yeni ahşap gideri parça başınadır."
       }
     ],
@@ -811,8 +811,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 510,
-      "monthly_recurring_min": 0,
+      "initial_setup_min": 750,
+      "monthly_recurring_min": 250,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -832,25 +832,25 @@ export const HOBBIES = [
       {
         "item": "Kap mumu için soya vaksı",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 250,
         "note": "Tahmini TL. Vaks, eriteceğin katı mum hammaddesidir."
       },
       {
         "item": "Muma uygun kap, tabanlı fitil ve fitil etiketi",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Fitili kap çapına ve vaks türüne göre seç."
       },
       {
         "item": "Metal döküm kabı ve termometre",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Evde terazi ve benmari için dış tencere bulunduğu varsayılır."
       },
       {
         "item": "Mum esansı",
         "is_mandatory": false,
-        "approx_cost": 40,
+        "approx_cost": 50,
         "note": "Küçük numune alabilirsin. Sarf malzemelerini döküm yaptıkça yenilersin."
       }
     ],
@@ -1009,9 +1009,9 @@ export const HOBBIES = [
       "social_connection": 0.2
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 850,
-      "monthly_recurring_min": 0,
+      "tier": "low",
+      "initial_setup_min": 1250,
+      "monthly_recurring_min": 250,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -1031,25 +1031,25 @@ export const HOBBIES = [
       {
         "item": "Yağ sıçramasına ve kimyasala uygun kapalı gözlük ve alkaliye dayanıklı eldiven",
         "is_mandatory": true,
-        "approx_cost": 300,
+        "approx_cost": 450,
         "note": "Tahmini TL. Gerçek üretim için gereklidir."
       },
       {
         "item": "Dijital terazi",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Küçük partilerde reçetenin gerektirdiği hassasiyeti sağlamalı."
       },
       {
         "item": "Alkaliye dayanıklı kap, spatula ve kalıp",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Üretim araçlarını gıdadan ayır. Alüminyum kullanma."
       },
       {
         "item": "Reçeteye uygun yağ, saf su ve sodyum hidroksit",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Küçük parti için malzeme payı. Aylık sabit gider yok, ilk haftaki su provaları için satın alman gerekmez."
       }
     ],
@@ -1209,7 +1209,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 300,
+      "initial_setup_min": 450,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -1230,19 +1230,19 @@ export const HOBBIES = [
       {
         "item": "Pamuk makrome ipi",
         "is_mandatory": true,
-        "approx_cost": 300,
+        "approx_cost": 450,
         "note": "Tahmini TL. Açık renkli, yaklaşık 3 mm ipte düğüm yolunu kolay görürsün."
       },
       {
         "item": "Askı çubuğu",
         "is_mandatory": false,
-        "approx_cost": 70,
+        "approx_cost": 100,
         "note": "Pürüzsüz bir dal veya tahta kaşık sapı da olur."
       },
       {
         "item": "Saçak tarağı",
         "is_mandatory": false,
-        "approx_cost": 80,
+        "approx_cost": 100,
         "note": "Evdeki geniş dişli tarak yeter. İpi proje başına yenilersin."
       }
     ],
@@ -1429,7 +1429,7 @@ export const HOBBIES = [
       {
         "item": "Çift renkli origami kâğıdı",
         "is_mandatory": false,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Tahmini TL; iki yüzü ayırt etmeyi kolaylaştırır."
       }
     ],
@@ -1589,8 +1589,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 680,
-      "monthly_recurring_min": 0,
+      "initial_setup_min": 1000,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -1610,19 +1610,19 @@ export const HOBBIES = [
       {
         "item": "Kapaklı geniş ağızlı cam kap",
         "is_mandatory": true,
-        "approx_cost": 230,
+        "approx_cost": 350,
         "note": "Tahmini TL; evdeki sağlam kavanoz da olur."
       },
       {
         "item": "Teraryuma uygun bitki harcı",
         "is_mandatory": true,
-        "approx_cost": 170,
+        "approx_cost": 250,
         "note": "Hafif, suyu tutarken hava da geçiren harç seç."
       },
       {
         "item": "Küçük köklü fitonya",
         "is_mandatory": true,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Yaprakları kapağa değmeyecek boyda bir fide al."
       }
     ],
@@ -1781,9 +1781,9 @@ export const HOBBIES = [
       "social_connection": 0.15
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 850,
-      "monthly_recurring_min": 0,
+      "tier": "low",
+      "initial_setup_min": 1250,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -1803,25 +1803,25 @@ export const HOBBIES = [
       {
         "item": "Yumuşak baskı plakası",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Tahmini TL; küçük boyla başla."
       },
       {
         "item": "Saplı oyma ucu",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "Tek bir dar U uç ilk desen için yeter."
       },
       {
         "item": "Su bazlı yüksek baskı boyası",
         "is_mandatory": true,
-        "approx_cost": 200,
+        "approx_cost": 300,
         "note": "Tek renk küçük tüp seç."
       },
       {
         "item": "Küçük kauçuk merdane",
         "is_mandatory": true,
-        "approx_cost": 240,
+        "approx_cost": 350,
         "note": "Boyayı plakanın yüksek yüzeyine yayar."
       },
       {
@@ -1987,8 +1987,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 380,
-      "monthly_recurring_min": 0,
+      "initial_setup_min": 550,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -2008,25 +2008,25 @@ export const HOBBIES = [
       {
         "item": "Açık renk pamuklu ip",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 250,
         "note": "Tahmini TL; düz ve tüysüz ipte ilmekler görünür."
       },
       {
         "item": "İpe uygun tığ",
         "is_mandatory": true,
-        "approx_cost": 110,
+        "approx_cost": 150,
         "note": "Başlangıç boyunu ip etiketinden seç."
       },
       {
         "item": "Oyuncak dolgusu",
         "is_mandatory": true,
-        "approx_cost": 70,
+        "approx_cost": 100,
         "note": "İlk top için küçük paket yeter."
       },
       {
         "item": "Küt uçlu yün iğnesi",
         "is_mandatory": true,
-        "approx_cost": 40,
+        "approx_cost": 50,
         "note": "Kalan açıklığı kapatıp ipi gizlemek için."
       }
     ],
@@ -2185,9 +2185,9 @@ export const HOBBIES = [
       "social_connection": 0.1
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 890,
-      "monthly_recurring_min": 0,
+      "tier": "low",
+      "initial_setup_min": 1300,
+      "monthly_recurring_min": 250,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -2207,31 +2207,31 @@ export const HOBBIES = [
       {
         "item": "İki bileşenli takı döküm epoksisi",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Tahmini TL; küçük döküme uygun, talimatlı set seç."
       },
       {
         "item": "Delik pimli silikon kolye kalıbı",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Pim, kordon deliğini dökümde oluşturur."
       },
       {
         "item": "Nitril eldiven ve sıçrama gözlüğü",
         "is_mandatory": true,
-        "approx_cost": 230,
+        "approx_cost": 350,
         "note": "Ürünün güvenlik bilgi formundaki koruma şartlarını kontrol et."
       },
       {
         "item": "Ölçü kabı, çubuk ve koruyucu örtü",
         "is_mandatory": true,
-        "approx_cost": 110,
+        "approx_cost": 150,
         "note": "Hacimle ölçülen set için; gıdayla temas etmeyecek araçlar kullan."
       },
       {
         "item": "Preslenmiş kuru çiçek ve kordon",
         "is_mandatory": true,
-        "approx_cost": 60,
+        "approx_cost": 100,
         "note": "Bir küçük çiçek ve bir kolyelik kordon yeter."
       }
     ],
@@ -2391,7 +2391,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 360,
+      "initial_setup_min": 600,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -2412,25 +2412,25 @@ export const HOBBIES = [
       {
         "item": "Küçük nakış kasnağı",
         "is_mandatory": true,
-        "approx_cost": 130,
+        "approx_cost": 200,
         "note": "Tahmini TL; 12–15 cm çap elde rahat tutulur."
       },
       {
         "item": "Sayılabilir dokulu keten",
         "is_mandatory": true,
-        "approx_cost": 85,
+        "approx_cost": 150,
         "note": "Kenarları kasnaktan taşacak bir parça seç."
       },
       {
         "item": "İki renk nakış ipliği",
         "is_mandatory": true,
-        "approx_cost": 95,
+        "approx_cost": 150,
         "note": "Katlarına ayrılabilen muline iplik seç."
       },
       {
         "item": "Nakış iğnesi",
         "is_mandatory": true,
-        "approx_cost": 50,
+        "approx_cost": 100,
         "note": "Gözü iki kat ipliği rahat geçirsin."
       }
     ],
@@ -2589,9 +2589,9 @@ export const HOBBIES = [
       "social_connection": 0.2
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 950,
-      "monthly_recurring_min": 0,
+      "tier": "low",
+      "initial_setup_min": 1350,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -2611,19 +2611,19 @@ export const HOBBIES = [
       {
         "item": "Önceden astarlanmış figür",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Tahmini TL; belirgin kıvrımlı, tek parçalı bir model seç."
       },
       {
         "item": "Üç su bazlı model akriliği",
         "is_mandatory": true,
-        "approx_cost": 430,
+        "approx_cost": 600,
         "note": "Bir ana renk, bir koyu kahve ve açık krem karıştırmaya yeter."
       },
       {
         "item": "Sivri uçlu yuvarlak fırça",
         "is_mandatory": true,
-        "approx_cost": 200,
+        "approx_cost": 300,
         "note": "Ucu düzgün kapanan orta boy bir fırça tercih et."
       },
       {
@@ -2789,8 +2789,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 780,
-      "monthly_recurring_min": 0,
+      "initial_setup_min": 1150,
+      "monthly_recurring_min": 250,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -2810,25 +2810,25 @@ export const HOBBIES = [
       {
         "item": "Hazır mozaik taşları",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "TL tahmini. İki renk, benzer kalınlık ve yuvarlatılmış kenar seç."
       },
       {
         "item": "Sert pano altlığı",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Küçük bir iç mekân panosu için."
       },
       {
         "item": "Mozaik yapıştırıcısı",
         "is_mandatory": true,
-        "approx_cost": 170,
+        "approx_cost": 250,
         "note": "Taş ve altlıkla uyumlu ürün seç."
       },
       {
         "item": "Hazır derz dolgusu",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Taş aralarını doldurmak için küçük ambalaj yeter."
       }
     ],
@@ -2988,7 +2988,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 160,
+      "initial_setup_min": 250,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -3009,25 +3009,25 @@ export const HOBBIES = [
       {
         "item": "Kâğıt şerit paketi",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "TL tahmini. Başlangıçta 5 mm en rahat tutulur."
       },
       {
         "item": "Yarıklı sarma kalemi",
         "is_mandatory": false,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Şeridin ucunu kavrar. Kürdanla da sarabilirsin."
       },
       {
         "item": "Kâğıt tutkalı",
         "is_mandatory": true,
-        "approx_cost": 60,
+        "approx_cost": 100,
         "note": "Kuruyunca şeffaflaşan türden birkaç damla kullanırsın."
       },
       {
         "item": "Kart tabanı",
         "is_mandatory": false,
-        "approx_cost": 30,
+        "approx_cost": 50,
         "note": "Düz bir ambalaj kartonu da iş görür."
       }
     ],
@@ -3187,8 +3187,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 390,
-      "monthly_recurring_min": 0,
+      "initial_setup_min": 550,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -3208,19 +3208,19 @@ export const HOBBIES = [
       {
         "item": "Pamuk için hazır sıvı batik boyası",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "TL tahmini. Bağlama boyamaya uygun, gereken sabitleyicisi dahil ürün seç."
       },
       {
         "item": "Pamuklu kumaş parçası",
         "is_mandatory": true,
-        "approx_cost": 60,
+        "approx_cost": 100,
         "note": "Eski beyaz pamuklu tişörtün varsa onu kullan."
       },
       {
         "item": "Lastikler ve koruyucu eldiven",
         "is_mandatory": true,
-        "approx_cost": 70,
+        "approx_cost": 100,
         "note": "Boya etiketinde önerilen eldiveni seç."
       }
     ],
@@ -3573,8 +3573,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 400,
-      "monthly_recurring_min": 0,
+      "initial_setup_min": 600,
+      "monthly_recurring_min": 250,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -3594,19 +3594,19 @@ export const HOBBIES = [
       {
         "item": "Fırınlanan polimer kil",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 350,
         "note": "TL tahmini. Tek renk küçük paketle başla."
       },
       {
         "item": "Fırın termometresi",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Evde uygun fırın olduğu varsayılır. Gerçek sıcaklığı kontrol etmek için."
       },
       {
         "item": "Isıya dayanıklı küçük karo",
         "is_mandatory": false,
-        "approx_cost": 80,
+        "approx_cost": 100,
         "note": "Yalnızca el işi için ayırdığın uygun bir fırın yüzeyi varsa onu kullan."
       }
     ],
@@ -3766,8 +3766,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 310,
-      "monthly_recurring_min": 0,
+      "initial_setup_min": 500,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -3787,25 +3787,25 @@ export const HOBBIES = [
       {
         "item": "Keçeleme yünü",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "TL tahmini. Bir renk taranmış yün yeter."
       },
       {
         "item": "Keçe iğnesi ve yedeği",
         "is_mandatory": true,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Orta kalınlıkta çentikli iğne seç."
       },
       {
         "item": "Keçeleme altlığı",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "İğnenin masaya ulaşmayacağı kalınlıkta olsun."
       },
       {
         "item": "Parmak koruyucu",
         "is_mandatory": false,
-        "approx_cost": 50,
+        "approx_cost": 100,
         "note": "Yünü tutan el için ek koruma sağlar."
       }
     ],
@@ -4151,8 +4151,8 @@ export const HOBBIES = [
       "social_connection": 0.1
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 950,
+      "tier": "low",
+      "initial_setup_min": 1200,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -4173,7 +4173,7 @@ export const HOBBIES = [
       {
         "item": "Drenaj delikli saksıda küçük Ficus microcarpa",
         "is_mandatory": true,
-        "approx_cost": 950,
+        "approx_cost": 1200,
         "note": "Tahmini TL bedeli saksı dahil. İlk hafta gübre veya tel gerekmez."
       }
     ],
@@ -4333,7 +4333,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 280,
+      "initial_setup_min": 400,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -4354,7 +4354,7 @@ export const HOBBIES = [
       {
         "item": "3×3 hız küpü",
         "is_mandatory": true,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Tahmini TL bedeli. Başlangıçta ayrı kronometre gerekmez."
       }
     ],
@@ -4514,7 +4514,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 420,
+      "initial_setup_min": 550,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -4535,13 +4535,13 @@ export const HOBBIES = [
       {
         "item": "Geniş kesik uçlu kaligrafi kalemi",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 450,
         "note": "Tahmini TL bedeli. Tek renk ve tek uç yeter."
       },
       {
         "item": "Düz yüzeyli yazı kâğıdı",
         "is_mandatory": true,
-        "approx_cost": 70,
+        "approx_cost": 100,
         "note": "Tahmini TL bedeli. Evdeki kâğıt mürekkebi dağıtmıyorsa onu kullan."
       }
     ],
@@ -4728,7 +4728,7 @@ export const HOBBIES = [
       {
         "item": "El dürbünü",
         "is_mandatory": false,
-        "approx_cost": 1600,
+        "approx_cost": 1900,
         "note": "Tahmini TL bedeli. İlk haftayı dürbünsüz tamamlayabilirsin."
       }
     ],
@@ -5250,7 +5250,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 220,
+      "initial_setup_min": 300,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -5271,7 +5271,7 @@ export const HOBBIES = [
       {
         "item": "Standart iskambil destesi",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Tahmini TL bedeli. İşaretsiz, sıradan bir deste yeter."
       }
     ],
@@ -5974,8 +5974,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1400,
-      "monthly_recurring_min": 1400,
+      "initial_setup_min": 2800,
+      "monthly_recurring_min": 1550,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -5995,7 +5995,7 @@ export const HOBBIES = [
       {
         "item": "Tanışma girişi ve kiralık tırmanış ayakkabısı",
         "is_mandatory": true,
-        "approx_cost": 1400,
+        "approx_cost": 2800,
         "note": "Tahmini TL bütçesi. Aylık alt sınır bir ziyaret içindir. Aynı girişi iki kez sayma, salonun ücretini öğren."
       }
     ],
@@ -6176,7 +6176,7 @@ export const HOBBIES = [
       {
         "item": "Kaymaz yoga matı",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Tahmini TL. Ayakta yapılan ilk akışı düz, kaymayan zeminde deneyebilirsin."
       }
     ],
@@ -6363,7 +6363,7 @@ export const HOBBIES = [
       {
         "item": "Egzersiz matı",
         "is_mandatory": false,
-        "approx_cost": 380,
+        "approx_cost": 550,
         "note": "Tahmini TL. İleride yerde çalışmak istersen kullanabilirsin."
       }
     ],
@@ -6523,7 +6523,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 220,
+      "initial_setup_min": 300,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -6544,7 +6544,7 @@ export const HOBBIES = [
       {
         "item": "Ayarlanabilir atlama ipi",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Tahmini TL. Ödünç ip bulursan ilk denemen ücretsiz olur."
       },
       {
@@ -6710,8 +6710,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 490,
-      "monthly_recurring_min": 200,
+      "initial_setup_min": 700,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -6731,19 +6731,19 @@ export const HOBBIES = [
       {
         "item": "Başlangıç seviyesi masa tenisi raketi (2 yıldız)",
         "is_mandatory": true,
-        "approx_cost": 390,
+        "approx_cost": 550,
         "note": "Kontrolü yüksek, süngeri orta yumuşaklıkta bir raket ilk vuruşlarda hata payını azaltır"
       },
       {
         "item": "3'lü antrenman topu (40+ mm ABS)",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "3 yıldızlı maç topu yerine kırılmaya dayanıklı antrenman topu seç"
       },
       {
         "item": "Kaymaz tabanlı spor salonu ayakkabısı",
         "is_mandatory": false,
-        "approx_cost": 1400,
+        "approx_cost": 1750,
         "note": "İlk aşamada elindeki düz tabanlı temiz spor ayakkabı da işini görür"
       }
     ],
@@ -6903,8 +6903,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 750,
-      "monthly_recurring_min": 150,
+      "initial_setup_min": 1000,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -6924,19 +6924,19 @@ export const HOBBIES = [
       {
         "item": "Dişli tabanlı yürüyüş/trail ayakkabısı",
         "is_mandatory": true,
-        "approx_cost": 750,
+        "approx_cost": 1000,
         "note": "Islak toprakta ve taşta kaymayı önleyen derin dişli taban bilek sağlığını korur"
       },
       {
         "item": "15-20 litre sırt çantası ve matara",
         "is_mandatory": false,
-        "approx_cost": 600,
+        "approx_cost": 800,
         "note": "İlk yürüyüşlerde evdeki günlük sırt çantası ve 1 litrelik şişe işini rahatça görür"
       },
       {
         "item": "Katlanabilir baton (tek veya çift)",
         "is_mandatory": false,
-        "approx_cost": 500,
+        "approx_cost": 700,
         "note": "Dik inişlerde dizlere binen yükü azaltmak için ileride düşünebilirsin"
       }
     ],
@@ -7096,7 +7096,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1400,
+      "initial_setup_min": 1900,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -7117,19 +7117,19 @@ export const HOBBIES = [
       {
         "item": "Başlangıç cruiser kaykay (yumuşak 78A tekerlekli)",
         "is_mandatory": true,
-        "approx_cost": 1150,
+        "approx_cost": 1550,
         "note": "Yumuşak ve büyük tekerlekler bozuk asfaltta bile takılmadan ilerlemeni sağlar"
       },
       {
         "item": "Kask ve bileklik koruyucu set",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "İlk düşüşlerde refleks olarak ellerin üzerine düşüldüğü için bileklik şart"
       },
       {
         "item": "Düz tabanlı kaykay/tenis ayakkabısı",
         "is_mandatory": false,
-        "approx_cost": 900,
+        "approx_cost": 1200,
         "note": "Zaten elinde düz kauçuk tabanlı bir sneaker varsa ekstra almana gerek yok"
       }
     ],
@@ -7289,8 +7289,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1200,
-      "monthly_recurring_min": 400,
+      "initial_setup_min": 1650,
+      "monthly_recurring_min": 500,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -7310,19 +7310,19 @@ export const HOBBIES = [
       {
         "item": "Deneme dersi / poligon ekipman kiralama",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Kendi yayını almadan önce doğru çekiş ağırlığını (libre) salonda belirlemen gerekir"
       },
       {
         "item": "Başlangıç geleneksel yay (20-25 libre) ve 6 ok",
         "is_mandatory": false,
-        "approx_cost": 2200,
+        "approx_cost": 2750,
         "note": "İlk ay kulüp ekipmanı kullanıp tekniğin oturunca kendi yayını seçmek çok daha ekonomiktir"
       },
       {
         "item": "Zihgir (başparmak yüzüğü) ve kol koruyucu (kolluk)",
         "is_mandatory": true,
-        "approx_cost": 750,
+        "approx_cost": 1000,
         "note": "Kiriş çarpmasını ve başparmak zedelenmesini önleyen kişisel güvenlik ekipmanı"
       }
     ],
@@ -7482,8 +7482,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 750,
-      "monthly_recurring_min": 550,
+      "initial_setup_min": 1000,
+      "monthly_recurring_min": 650,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -7503,7 +7503,7 @@ export const HOBBIES = [
       {
         "item": "Kürek makinesi bulunan spor salonu / kürek kulübü üyeliği",
         "is_mandatory": true,
-        "approx_cost": 750,
+        "approx_cost": 1000,
         "note": "Concept2 veya su dirençli kürek makinesi olan bir salonda ilk ay deneme paketi al"
       },
       {
@@ -7515,7 +7515,7 @@ export const HOBBIES = [
       {
         "item": "Nasır önleyici ince antrenman eldiveni",
         "is_mandatory": false,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Kolunu gevşek tutup parmak uçlarıyla kavradığında eldivene çoğu zaman gerek kalmaz"
       }
     ],
@@ -7674,8 +7674,8 @@ export const HOBBIES = [
       "social_connection": 0.2
     },
     "budget": {
-      "tier": "low",
-      "initial_setup_min": 800,
+      "tier": "medium",
+      "initial_setup_min": 1800,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -7696,7 +7696,7 @@ export const HOBBIES = [
       {
         "item": "Giriş seviyesi ekransız çizim tableti (ör. Wacom Intuos S / XP-Pen)",
         "is_mandatory": true,
-        "approx_cost": 800,
+        "approx_cost": 1800,
         "note": "Bilgisayara bağlanan basınç hassasiyetli tablet dijital çizimin temelidir; kalemli bir tabletin varsa gerekmez"
       },
       {
@@ -7708,7 +7708,7 @@ export const HOBBIES = [
       {
         "item": "İki parmaklı çizim eldiveni",
         "is_mandatory": false,
-        "approx_cost": 120,
+        "approx_cost": 150,
         "note": "Elin tablet üzerinde terlemesini ve sürtünmeyi azaltır"
       }
     ],
@@ -7867,8 +7867,8 @@ export const HOBBIES = [
       "social_connection": 0.2
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 850,
+      "tier": "low",
+      "initial_setup_min": 1100,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -7889,7 +7889,7 @@ export const HOBBIES = [
       {
         "item": "Arduino Uno klon başlangıç seti (breadboard, LED, direnç, jumper kablo)",
         "is_mandatory": true,
-        "approx_cost": 850,
+        "approx_cost": 1100,
         "note": "Lehim yapmadan breadboard üzerinde onlarca devre kurmanı sağlayan eksiksiz kit"
       },
       {
@@ -7901,7 +7901,7 @@ export const HOBBIES = [
       {
         "item": "Basit dijital multimetre",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 450,
         "note": "Başlangıç seti için şart değil; ileride voltaj ve kablo kopukluğu ölçmek için işe yarar"
       }
     ],
@@ -8094,7 +8094,7 @@ export const HOBBIES = [
       {
         "item": "Harici Numpad (laptopta sayısal tuş takımı yoksa)",
         "is_mandatory": false,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Zorunlu değil; Blender ayarlarından 'Emulate Numpad' açarak üst rakamları kullanabilirsin"
       }
     ],
@@ -8254,7 +8254,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 500,
+      "initial_setup_min": 700,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -8275,7 +8275,7 @@ export const HOBBIES = [
       {
         "item": "Kablolu stüdyo/referans kulaklık (giriş seviyesi)",
         "is_mandatory": true,
-        "approx_cost": 500,
+        "approx_cost": 700,
         "note": "Bluetooth kulaklıklar gecikme (latency) yaptığı için kablolu kulaklık bas ve tizleri net duymada şart"
       },
       {
@@ -8287,7 +8287,7 @@ export const HOBBIES = [
       {
         "item": "25 tuşlu mini MIDI klavye",
         "is_mandatory": false,
-        "approx_cost": 1800,
+        "approx_cost": 2150,
         "note": "İlk aşamada bilgisayar klavyeni piyano tuşu gibi kullanabilirsin, hemen almana gerek yok"
       }
     ],
@@ -8480,7 +8480,7 @@ export const HOBBIES = [
       {
         "item": "Aseprite lisansı",
         "is_mandatory": false,
-        "approx_cost": 450,
+        "approx_cost": 600,
         "note": "Tamamen isteğe bağlı; sadece çok sevip uzun vadeli oyun grafiği yapacaksan düşünebilirsin"
       }
     ],
@@ -8640,7 +8640,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 650,
+      "initial_setup_min": 1000,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -8661,7 +8661,7 @@ export const HOBBIES = [
       {
         "item": "USB dinamik veya kondenser masaüstü mikrofon (giriş seviyesi)",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 1000,
         "note": "İlk bölümlerde temiz ve dip gürültüsü az bir ses kalitesi dinleyiciyi tutar"
       },
       {
@@ -8673,7 +8673,7 @@ export const HOBBIES = [
       {
         "item": "Sünger pop filter",
         "is_mandatory": false,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "'P' ve 'B' harflerindeki patlamayı keser; başlangıçta mikrofonun üstüne ince bir çorap bile geçirebilirsin"
       }
     ],
@@ -9246,7 +9246,7 @@ export const HOBBIES = [
       {
         "item": "Bilek askısı veya ikinci el 35mm sabit lensli kompakt makine",
         "is_mandatory": false,
-        "approx_cost": 4500,
+        "approx_cost": 5150,
         "note": "Aylarca telefonla çekip bu hobiyi gerçekten sevdiğinden emin olduktan sonra düşünülebilir"
       }
     ],
@@ -9406,8 +9406,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1200,
-      "monthly_recurring_min": 250,
+      "initial_setup_min": 1600,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -9427,19 +9427,19 @@ export const HOBBIES = [
       {
         "item": "AeroPress veya V60 başlangıç demleyici + kağıt filtre",
         "is_mandatory": true,
-        "approx_cost": 950,
+        "approx_cost": 1250,
         "note": "AeroPress kırılmaz, seyahate uygun ve affedici yapısıyla ilk demleyici için çok idealdir"
       },
       {
         "item": "0.1 gram hassasiyetli dijital kahve tartısı",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Tatlı kaşığı ölçüsünden kurtulup aynı lezzeti her sabah tekrarlayabilmek için şart"
       },
       {
         "item": "El değirmeni (çelik dişli)",
         "is_mandatory": false,
-        "approx_cost": 1500,
+        "approx_cost": 1850,
         "note": "Başlangıçta kahve dükkanında AeroPress/V60 ayarına göre küçük paketler halinde çektirebilirsin"
       }
     ],
@@ -9599,8 +9599,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 2200,
-      "monthly_recurring_min": 400,
+      "initial_setup_min": 2800,
+      "monthly_recurring_min": 500,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -9620,19 +9620,19 @@ export const HOBBIES = [
       {
         "item": "İkinci el veya giriş seviyesi karşı ağırlıklı pikap (ör. Audio-Technica LP60X)",
         "is_mandatory": true,
-        "approx_cost": 1800,
+        "approx_cost": 2200,
         "note": "Kırmızı uçlu ucuz çanta pikaplar plaklara zarar verir; en azından giriş seviyesi sabit/karşı ağırlıklı pikap seç"
       },
       {
         "item": "Antistatik karbon fiber plak fırçası",
         "is_mandatory": true,
-        "approx_cost": 200,
+        "approx_cost": 300,
         "note": "Her dinleme öncesi 5 saniye tozu almak iğne ömrünü ve ses temizliğini katlar"
       },
       {
         "item": "İlk sevdiğin ikinci el LP plağın",
         "is_mandatory": true,
-        "approx_cost": 200,
+        "approx_cost": 300,
         "note": "Tek seferde onlarca plak alma; gerçekten baştan sona dinleyeceğin tek bir albümle başla"
       }
     ],
@@ -9792,8 +9792,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 550,
-      "monthly_recurring_min": 180,
+      "initial_setup_min": 800,
+      "monthly_recurring_min": 250,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -9813,19 +9813,19 @@ export const HOBBIES = [
       {
         "item": "100-150 ml porselen Gaiwan (kapaklı demleme kasesi)",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Isıyı nötr tuttuğu için her çay türüne uyan klasik ve temizlemesi kolay geleneksel kap"
       },
       {
         "item": "50 gram bütün yaprak Oolong veya beyaz çay",
         "is_mandatory": true,
-        "approx_cost": 200,
+        "approx_cost": 300,
         "note": "Kırık poşet çay değil, sıcak suda tamamen açılan bütün yaprak (loose leaf) seç"
       },
       {
         "item": "Küçük sunum sürahisi (Cha Hai) ve 2 küçük fincan",
         "is_mandatory": false,
-        "approx_cost": 300,
+        "approx_cost": 400,
         "note": "Başlangıçta evdeki küçük bir cam sosluk ve espresso/Türk kahvesi fincanı aynı işi görür"
       }
     ],
@@ -10018,7 +10018,7 @@ export const HOBBIES = [
       {
         "item": "8x42 veya 10x42 doğa dürbünü",
         "is_mandatory": false,
-        "approx_cost": 2500,
+        "approx_cost": 3050,
         "note": "Kuş gözlemini gerçekten düzenli hale getirdiğinde tüylerin ayrıntısını görmek için harika bir yatırım olur"
       }
     ],
@@ -10178,8 +10178,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 240,
-      "monthly_recurring_min": 30,
+      "initial_setup_min": 400,
+      "monthly_recurring_min": 50,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -10199,13 +10199,13 @@ export const HOBBIES = [
       {
         "item": "2 adet sağlıklı başlangıç sukulenti (ör. Echeveria, Sedum)",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Alt yaprakları dolgun ve sağlam olan çeşitlerden seçerek ilk çoğaltma yapraklarını alabilirsin"
       },
       {
         "item": "Kaktüs ve sukulent toprağı (ponza/perlit karışımlı) + küçük delikli saksı",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Suyun dibinde birikmemesi için mutlaka altı delikli saksı ve geçirgen toprak kullan"
       },
       {
@@ -10371,8 +10371,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 370,
-      "monthly_recurring_min": 60,
+      "initial_setup_min": 550,
+      "monthly_recurring_min": 100,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -10392,19 +10392,19 @@ export const HOBBIES = [
       {
         "item": "Güvenilir giriş seviyesi dolma kalem (ör. Platinum Preppy veya Jinhao)",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 350,
         "note": "Kapağı sıkı kapanan, haftalarca beklese bile kurumayan pratik bir ilk kalem seç"
       },
       {
         "item": "Mürekkep kusmayan pürüzsüz defter (80-90 gr veya Rhodia/Clairefontaine)",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Kalitesiz kağıt mürekkebi dağıtır (feathering); düzgün kağıt yazma keyfini katlar"
       },
       {
         "item": "30 ml şişe mürekkep ve dönüştürücü (converter)",
         "is_mandatory": false,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "İlk aşamada kalemin içinden çıkan hazır kartuşla başlaman çok daha pratiktir"
       }
     ],
@@ -10564,8 +10564,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 350,
-      "monthly_recurring_min": 80,
+      "initial_setup_min": 500,
+      "monthly_recurring_min": 100,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -10585,19 +10585,19 @@ export const HOBBIES = [
       {
         "item": "Canlı Kombucha SCOBY kültürü ve başlangıç sıvısı",
         "is_mandatory": true,
-        "approx_cost": 200,
+        "approx_cost": 300,
         "note": "Aktif ve sağlıklı bir başlangıç sıvısı (starter tea) ilk demlemede küf riskini önler"
       },
       {
         "item": "2-3 litrelik geniş ağızlı cam kavanoz ve tülbent/lastik",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Plastik veya metal kap kullanılmaz; sadece temiz cam kavanoz seç"
       },
       {
         "item": "Mekanik klipsli cam şişe (ikinci fermantasyon için)",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Gazlı içecek yapmak istersen basınç dayanımlı kalın cam şişe gerekir"
       }
     ],
@@ -10756,8 +10756,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 700,
-      "monthly_recurring_min": 250,
+      "initial_setup_min": 1050,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -10777,19 +10777,19 @@ export const HOBBIES = [
       {
         "item": "1 kg Jesmonite AC100 (sıvı + toz ikili set)",
         "is_mandatory": true,
-        "approx_cost": 400,
+        "approx_cost": 550,
         "note": "Solvent içermeyen, kokusuz ve 30 dakikada kalıptan çıkabilen başlangıç seti"
       },
       {
         "item": "Silikon bardak altlığı veya oval tepsi kalıbı",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Tekrar tekrar kullanılabilen esnek silikon kalıp çıkarmayı kolaylaştırır"
       },
       {
         "item": "Pigment boya seti, zımpara (220-400 kum) ve dijital tartı",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Evdeki mutfak tartısı uygundur; toz/sıvı oranını mutlaka gramla ölçmelisin"
       }
     ],
@@ -10948,8 +10948,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1900,
-      "monthly_recurring_min": 250,
+      "initial_setup_min": 2600,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -10969,19 +10969,19 @@ export const HOBBIES = [
       {
         "item": "Yağlı cam kesici elmas ve cam kırma pensesi (running pliers)",
         "is_mandatory": true,
-        "approx_cost": 550,
+        "approx_cost": 750,
         "note": "Düz kesimlerde temiz kırma için kesici ve pense ikilisi başlangıcın bel kemiğidir"
       },
       {
         "item": "Isı ayarlı havya, kurşunsuz lehim teli, flux ve bakır folyo bandı",
         "is_mandatory": true,
-        "approx_cost": 950,
+        "approx_cost": 1300,
         "note": "Bakır folyo kalınlığı 7/32 inç olanı çoğu standart 3mm cam için uygundur"
       },
       {
         "item": "Renkli vitray camı başlangıç paketi + koruyucu gözlük",
         "is_mandatory": true,
-        "approx_cost": 400,
+        "approx_cost": 550,
         "note": "Küçük düz kesim parçalarıyla başlamak için küçük renkli cam plakaları al"
       }
     ],
@@ -11140,8 +11140,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 480,
-      "monthly_recurring_min": 100,
+      "initial_setup_min": 700,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -11161,19 +11161,19 @@ export const HOBBIES = [
       {
         "item": "Isı ayarlı pirografi / ahşap yakma kalemi seti",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Ucunda sıcaklık ayarı olan bir cihaz ince gölge ve koyu çizgi ayrımı yapmanı sağlar"
       },
       {
         "item": "Ihlamur veya kavak ağacı plaka (3-4 adet) + ince zımpara",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 250,
         "note": "Budaksız, açık renkli ve yumuşak ıhlamur ağacı yeni başlayanlar için en pürüzsüz zemindir"
       },
       {
         "item": "Karbon transfer kağıdı ve kurşun kalem",
         "is_mandatory": false,
-        "approx_cost": 40,
+        "approx_cost": 50,
         "note": "Deseni ahşaba aktarmak için; istersen doğrudan kurşun kalemle de çizebilirsin"
       }
     ],
@@ -11331,9 +11331,9 @@ export const HOBBIES = [
       "social_connection": 0.25
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 890,
-      "monthly_recurring_min": 200,
+      "tier": "low",
+      "initial_setup_min": 1250,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -11353,19 +11353,19 @@ export const HOBBIES = [
       {
         "item": "6'lı başlangıç saf uçucu yağ seti (lavanta, bergamot, sedir, portakal, nane, paçuli/ylang)",
         "is_mandatory": true,
-        "approx_cost": 550,
+        "approx_cost": 750,
         "note": "Üst, orta ve alt notaları temsil eden çeşitlilikte saf uçucu yağlar seç"
       },
       {
         "item": "Jojoba taşıyıcı yağı, amber 10 ml roll-on şişe ve pipet",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Jojoba yağı kokusuzdur ve uzun süre bozulmadığı için yağ bazlı parfümlerde en iyi bazdır"
       },
       {
         "item": "Koku test kağıt şeritleri (blotter) ve hassas tartı",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Kalın suluboya kağıdından 1 cm eninde şeritler keserek de blotter yapabilirsin"
       }
     ],
@@ -11524,8 +11524,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 320,
-      "monthly_recurring_min": 100,
+      "initial_setup_min": 450,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -11545,19 +11545,19 @@ export const HOBBIES = [
       {
         "item": "Siyanotip A+B kimyasal seti (ferrik amonyum sitrat + potasyum ferrisiyanür)",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Hazır iki şişe halinde satılır; sadece su ekleyip karanlıkta karıştırman yeterlidir"
       },
       {
         "item": "300 gr pamuklu suluboya kağıdı ve sünger fırça",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Suyla yıkanacağı için yırtılmayan kalın suluboya kağıdı şarttır"
       },
       {
         "item": "Çerçeve camı ve alt mukavva (sıkıştırma tahtası)",
         "is_mandatory": false,
-        "approx_cost": 60,
+        "approx_cost": 100,
         "note": "Evdeki eski bir fotoğraf çerçevesinin camı ve arkası kusursuz bir baskı çerçevesidir"
       }
     ],
@@ -11716,8 +11716,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 420,
-      "monthly_recurring_min": 100,
+      "initial_setup_min": 650,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -11737,19 +11737,19 @@ export const HOBBIES = [
       {
         "item": "Bız (delik açıcı), kalın uçlu cilt iğnesi ve mumlu keten ip",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 250,
         "note": "Mumlu ip dikiş sırasında dolanmaz ve düğümü sıkı tutar"
       },
       {
         "item": "Kemik katlama çubuğu (bone folder) ve çelik cetvel + maket bıçağı",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 250,
         "note": "Kağıtları temiz kesmek ve kat izini jilet gibi keskinleştirmek için"
       },
       {
         "item": "90-120 gr çizgisiz kağıtlar ve 250-300 gr kapak kartonu",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Sadece dikiş tekniği için evdeki standart A4 kağıtlar bile ilk denemeye yeter"
       }
     ],
@@ -11908,8 +11908,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 390,
-      "monthly_recurring_min": 80,
+      "initial_setup_min": 600,
+      "monthly_recurring_min": 100,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -11929,19 +11929,19 @@ export const HOBBIES = [
       {
         "item": "Ayarlanabilir punch needle (panç iğnesi) ve iplik geçirme teli",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Orta-kalın (4-5 mm) ayarlanabilir uçlar yün ipliklerle hızlı dolum yapmanı sağlar"
       },
       {
         "item": "Vidalı sıkı kasnak ve monk's cloth / kalın keten panç kumaşı",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Kumaşın davul gibi gergin kalması şarttır; sıradan gevşek kasnak kumaşı salar"
       },
       {
         "item": "2-3 yumak akrilik/yün iplik ve beyaz PVA (tutkal)",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "İpin yumak içinde çekilmeden serbestçe akabilmesi en önemli kuraldır"
       }
     ],
@@ -12100,8 +12100,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 320,
-      "monthly_recurring_min": 80,
+      "initial_setup_min": 550,
+      "monthly_recurring_min": 100,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -12121,25 +12121,25 @@ export const HOBBIES = [
       {
         "item": "0.8 mm ve 0.4 mm yumuşak bakır tel (10 m)",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Kalın tel iskelet, ince tel sarım içindir"
       },
       {
         "item": "Yuvarlak uçlu ve kargaburun pense seti (2'li)",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Dişsiz uç teli çizmez"
       },
       {
         "item": "Yan keski",
         "is_mandatory": true,
-        "approx_cost": 50,
+        "approx_cost": 100,
         "note": "Tel uçlarını temiz kesmek için"
       },
       {
         "item": "Tamburlanmış doğal taş veya cam boncuk",
         "is_mandatory": false,
-        "approx_cost": 60,
+        "approx_cost": 100,
         "note": "Başlangıçta tek delikli boncukla da deneyebilirsin"
       }
     ],
@@ -12299,7 +12299,7 @@ export const HOBBIES = [
     "budget": {
       "tier": "free",
       "initial_setup_min": 0,
-      "monthly_recurring_min": 0,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -12337,7 +12337,7 @@ export const HOBBIES = [
       {
         "item": "Akrilik boya ve beyaz tutkal",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "İstersen sadece kahve/çay lekesiyle de renklendirebilirsin"
       }
     ],
@@ -12496,8 +12496,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1100,
-      "monthly_recurring_min": 180,
+      "initial_setup_min": 1600,
+      "monthly_recurring_min": 250,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -12517,25 +12517,25 @@ export const HOBBIES = [
       {
         "item": "Ahşap çerçeveli gerilmiş serigrafi ipeği (A4 boyut, 43T/55T)",
         "is_mandatory": true,
-        "approx_cost": 420,
+        "approx_cost": 600,
         "note": "Kumaş baskısı için 43T veya 55T gözenek idealdir"
       },
       {
         "item": "Serigrafi raklesi (20 cm, 70 shore sertlik)",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Boyayı ipekten geçiren kauçuk sıyırıcı"
       },
       {
         "item": "Su bazlı tekstil serigrafi boyası (siyah 250 ml)",
         "is_mandatory": true,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Suyla yıkanabilir, kokusuzdur"
       },
       {
         "item": "Asetat / yapışkanlı folyo şablon kesim seti ve maskeleme bandı",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Emülsiyonsuz başlangıç şablonu için"
       }
     ],
@@ -13630,7 +13630,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 240,
+      "initial_setup_min": 300,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -13651,19 +13651,19 @@ export const HOBBIES = [
       {
         "item": "A5 boyutunda noktalı (dot-grid) defter",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 200,
         "note": "İçindekiler ve sayfa numaralı olması büyük kolaylık sağlar"
       },
       {
         "item": "Akıcı siyah jel veya roller kalem (0.5 mm)",
         "is_mandatory": true,
-        "approx_cost": 80,
+        "approx_cost": 100,
         "note": "Sayfadan arkaya mürekkep geçirmeyen bir model seç"
       },
       {
         "item": "15 cm şeffaf cetvel",
         "is_mandatory": false,
-        "approx_cost": 25,
+        "approx_cost": 50,
         "note": "Çizgileri düz çekmek istersen"
       }
     ],
@@ -13855,7 +13855,7 @@ export const HOBBIES = [
       {
         "item": "Marcus Aurelius - Kendime Düşünceler (basılı kitap)",
         "is_mandatory": false,
-        "approx_cost": 120,
+        "approx_cost": 150,
         "note": "Altını çizerek okumak istersen"
       }
     ],
@@ -14566,8 +14566,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 4500,
-      "monthly_recurring_min": 150,
+      "initial_setup_min": 5450,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -14587,25 +14587,25 @@ export const HOBBIES = [
       {
         "item": "Başlangıç seviyesi gravel/tur bisikleti (veya ikinci el kalın lastikli bisiklet)",
         "is_mandatory": true,
-        "approx_cost": 3500,
+        "approx_cost": 4100,
         "note": "Başlangıç için bütçe dostu ikinci el bir hibrit/gravel yeterlidir"
       },
       {
         "item": "CE belgeli bisiklet kaskı ve ön-arka ışık",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Güvenlik için asla taviz verme"
       },
       {
         "item": "Yedek iç lastik, levye ve mini el pompası",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Toprak yolda lastik patlamasına karşı çantada olmalı"
       },
       {
         "item": "Matara ve kafesi",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Sırt çantanda da su taşıyabilirsin"
       }
     ],
@@ -14764,8 +14764,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 750,
-      "monthly_recurring_min": 450,
+      "initial_setup_min": 1100,
+      "monthly_recurring_min": 600,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -14785,19 +14785,19 @@ export const HOBBIES = [
       {
         "item": "Buğu önleyici yüzücü gözlüğü",
         "is_mandatory": true,
-        "approx_cost": 300,
+        "approx_cost": 450,
         "note": "Su altı görüşü olmadan nefes ve yön kontrolü zorlaşır"
       },
       {
         "item": "Silikon bone ve mayo/şort",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Havuzlarda bone zorunludur"
       },
       {
         "item": "Yüzme tahtası (kickboard)",
         "is_mandatory": false,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Çoğu havuzda ücretsiz ödünç verilir"
       }
     ],
@@ -14956,7 +14956,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 950,
+      "initial_setup_min": 1800,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -14977,13 +14977,13 @@ export const HOBBIES = [
       {
         "item": "Dişli tabanlı patika koşu ayakkabısı",
         "is_mandatory": true,
-        "approx_cost": 950,
+        "approx_cost": 1800,
         "note": "Kaygan toprak ve taşta kaymayı önleyen tutuş sağlar"
       },
       {
         "item": "Nefes alan hafif koşu tişörtü ve su şişesi",
         "is_mandatory": false,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Evdeki spor kıyafetlerinle de başlayabilirsin"
       }
     ],
@@ -15142,7 +15142,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 480,
+      "initial_setup_min": 650,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -15163,13 +15163,13 @@ export const HOBBIES = [
       {
         "item": "15 m başlangıç slackline seti (5 cm genişlik, cırcır mekanizmalı)",
         "is_mandatory": true,
-        "approx_cost": 400,
+        "approx_cost": 550,
         "note": "5 cm genişlik başlangıç için 2.5 cm'den daha kolaydır"
       },
       {
         "item": "Ağaç koruyucu keçe sargı (2 adet)",
         "is_mandatory": true,
-        "approx_cost": 80,
+        "approx_cost": 100,
         "note": "Ağaç kabuklarına zarar vermemek için zorunludur"
       }
     ],
@@ -15328,8 +15328,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 380,
-      "monthly_recurring_min": 80,
+      "initial_setup_min": 600,
+      "monthly_recurring_min": 100,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -15349,7 +15349,7 @@ export const HOBBIES = [
       {
         "item": "2 adet başlangıç badminton raketi ve 3'lü tüytop (plastik/naylon)",
         "is_mandatory": true,
-        "approx_cost": 380,
+        "approx_cost": 600,
         "note": "Tek parça alüminyum-grafit ikili setler başlangıç için idealdir"
       },
       {
@@ -15513,9 +15513,9 @@ export const HOBBIES = [
       "social_connection": 0.85
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 1100,
-      "monthly_recurring_min": 900,
+      "tier": "low",
+      "initial_setup_min": 1500,
+      "monthly_recurring_min": 1050,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -15535,13 +15535,13 @@ export const HOBBIES = [
       {
         "item": "Başlangıç giysisi (gi/kimono veya no-gi rashguard + şort)",
         "is_mandatory": true,
-        "approx_cost": 900,
+        "approx_cost": 1200,
         "note": "Deneme dersine normal spor tişört ve şortla gidebilirsin"
       },
       {
         "item": "Dişlik (mouthguard)",
         "is_mandatory": true,
-        "approx_cost": 200,
+        "approx_cost": 300,
         "note": "Çarpışmalarda diş güvenliği için şarttır"
       }
     ],
@@ -15700,7 +15700,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1200,
+      "initial_setup_min": 1650,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -15721,13 +15721,13 @@ export const HOBBIES = [
       {
         "item": "Başlangıç seviyesi 4 tekerlekli (quad) paten (döküm/poliüretan teker)",
         "is_mandatory": true,
-        "approx_cost": 950,
+        "approx_cost": 1300,
         "note": "Sert plastik oyuncak tekerli patenlerden kaçın, kaymaz ve zangırdatır"
       },
       {
         "item": "Bileklik, dizlik ve kask koruma seti",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Özellikle bileklik ilk haftalarda hayat kurtarır"
       }
     ],
@@ -15886,8 +15886,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 600,
-      "monthly_recurring_min": 500,
+      "initial_setup_min": 900,
+      "monthly_recurring_min": 650,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -15907,13 +15907,13 @@ export const HOBBIES = [
       {
         "item": "Başlangıç için saatlik/günlük kano ve can yeleği kiralama (kulüp veya sahil noktası)",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Kendi kanonu almadan önce en az 4-5 kez kiralayarak deneyimle"
       },
       {
         "item": "Su geçirmez telefon kılıfı veya 5L dry-bag çanta",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Telefon ve anahtarın ıslanmaması için"
       },
       {
@@ -16078,7 +16078,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 490,
+      "initial_setup_min": 700,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -16099,7 +16099,7 @@ export const HOBBIES = [
       {
         "item": "1 adet kettlebell (kadınlar için 8 kg, erkekler için 12 kg başlangıç idealdir)",
         "is_mandatory": true,
-        "approx_cost": 490,
+        "approx_cost": 700,
         "note": "Tutma sapı pürüzsüz olan döküm veya vinil kaplı model seç"
       },
       {
@@ -16264,8 +16264,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 400,
-      "monthly_recurring_min": 600,
+      "initial_setup_min": 550,
+      "monthly_recurring_min": 700,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -16285,7 +16285,7 @@ export const HOBBIES = [
       {
         "item": "Başlangıç tanıtım atölyesi veya sosyal dans gecesi girişi",
         "is_mandatory": true,
-        "approx_cost": 400,
+        "approx_cost": 550,
         "note": "Çoğu dans okulu ilk deneme dersini ücretsiz veya düşük ücretli yapar"
       },
       {
@@ -16489,7 +16489,7 @@ export const HOBBIES = [
       {
         "item": "Mini masa tripodu ve Bluetooth deklanşör",
         "is_mandatory": false,
-        "approx_cost": 200,
+        "approx_cost": 450,
         "note": "İleride daha rahat çekim için alabilirsin"
       }
     ],
@@ -17392,7 +17392,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 550,
+      "initial_setup_min": 1000,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -17413,19 +17413,19 @@ export const HOBBIES = [
       {
         "item": "USB kondenser veya dinamik mikrofon",
         "is_mandatory": true,
-        "approx_cost": 550,
+        "approx_cost": 1000,
         "note": "Giriş seviyesi temiz vokal kaydı için yeterli"
       },
       {
         "item": "Pop filtre (patlayıcı ses süzgeci)",
         "is_mandatory": false,
-        "approx_cost": 120,
+        "approx_cost": 150,
         "note": "P ve B harflerindeki hava patlamalarını yumuşatır"
       },
       {
         "item": "Kapalı kulaklık",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 450,
         "note": "Kayıt ve kurguda dip gürültüyü duymak için"
       }
     ],
@@ -17584,7 +17584,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1400,
+      "initial_setup_min": 1800,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -17605,19 +17605,19 @@ export const HOBBIES = [
       {
         "item": "Hot-swap giriş seviyesi mekanik klavye kiti",
         "is_mandatory": true,
-        "approx_cost": 1150,
+        "approx_cost": 1450,
         "note": "Lehimsiz switch değişimi yapabilmek için"
       },
       {
         "item": "Switch yağlama seti (Krytox 205g0 muadili, ince fırça, açıcı)",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Yay sesini kesmek ve pürüzsüz basış almak için"
       },
       {
         "item": "Poron kasa süngeri ve bant mod malzemesi",
         "is_mandatory": false,
-        "approx_cost": 120,
+        "approx_cost": 150,
         "note": "Kasa içi boşluk çınlamasını alır"
       }
     ],
@@ -17775,8 +17775,8 @@ export const HOBBIES = [
       "social_connection": 0.45
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 1100,
+      "tier": "low",
+      "initial_setup_min": 450,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -17795,21 +17795,21 @@ export const HOBBIES = [
     },
     "starter_kit": [
       {
-        "item": "Raspberry Pi veya ikinci el mini PC (veya eski bilgisayar)",
-        "is_mandatory": true,
-        "approx_cost": 750,
-        "note": "İlk etapta evde duran eski bir bilgisayar da olur"
+        "item": "Raspberry Pi veya ikinci el mini PC (opsiyonel — eski bilgisayar varsa 0 TL)",
+        "is_mandatory": false,
+        "approx_cost": 2200,
+        "note": "İlk etapta evde duran eski bir bilgisayar veya telefonla ücretsiz başlayabilirsin"
       },
       {
         "item": "32 GB hızlı MicroSD kart veya USB bellek",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "İşletim sistemi ve yasal homebrew/ROM arşivi için"
       },
       {
         "item": "Kablolu veya Bluetooth retro gamepad",
         "is_mandatory": true,
-        "approx_cost": 200,
+        "approx_cost": 250,
         "note": "D-pad hassasiyeti iyi olan sade bir kontrolcü"
       }
     ],
@@ -18001,7 +18001,7 @@ export const HOBBIES = [
       {
         "item": "Çizim tableti",
         "is_mandatory": false,
-        "approx_cost": 900,
+        "approx_cost": 1800,
         "note": "Sadece el yazısı/kaligrafik font eskizlerini dijitale aktarmak istersen"
       }
     ],
@@ -18346,8 +18346,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 320,
-      "monthly_recurring_min": 120,
+      "initial_setup_min": 450,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -18367,25 +18367,25 @@ export const HOBBIES = [
       {
         "item": "Cam kavanoz (500 ml) ve salamura ağırlığı",
         "is_mandatory": true,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Biberlerin su yüzeyine çıkıp küflenmesini önlemek için"
       },
       {
         "item": "Taze acı biber, sarımsak, iyotsuz kaya tuzu ve elma sirkesi",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "İlk 1-2 kavanozluk taze malzeme ve iyotsuz tuz"
       },
       {
         "item": "Hassas mutfak tartısı (1 gr hassasiyetli)",
         "is_mandatory": true,
-        "approx_cost": 80,
+        "approx_cost": 100,
         "note": "Güvenli %3 tuz oranını doğru hesaplamak için"
       },
       {
         "item": "pH ölçüm şeritleri ve şişeleme hunisi",
         "is_mandatory": false,
-        "approx_cost": 130,
+        "approx_cost": 200,
         "note": "Sos asitliğini 4.0 altına indirdiğini görmek için"
       }
     ],
@@ -18544,8 +18544,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 750,
-      "monthly_recurring_min": 250,
+      "initial_setup_min": 1000,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -18565,13 +18565,13 @@ export const HOBBIES = [
       {
         "item": "4-5 adet 2 ml'lik niş parfüm dekantı (farklı koku ailelerinden)",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Odunsu, narenciye, oryantal ve çiçeksi çeşitlilik için"
       },
       {
         "item": "Koku test kağıtları (blotter) ve koku günlüğü defteri",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Üst ve dip nota değişimini saat saat yazmak için"
       }
     ],
@@ -18730,8 +18730,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 350,
-      "monthly_recurring_min": 100,
+      "initial_setup_min": 450,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -18751,13 +18751,13 @@ export const HOBBIES = [
       {
         "item": "10x Kuyumcu büyüteci (lup)",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Darphane harflerini ve kondisyon çiziklerini incelemek için"
       },
       {
         "item": "PVC içermeyen (asitsiz) karton para tutucular ve albüm sayfaları",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "PVC zamanla parayı yeşertir; asitsiz cep şarttır"
       },
       {
@@ -18769,7 +18769,7 @@ export const HOBBIES = [
       {
         "item": "Pamuk eldiven ve dijital kumpas",
         "is_mandatory": false,
-        "approx_cost": 160,
+        "approx_cost": 200,
         "note": "Çap ölçümü ve parmak izini önlemek için"
       }
     ],
@@ -18928,7 +18928,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 2400,
+      "initial_setup_min": 3050,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -18949,25 +18949,25 @@ export const HOBBIES = [
       {
         "item": "Giriş seviyesi vintage kurmalı veya otomatik saat (çalışır durumda)",
         "is_mandatory": true,
-        "approx_cost": 1800,
+        "approx_cost": 2200,
         "note": "İlk inceleme ve kayış değişimi için sağlam bir mekanizma"
       },
       {
         "item": "Temel saat bakım araçları (pim sökme aparatı, mikrofiber bez, 10x lup)",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Kayış değişimi ve kasa/kadran incelemesi için"
       },
       {
         "item": "2 adet yedek deri veya NATO saat kayışı",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Aynı saatin karakterini anında değiştirmek için"
       },
       {
         "item": "Plexiglass (mika) cam parlatıcı Polywatch macunu",
         "is_mandatory": false,
-        "approx_cost": 200,
+        "approx_cost": 300,
         "note": "Eski saat camındaki kılcal çizikleri 3 dakikada siler"
       }
     ],
@@ -19153,13 +19153,13 @@ export const HOBBIES = [
       {
         "item": "Hava alan hasır sepet ve küçük fırça",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Poşet yerine sporların ormana dökülmesini sağlar"
       },
       {
         "item": "Türkiye Mantarları saha rehberi kitabı",
         "is_mandatory": false,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Yalnızca güvenilir akademik saha kaynaklarıyla karşılaştırma için"
       }
     ],
@@ -19318,8 +19318,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 400,
-      "monthly_recurring_min": 200,
+      "initial_setup_min": 550,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -19339,13 +19339,13 @@ export const HOBBIES = [
       {
         "item": "2 adet başlangıç grafik roman cildi (TPB) veya bağımsız çizgi roman",
         "is_mandatory": true,
-        "approx_cost": 300,
+        "approx_cost": 400,
         "note": "Tek parça tam hikaye okuması için"
       },
       {
         "item": "Asitsiz koruma poşeti ve sırt kartonu (bag & board)",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Fasikül sırtlarının bükülmesini önlemek için"
       },
       {
@@ -19510,8 +19510,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 250,
-      "monthly_recurring_min": 30,
+      "initial_setup_min": 400,
+      "monthly_recurring_min": 50,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -19531,19 +19531,19 @@ export const HOBBIES = [
       {
         "item": "Altı delikli 2 adet küçük saksı ve tabak",
         "is_mandatory": true,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Kök çürümesini önlemek için drenaj deliği şart"
       },
       {
         "item": "Torf + perlit karışımlı bitki toprağı (5L)",
         "is_mandatory": true,
-        "approx_cost": 70,
+        "approx_cost": 100,
         "note": "Bahçe toprağı saksıda taşlaşır; hafif karışım gerekir"
       },
       {
         "item": "2 adet başlangıç fidesi veya tohum paketi (ör. fesleğen ve nane)",
         "is_mandatory": true,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Yeni başlayanlar için en hızlı tepki veren türler"
       }
     ],
@@ -19702,8 +19702,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1400,
-      "monthly_recurring_min": 350,
+      "initial_setup_min": 1850,
+      "monthly_recurring_min": 450,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -19723,19 +19723,19 @@ export const HOBBIES = [
       {
         "item": "İkinci el çalışır 35mm analog makine (bas-çek veya manuel SLR)",
         "is_mandatory": true,
-        "approx_cost": 1000,
+        "approx_cost": 1300,
         "note": "Perde ve ışık sızdırmazlık süngeri kontrol edilmiş"
       },
       {
         "item": "1 rulo 35mm renkli veya siyah-beyaz film (ISO 200 veya 400)",
         "is_mandatory": true,
-        "approx_cost": 300,
+        "approx_cost": 400,
         "note": "İlk 36 pozluk deneme rulosu"
       },
       {
         "item": "İlk banyo + tarama ücreti (fotoğraf laboratuvarı)",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Çekim bitince filmi banyo ettirmek için"
       }
     ],
@@ -19894,8 +19894,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 600,
-      "monthly_recurring_min": 250,
+      "initial_setup_min": 800,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -19915,13 +19915,13 @@ export const HOBBIES = [
       {
         "item": "3 farklı kategoriden 100'er gramlık artisan peynir seçkisi",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 600,
         "note": "Örneğin taze keçi, olgun kaşar/graviyer ve küflü/yumuşak peynir"
       },
       {
         "item": "Eşlikçi seti (ceviz, incir/erik, çiçek balı, ekşi maya ekmek)",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Tatlı, ekşi ve çıtır doku kontrastları için"
       }
     ],
@@ -20080,7 +20080,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1200,
+      "initial_setup_min": 1600,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -20101,19 +20101,19 @@ export const HOBBIES = [
       {
         "item": "2 adet başlangıç dostu modern kutu oyunu (ör. Azul, Splendor, Catan veya Cascadia)",
         "is_mandatory": true,
-        "approx_cost": 1100,
+        "approx_cost": 1450,
         "note": "Tekrar oynanabilirliği yüksek giriş oyunları"
       },
       {
         "item": "Kart koruyucu poşet (sleeve) ve kilitli pul poşetleri",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Oyun parçalarını düzenli ve yıpranmadan saklamak için"
       },
       {
         "item": "Keçe zar tepsisi (dice tray)",
         "is_mandatory": false,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Masadaki zar sesini ve dağılmayı önler"
       }
     ],
@@ -20271,8 +20271,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1200,
-      "monthly_recurring_min": 300,
+      "initial_setup_min": 1600,
+      "monthly_recurring_min": 400,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -20292,19 +20292,19 @@ export const HOBBIES = [
       {
         "item": "COE90 uyumlu başlangıç füzyon cam parçaları (1 set)",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Tahmini atölye başlangıç seti"
       },
       {
         "item": "Ortak cam fırını (kiln) pişirim katılım payı / atölye saati",
         "is_mandatory": true,
-        "approx_cost": 550,
+        "approx_cost": 750,
         "note": "İlk fırınlama ve kesim ekipmanı erişimi için"
       },
       {
         "item": "Kişisel cam kesici kalem ve koruyucu gözlük",
         "is_mandatory": false,
-        "approx_cost": 750,
+        "approx_cost": 1000,
         "note": "Düzenli evde kesim yapmak istersen"
       }
     ],
@@ -20461,9 +20461,9 @@ export const HOBBIES = [
       "social_connection": 0.25
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 850,
-      "monthly_recurring_min": 120,
+      "tier": "low",
+      "initial_setup_min": 1250,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -20483,19 +20483,19 @@ export const HOBBIES = [
       {
         "item": "Üstten çengelli ahşap kirman (drop spindle, 25-35 gr)",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Başlangıç için ne çok hafif ne çok ağır orta ağırlık idealdir"
       },
       {
         "item": "Taranmış merinos veya yerli yün şerit (roving, 200 gr)",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Lifleri birbirine paralel taranmış yün ilk denemeyi kolaylaştırır"
       },
       {
         "item": "Hazır ip başlangıç kılavuzu (leader yarn, 1 m)",
         "is_mandatory": true,
-        "approx_cost": 50,
+        "approx_cost": 100,
         "note": "Kendi büktüğün yünü kirmandan başlatmak için mevcut bir örgü ipi de olur"
       }
     ],
@@ -20653,8 +20653,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 350,
-      "monthly_recurring_min": 80,
+      "initial_setup_min": 600,
+      "monthly_recurring_min": 100,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -20674,19 +20674,19 @@ export const HOBBIES = [
       {
         "item": "2 mm veya 2.5 mm doğal rattan/bambu fitil (500 gr)",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "İlk 2-3 küçük sepet için yeterli esnek örgü malzemesi"
       },
       {
         "item": "Budama makası veya kalın makas, su sprey şişesi ve ahşap mandal seti",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 250,
         "note": "Fitili ıslatarak çatlamadan bükmek ve sabitlemek için"
       },
       {
         "item": "Biz (örgüyü aralamak için sivri ahşap/metal çubuk)",
         "is_mandatory": false,
-        "approx_cost": 60,
+        "approx_cost": 100,
         "note": "Son bitiş sıkıştırmalarında aralığı açmak için"
       }
     ],
@@ -20844,8 +20844,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 470,
-      "monthly_recurring_min": 200,
+      "initial_setup_min": 650,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -20865,13 +20865,13 @@ export const HOBBIES = [
       {
         "item": "Yüksek kakao oranlı kuvertür çikolata (500 g)",
         "is_mandatory": true,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Gerçek kakao yağı ile temperleme için zorunlu"
       },
       {
         "item": "Dijital mutfak termometresi",
         "is_mandatory": true,
-        "approx_cost": 190,
+        "approx_cost": 250,
         "note": "Temper sıcaklıklarını doğru ölçmek için"
       },
       {
@@ -20883,7 +20883,7 @@ export const HOBBIES = [
       {
         "item": "Polikarbon çikolata kalıbı",
         "is_mandatory": false,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "Dolgulu veya parlak tablet formları için"
       }
     ],
@@ -21041,8 +21041,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 350,
-      "monthly_recurring_min": 0,
+      "initial_setup_min": 950,
+      "monthly_recurring_min": 250,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -21062,19 +21062,19 @@ export const HOBBIES = [
       {
         "item": "2.5-3 mm bitkisel tabaklanmış (vaketa) deri ve neolit/kauçuk taban parçası",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 600,
         "note": "Bir çift sade sandalet veya ev terliği için yeterli"
       },
       {
         "item": "Temel el aletleri (biz, küt uçlu 2 saraç iğnesi, mumlu ip, su bazlı deri tutkalı)",
         "is_mandatory": true,
-        "approx_cost": 130,
+        "approx_cost": 350,
         "note": "Saraç dikişi (saddle stitch) ve taban yapıştırma için"
       },
       {
         "item": "Kesim matı, çelik cetvel ve maket bıçağı",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Düzgün kayış kesimleri için (evdeki kesme tahtası da idare eder)"
       }
     ],
@@ -21231,9 +21231,9 @@ export const HOBBIES = [
       "social_connection": 0.25
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 850,
-      "monthly_recurring_min": 80,
+      "tier": "low",
+      "initial_setup_min": 1200,
+      "monthly_recurring_min": 100,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -21253,19 +21253,19 @@ export const HOBBIES = [
       {
         "item": "Baskılı veya boş mono goblen kanvası (10-14 mesh)",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "İlk çalışma için 20x20 cm küçük kare boyut ideal"
       },
       {
         "item": "Goblen yün iplik seti (4-6 renk)",
         "is_mandatory": true,
-        "approx_cost": 400,
+        "approx_cost": 550,
         "note": "Kanvas delik boyutunu tamamen dolduran kalınlıkta"
       },
       {
         "item": "Küt uçlu goblen iğnesi (no 18-20) ve makas",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Küt uç kanvas tellerini yarmadan delikten geçer"
       }
     ],
@@ -21423,7 +21423,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 180,
+      "initial_setup_min": 450,
       "monthly_recurring_min": 50,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -21450,7 +21450,7 @@ export const HOBBIES = [
       {
         "item": "Akrilik boya seti (6 temel renk)",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 450,
         "note": "Taş üzerinde kalıcı kapatıcılık için"
       },
       {
@@ -21462,7 +21462,7 @@ export const HOBBIES = [
       {
         "item": "Su bazlı koruyucu mat/parlak vernik ve noktalama çubukları",
         "is_mandatory": false,
-        "approx_cost": 160,
+        "approx_cost": 250,
         "note": "Dış mekanda dayanıklılık ve hassas desenler için"
       }
     ],
@@ -21619,9 +21619,9 @@ export const HOBBIES = [
       "social_connection": 0.25
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 850,
-      "monthly_recurring_min": 0,
+      "tier": "low",
+      "initial_setup_min": 1200,
+      "monthly_recurring_min": 250,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -21641,19 +21641,19 @@ export const HOBBIES = [
       {
         "item": "El matkabı / mini döner alet veya ahşap törpü-zımpara seti",
         "is_mandatory": true,
-        "approx_cost": 550,
+        "approx_cost": 750,
         "note": "Ahşapları pim/kavela ile gizlice birleştirmek ve temizlemek için"
       },
       {
         "item": "Ahşap kavela çubukları, hızlı kuruyan ahşap tutkalı ve tel fırça",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Tuz ve kumdan arındırma + görünmez birleştirme için"
       },
       {
         "item": "Keten tohumu yağı veya doğal balmumu",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "İstersen doğal mat koruma sağlamak için"
       }
     ],
@@ -21811,8 +21811,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 350,
-      "monthly_recurring_min": 0,
+      "initial_setup_min": 600,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -21832,19 +21832,19 @@ export const HOBBIES = [
       {
         "item": "0.15-0.25 mm kalınlığında yumuşak bakır rölyef folyosu (1 rulo)",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "İlk başlangıçta çekiçsiz/az baskıyla bile şekil alır"
       },
       {
         "item": "Ahşap/teflon kalem seti (repousse kalemleri), çalışma keçesi ve küçük çekiç",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Hat çizme ve arka yüzden kabartma şişirme için"
       },
       {
         "item": "Esnek patine sıvısı (kükürt ciğeri / eskitme boyası) ve çelik yünü",
         "is_mandatory": true,
-        "approx_cost": 50,
+        "approx_cost": 100,
         "note": "Kabartma derinliğini koyulaştırıp ortaya çıkarmak için"
       }
     ],
@@ -22187,7 +22187,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 350,
+      "initial_setup_min": 500,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -22208,13 +22208,13 @@ export const HOBBIES = [
       {
         "item": "Temel klasik/psikolojik astroloji başvuru kitabı ve gökyüzü efemeris cetveli",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Gezegen arketipleri ve açı hesaplamaları için"
       },
       {
         "item": "Açı ölçer (iletki), pergel ve boş harita çalışma defteri",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "360 derecelik haritayı kağıt üzerinde kendin çizmek için"
       }
     ],
@@ -22372,7 +22372,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 650,
+      "initial_setup_min": 900,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -22393,19 +22393,19 @@ export const HOBBIES = [
       {
         "item": "2-3 adet kapsamlı Türk ve dünya şiir antolojisi kitabı",
         "is_mandatory": true,
-        "approx_cost": 500,
+        "approx_cost": 700,
         "note": "Ekransız derin okuma ve seçki oluşturma için"
       },
       {
         "item": "Şiir ezber defteri (cep boyu) ve aralıklı tekrar kartları",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Dizeleri el yazısıyla kopyalayıp cebe atmak için"
       },
       {
         "item": "Diksiyon ve hitabet çalışma kitabı",
         "is_mandatory": false,
-        "approx_cost": 200,
+        "approx_cost": 250,
         "note": "Duraklama, tonlama ve nefes kontrolü teknikleri için"
       }
     ],
@@ -22596,7 +22596,7 @@ export const HOBBIES = [
       {
         "item": "Klasik Rider-Waite-Smith (RWS) tarot destesi",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 450,
         "note": "En zengin görsel sembolizme sahip temel eğitim destesi"
       }
     ],
@@ -22754,8 +22754,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 220,
-      "monthly_recurring_min": 80,
+      "initial_setup_min": 300,
+      "monthly_recurring_min": 100,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -22775,19 +22775,19 @@ export const HOBBIES = [
       {
         "item": "15x15 cm çift taraflı origami kağıdı (100'lü paket)",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "70-80 gr kalınlık modüllerin gevşemeden tutunmasını sağlar."
       },
       {
         "item": "Kemik katlama çubuğu (bone folder)",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Kat izlerini jilet gibi keskinleştirir."
       },
       {
         "item": "Kare kesim altlığı ve metal cetvel",
         "is_mandatory": false,
-        "approx_cost": 450,
+        "approx_cost": 600,
         "note": "Renkli A4 kağıtları kusursuz karelere bölmek istersen."
       }
     ],
@@ -22945,8 +22945,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 350,
-      "monthly_recurring_min": 40,
+      "initial_setup_min": 450,
+      "monthly_recurring_min": 50,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -22966,13 +22966,13 @@ export const HOBBIES = [
       {
         "item": "A3 veya kalın A4 çizgisiz eskiz defteri",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Yatay (landscape) kullanım dalların rahatça açılmasını sağlar."
       },
       {
         "item": "6-8 renkli ince uçlu keçe kalem seti",
         "is_mandatory": true,
-        "approx_cost": 200,
+        "approx_cost": 250,
         "note": "Her ana dalı ayrı renkle kodlamak görsel hafızayı tetikler."
       }
     ],
@@ -23157,7 +23157,7 @@ export const HOBBIES = [
       {
         "item": "Cep not defteri (ses günlüğü tutmak istersen)",
         "is_mandatory": false,
-        "approx_cost": 60,
+        "approx_cost": 100,
         "note": "Duyduğun seslerin yönünü ve saatini karalamak için."
       }
     ],
@@ -23315,8 +23315,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 350,
-      "monthly_recurring_min": 100,
+      "initial_setup_min": 500,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -23336,13 +23336,13 @@ export const HOBBIES = [
       {
         "item": "Temel bir dünya mitolojisi derleme kitabı",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Azra Erhat veya Edith Hamilton gibi klasik bir giriş eseri."
       },
       {
         "item": "Karşılaştırma notları için defter ve yapışkanlı ayraçlar",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Ortak motifleri (tufan, yeraltı yolculuğu vb.) işaretlemek için."
       }
     ],
@@ -23500,7 +23500,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 600,
+      "initial_setup_min": 800,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -23521,13 +23521,13 @@ export const HOBBIES = [
       {
         "item": "En az 10-15 mm kalınlığında pilates matı",
         "is_mandatory": true,
-        "approx_cost": 600,
+        "approx_cost": 800,
         "note": "İnce yoga matları omurga yuvarlama hareketlerinde sırtı acıtır."
       },
       {
         "item": "Orta dirençli pilates bandı ve küçük pilates topu",
         "is_mandatory": false,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Postür açma ve iç bacak hizalamasını destekler."
       }
     ],
@@ -23712,7 +23712,7 @@ export const HOBBIES = [
       {
         "item": "El bandajı (bilek desteği için)",
         "is_mandatory": false,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Yüksek hızda yumruk atarken bilekleri sabit tutar."
       }
     ],
@@ -23870,7 +23870,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 4850,
+      "initial_setup_min": 5800,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -23891,19 +23891,19 @@ export const HOBBIES = [
       {
         "item": "Ayarlanabilir dirençli kondisyon/spinning bisikleti (veya ikinci el)",
         "is_mandatory": true,
-        "approx_cost": 4500,
+        "approx_cost": 5300,
         "note": "Bütçe dostu başlangıç için ikinci el mekanik keçe frenli modeller veya spor salonu denemesi uygundur."
       },
       {
         "item": "Jel sele kılıfı ve ter havlusu",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "İlk haftalardaki sele ağrısını ciddi oranda azaltır."
       },
       {
         "item": "Spor suluğu",
         "is_mandatory": false,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Yoğun terlemede su kaybını anında telafi etmek için."
       }
     ],
@@ -24061,7 +24061,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 350,
+      "initial_setup_min": 500,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -24082,7 +24082,7 @@ export const HOBBIES = [
       {
         "item": "Düz tabanlı, esnek ve kaymayan bir çift ayakkabı",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Yeri parmak uçlarınla hissetmek için kalın topuklu koşu ayakkabısı yerine ince taban seç."
       },
       {
@@ -24246,8 +24246,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 600,
-      "monthly_recurring_min": 600,
+      "initial_setup_min": 800,
+      "monthly_recurring_min": 700,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -24267,7 +24267,7 @@ export const HOBBIES = [
       {
         "item": "Yerel eskrim kulübü başlangıç deneme dersi / ekipman kirası",
         "is_mandatory": true,
-        "approx_cost": 600,
+        "approx_cost": 800,
         "note": "Maske, ceket ve epe güvenliği için ilk aşamada kulüp şarttır"
       },
       {
@@ -24279,7 +24279,7 @@ export const HOBBIES = [
       {
         "item": "Kişisel eskrim eldiveni ve başlangıç maskesi",
         "is_mandatory": false,
-        "approx_cost": 1800,
+        "approx_cost": 2250,
         "note": "Düzenli devam etmeye karar verdiğinde"
       }
     ],
@@ -24437,7 +24437,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 350,
+      "initial_setup_min": 500,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -24458,13 +24458,13 @@ export const HOBBIES = [
       {
         "item": "Saatlik SUP kiralama ve can yeleği (satın almadan deneyimlemek için)",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Kendi şişme tahtanı almadan önce mutlaka birkaç kez kiralayarak dene."
       },
       {
         "item": "Telefon için su geçirmez bel çantası veya kılıf",
         "is_mandatory": false,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Acil durumlar ve su üstü manzara için."
       },
       {
@@ -24627,8 +24627,8 @@ export const HOBBIES = [
       "social_connection": 0.3
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 850,
+      "tier": "low",
+      "initial_setup_min": 1150,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -24649,13 +24649,13 @@ export const HOBBIES = [
       {
         "item": "Esnek ve yer tutuşu iyi olan bir çift koşu/antrenman ayakkabısı",
         "is_mandatory": true,
-        "approx_cost": 850,
+        "approx_cost": 1150,
         "note": "Sert tabanlı günlük ayakkabılar diz ve bilek şokunu ememez."
       },
       {
         "item": "Bileklik veya dizlik (çim/yumuşak alan dışı pratik için)",
         "is_mandatory": false,
-        "approx_cost": 200,
+        "approx_cost": 300,
         "note": "Takla ve sıyrıklara karşı önlem."
       }
     ],
@@ -24813,7 +24813,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 350,
+      "initial_setup_min": 500,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -24834,7 +24834,7 @@ export const HOBBIES = [
       {
         "item": "Yetişkin dans/flow çemberi (HDPE/PE, 95–105 cm)",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Çocuk çemberleri belde dönmez; yetişkin çapı gerekir"
       },
       {
@@ -24998,7 +24998,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 350,
+      "initial_setup_min": 450,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -25025,13 +25025,13 @@ export const HOBBIES = [
       {
         "item": "Masaüstü mini tripod ve telefon tutucu",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 450,
         "note": "Eller serbest sabit çekimler ve doğal açılar için şart."
       },
       {
         "item": "Giriş seviyesi yaka mikrofonu (kablolu veya kablosuz)",
         "is_mandatory": false,
-        "approx_cost": 500,
+        "approx_cost": 700,
         "note": "Görüntüden çok temiz ses izleyiciyi videoda tutar."
       }
     ],
@@ -25189,7 +25189,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 350,
+      "initial_setup_min": 450,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -25216,13 +25216,13 @@ export const HOBBIES = [
       {
         "item": "Kablosuz veya kablolu kulaklık (ince sesleri duymak için)",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 450,
         "note": "Laptop hoparlörü bas ve hışırtı katmanlarını gizler, kulaklık şart."
       },
       {
         "item": "Giriş seviyesi USB kondenser mikrofon",
         "is_mandatory": false,
-        "approx_cost": 1200,
+        "approx_cost": 1550,
         "note": "İleride daha temiz dip gürültüsüz kayıtlar almak istersen."
       }
     ],
@@ -25413,7 +25413,7 @@ export const HOBBIES = [
       {
         "item": "2 kanallı başlangıç DJ kontrolcüsü",
         "is_mandatory": false,
-        "approx_cost": 4500,
+        "approx_cost": 5050,
         "note": "Fiziksel jog wheel ve EQ düğmelerini sevdiğini anladıktan sonra düşünebilirsin."
       }
     ],
@@ -25571,7 +25571,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 350,
+      "initial_setup_min": 450,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -25598,7 +25598,7 @@ export const HOBBIES = [
       {
         "item": "Eski oyun koleksiyonu veya dijital mağaza klasikleri (GOG/Steam retro paketleri)",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 450,
         "note": "Kendi yasal oyun kopyaların üzerinde mod geliştirmek için."
       }
     ],
@@ -25755,9 +25755,9 @@ export const HOBBIES = [
       "social_connection": 0.2
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 850,
-      "monthly_recurring_min": 100,
+      "tier": "low",
+      "initial_setup_min": 1100,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -25783,13 +25783,13 @@ export const HOBBIES = [
       {
         "item": "Dijital kumpas (nesneleri milimetrik ölçmek için)",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Masa kalınlığı veya kablo çapını tam ölçmeden tasarlanan parça yerine oturmaz."
       },
       {
         "item": "İlk tasarımlar için dışarıdan 3D baskı siparişi veya makerspace erişimi",
         "is_mandatory": true,
-        "approx_cost": 600,
+        "approx_cost": 750,
         "note": "Hemen ev tipi 3D yazıcı almak yerine ilk 3-4 küçük parçayı yerel baskı merkezinde bastırıp hobiyi test edebilirsin."
       }
     ],
@@ -26153,7 +26153,7 @@ export const HOBBIES = [
       {
         "item": "Çizim tableti (hassas dekupe ve gölge için)",
         "is_mandatory": false,
-        "approx_cost": 850,
+        "approx_cost": 1800,
         "note": "Başlangıçta fareyle dekupe yapabilirsin; kalem tablet ince maskeleme hızını artırır."
       }
     ],
@@ -26338,7 +26338,7 @@ export const HOBBIES = [
       {
         "item": "Türkçe/İngilizce otomasyon proje kitabı veya aylık bulut sunucu denemesi",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 450,
         "note": "Botunu 7/24 çalıştırmak istersen ufak bir VPS veya Raspberry Pi alternatifi için."
       }
     ],
@@ -26523,13 +26523,13 @@ export const HOBBIES = [
       {
         "item": "Bit pazarı veya sahaf kutularından seçilen 5-10 eski kartpostal",
         "is_mandatory": false,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Sahafların karton kutularında 15-30 TL arası çok güzel dönem kartları bulunur."
       },
       {
         "item": "Asitsiz şeffaf kartpostal koruma kılıfları (100'lü)",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Kağıdın sararmasını ve köşe kıvrılmalarını önler."
       }
     ],
@@ -26687,8 +26687,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 350,
-      "monthly_recurring_min": 120,
+      "initial_setup_min": 500,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -26708,19 +26708,19 @@ export const HOBBIES = [
       {
         "item": "3-4 temel dökme kurutulmuş bitki/çay (ör. ıhlamur, papatya, yeşil çay, kuşburnu/hibiskus)",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Aktardan 50'şer gramlık küçük paketler alarak büyük çeşitlilik elde edersin."
       },
       {
         "item": "Geniş hacimli paslanmaz çelik çay süzgeci (basket infuser)",
         "is_mandatory": true,
-        "approx_cost": 130,
+        "approx_cost": 200,
         "note": "Yaprakların suda tamamen açılıp aromasını vermesi için küçük top süzgeçler yerine geniş sepet süzgeç seç."
       },
       {
         "item": "Küçük cam kavanozlar ve etiket",
         "is_mandatory": false,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Karışımları ışıksız ve kokusuz saklamak için."
       }
     ],
@@ -26877,9 +26877,9 @@ export const HOBBIES = [
       "social_connection": 0.8
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 850,
-      "monthly_recurring_min": 300,
+      "tier": "low",
+      "initial_setup_min": 1200,
+      "monthly_recurring_min": 400,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -26899,19 +26899,19 @@ export const HOBBIES = [
       {
         "item": "Geniş ahşap veya mermer sunum tahtası",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "İlk denemede mutfaktaki temiz ahşap kesme tahtanı kullanabilirsin."
       },
       {
         "item": "İlk sunum için 2-3 farklı peynir, mevsim meyvesi, zeytin ve kraker alışverişi",
         "is_mandatory": true,
-        "approx_cost": 500,
+        "approx_cost": 700,
         "note": "Pahalı ithal peynirler yerine Ezine, eski kaşar ve örgü/tulum gibi yerel çeşitler harika sonuç verir."
       },
       {
         "item": "2 adet küçük sos kasesi (bal, reçel veya zeytin için) ve peynir bıçağı",
         "is_mandatory": false,
-        "approx_cost": 200,
+        "approx_cost": 300,
         "note": "Tahta üzerinde akışkan tatları sınırlamak için."
       }
     ],
@@ -27096,13 +27096,13 @@ export const HOBBIES = [
       {
         "item": "10x Kuyumcu büyüteci (loupe)",
         "is_mandatory": false,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Küçük kuvars kristallerini ve damar yapısını yakından görmek için."
       },
       {
         "item": "Ametist, sitrin veya pirit gibi 1-2 ham (işlenmemiş) kristal numunesi",
         "is_mandatory": false,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Doğada bulamadığın mineral türlerini incelemek istersen."
       }
     ],
@@ -27259,8 +27259,8 @@ export const HOBBIES = [
       "social_connection": 0.4
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 900,
+      "tier": "low",
+      "initial_setup_min": 1200,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -27281,19 +27281,19 @@ export const HOBBIES = [
       {
         "item": "Başlangıç mekanik SLRsiz veya kompakt 35mm analog makine (ör. Zenit E, Yashica, Praktica)",
         "is_mandatory": true,
-        "approx_cost": 750,
+        "approx_cost": 1000,
         "note": "Bit pazarı veya ikinci el uygulamalarında sağlam mekanik gövdeler uygun fiyata bulunur."
       },
       {
         "item": "Hava üfleyici pompa (blower) ve mikrofiber bez",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Aynaya ve lense dokunmadan tozu temizlemek için şart."
       },
       {
         "item": "Test için 1 rulo 35mm renkli veya siyah-beyaz film",
         "is_mandatory": false,
-        "approx_cost": 400,
+        "approx_cost": 550,
         "note": "Makinenin ışık sızdırmazlığını ve deklanşörünü gerçek fotoğrafla test etmek istersen."
       }
     ],
@@ -27451,8 +27451,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 350,
-      "monthly_recurring_min": 200,
+      "initial_setup_min": 500,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -27472,7 +27472,7 @@ export const HOBBIES = [
       {
         "item": "2 farklı monovarietal (tek çeşit) erken hasat soğuk sıkım natürel sızma zeytinyağı (250 ml küçük şişe)",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Ayvalık, Memecik veya Gemlik gibi farklı bölgelerin küçük şişelerini kıyaslamak için."
       },
       {
@@ -27821,8 +27821,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 350,
-      "monthly_recurring_min": 0,
+      "initial_setup_min": 500,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -27842,7 +27842,7 @@ export const HOBBIES = [
       {
         "item": "Çift taraflı 1000/6000 (veya 400/1000) grit Japon bileme su taşı ve kaymaz altlık",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Başlangıç için en kullanışlı ikili 1000 grit (bileme) ve ince parlatma yüzeyidir."
       },
       {
@@ -27854,7 +27854,7 @@ export const HOBBIES = [
       {
         "item": "Açı kılavuzu klipsi (isteğe bağlı, 15-20 derece sabit tutmak için)",
         "is_mandatory": false,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "İlk hafta el açısı refleksi oturana kadar destek olur."
       }
     ],
@@ -28008,14 +28008,14 @@ export const HOBBIES = [
       "creativity": 0.8,
       "physical_movement": 0.15,
       "discovery_curation": 0.3,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.75,
       "social_connection": 0.2
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 370,
-      "monthly_recurring_min": 120,
+      "initial_setup_min": 550,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -28035,25 +28035,25 @@ export const HOBBIES = [
       {
         "item": "Dereceli grafit kalem seti (2H, HB, 2B, 4B, 6B)",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Ton geçişlerini öğrenmek için en az üç farklı sertlikte kalem edin."
       },
       {
         "item": "A4 gramajlı resim defteri (120–160 gr)",
         "is_mandatory": true,
-        "approx_cost": 130,
+        "approx_cost": 200,
         "note": "Hafif dokulu kâğıt grafiti daha iyi tutar."
       },
       {
         "item": "Hamur silgi",
         "is_mandatory": true,
-        "approx_cost": 60,
+        "approx_cost": 100,
         "note": "İz bırakmadan ışık açmak ve tonları yumuşatmak için birebir."
       },
       {
         "item": "Kağıt kalem (dağıtıcı tortillon)",
         "is_mandatory": false,
-        "approx_cost": 55,
+        "approx_cost": 100,
         "note": "Parmakla bulaştırmak yerine temiz gölge geçişleri sağlar."
       }
     ],
@@ -28194,14 +28194,14 @@ export const HOBBIES = [
       "creativity": 0.9,
       "physical_movement": 0.15,
       "discovery_curation": 0.35,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.85,
       "social_connection": 0.2
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 640,
-      "monthly_recurring_min": 180,
+      "initial_setup_min": 900,
+      "monthly_recurring_min": 250,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -28221,25 +28221,25 @@ export const HOBBIES = [
       {
         "item": "12'li öğrenci/orta seviye tablet suluboya seti",
         "is_mandatory": true,
-        "approx_cost": 290,
+        "approx_cost": 400,
         "note": "Yoğun pigmentli yarım tablet setler renk karıştırmayı kolaylaştırır."
       },
       {
         "item": "300 gr soğuk baskı suluboya kâğıdı bloğu (A5/A4)",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Suluboyada en kritik malzeme kâğıttır; ince kâğıt dalgalanır ve yırtılır."
       },
       {
         "item": "Yuvarlak uçlu sentetik suluboya fırçası (No: 4 ve No: 8)",
         "is_mandatory": true,
-        "approx_cost": 130,
+        "approx_cost": 200,
         "note": "Su tutma kapasitesi iyi, ucu sivrilen iki fırça başlangıç için yeterlidir."
       },
       {
         "item": "Kağıt maskeleme bandı",
         "is_mandatory": false,
-        "approx_cost": 65,
+        "approx_cost": 100,
         "note": "Kâğıdı masaya sabitleyip temiz beyaz çerçeve bırakmanı sağlar."
       }
     ],
@@ -28380,14 +28380,14 @@ export const HOBBIES = [
       "creativity": 0.95,
       "physical_movement": 0.1,
       "discovery_curation": 0.45,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.7,
       "social_connection": 0.4
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 250,
-      "monthly_recurring_min": 70,
+      "initial_setup_min": 500,
+      "monthly_recurring_min": 100,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -28407,25 +28407,25 @@ export const HOBBIES = [
       {
         "item": "Siyah fineliner çini kalemi (0.3 mm ve 0.5 mm)",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Temiz ve net dış hatlar için iki farklı kalınlık yeterlidir."
       },
       {
         "item": "HB kurşun kalem ve yumuşak silgi",
         "is_mandatory": true,
-        "approx_cost": 50,
+        "approx_cost": 100,
         "note": "Mürekkep öncesi hızlı eskizleri kurmak için gerekli."
       },
       {
         "item": "A4 düz çizgisiz eskiz defteri",
         "is_mandatory": true,
-        "approx_cost": 80,
+        "approx_cost": 200,
         "note": "Pürüzsüz yüzey fineliner ucunu aşındırmaz."
       },
       {
         "item": "Gri tonlu fırça uçlu keçeli kalem (marker)",
         "is_mandatory": false,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Karakterlere hızlıca derinlik ve gölge katmanı ekler."
       }
     ],
@@ -28566,14 +28566,14 @@ export const HOBBIES = [
       "creativity": 0.9,
       "physical_movement": 0.25,
       "discovery_curation": 0.3,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.75,
       "social_connection": 0.15
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1820,
-      "monthly_recurring_min": 350,
+      "initial_setup_min": 2550,
+      "monthly_recurring_min": 450,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -28593,25 +28593,25 @@ export const HOBBIES = [
       {
         "item": "Temel 6–8 renk yağlı boya seti (37 ml veya 60 ml tüpler)",
         "is_mandatory": true,
-        "approx_cost": 780,
+        "approx_cost": 1050,
         "note": "Titanyum beyazı mutlaka büyük tüp al; en hızlı biten renktir."
       },
       {
         "item": "Astarlı kasnaklı tuval (30x40 cm, 2 adet)",
         "is_mandatory": true,
-        "approx_cost": 340,
+        "approx_cost": 500,
         "note": "Başlangıçta küçük boyutlar bitirme motivasyonunu artırır."
       },
       {
         "item": "Domuz kılı ve sentetik karışık fırça seti + spatula",
         "is_mandatory": true,
-        "approx_cost": 380,
+        "approx_cost": 550,
         "note": "Düz kesik ve kedi dili fırçalar yağlı boyada güçlü doku verir."
       },
       {
         "item": "Kokusuz terebentin / medyum ve kapaklı cam kavanoz",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Kokusuz inceltici ev ortamında baş ağrısını önler."
       }
     ],
@@ -28752,14 +28752,14 @@ export const HOBBIES = [
       "creativity": 0.85,
       "physical_movement": 0.2,
       "discovery_curation": 0.3,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.8,
       "social_connection": 0.15
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 520,
-      "monthly_recurring_min": 140,
+      "initial_setup_min": 750,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -28779,19 +28779,19 @@ export const HOBBIES = [
       {
         "item": "24'lü yumuşak toz pastel (soft pastel) veya yağlı pastel seti",
         "is_mandatory": true,
-        "approx_cost": 310,
+        "approx_cost": 450,
         "note": "Yumuşak toz pastel kolay kaynaşır; yağlı pastel ise toz çıkarmaz."
       },
       {
         "item": "Dokulu renkli pastel kâğıdı bloğu (160+ gr)",
         "is_mandatory": true,
-        "approx_cost": 210,
+        "approx_cost": 300,
         "note": "Gri veya bej gibi orta tonlu dokulu kâğıt renkleri anında patlatır."
       },
       {
         "item": "Fiksatif (sabitleyici sprey)",
         "is_mandatory": false,
-        "approx_cost": 160,
+        "approx_cost": 250,
         "note": "Toz pastel çalışmalarının dağılmasını önlemek için balkonda sıkılır."
       }
     ],
@@ -28932,14 +28932,14 @@ export const HOBBIES = [
       "creativity": 0.85,
       "physical_movement": 0.1,
       "discovery_curation": 0.35,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.75,
       "social_connection": 0.15
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 460,
-      "monthly_recurring_min": 100,
+      "initial_setup_min": 750,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -28959,25 +28959,25 @@ export const HOBBIES = [
       {
         "item": "Siyah çini mürekkebi şişesi (30–50 ml, suya dayanıklı)",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Sulandırma yapacaksan mürekkebin kurumadan dağılabilir olmasına dikkat et."
       },
       {
         "item": "Divit sapı ve tarama ucu + sentetik ince fırça",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 250,
         "note": "Divit ucu basınca göre kalınlaşan dinamik çizgiler verir."
       },
       {
         "item": "Kalın pürüzsüz kâğıt veya bristol blok (200+ gr)",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Mürekkebin kâğıtta tüy gibi dağılmasını (bleeding) engeller."
       },
       {
         "item": "Küçük porselen karıştırma tabağı (palet)",
         "is_mandatory": false,
-        "approx_cost": 60,
+        "approx_cost": 100,
         "note": "Mürekkebi suyla seyreltip gri tonlar hazırlamak için idealdir."
       }
     ],
@@ -29118,14 +29118,14 @@ export const HOBBIES = [
       "creativity": 0.85,
       "physical_movement": 0.45,
       "discovery_curation": 0.8,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.7,
       "social_connection": 0.55
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 590,
-      "monthly_recurring_min": 120,
+      "initial_setup_min": 800,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -29145,25 +29145,25 @@ export const HOBBIES = [
       {
         "item": "A5 sert kapaklı dikişli suluboya/eskiz defteri (200 gr)",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "Elinde tutarken bükülmemesi için sert kapak sokakta çok işe yarar."
       },
       {
         "item": "Suya dayanıklı siyah fineliner (0.3 mm)",
         "is_mandatory": true,
-        "approx_cost": 80,
+        "approx_cost": 100,
         "note": "Üstüne suluboya geçerken mürekkebin dağılmaması için waterproof olmalı."
       },
       {
         "item": "Cep tipi mini suluboya seti ve su hazneli fırça (water brush)",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Ayrı su kabı taşımadan parkta ya da kafede kolayca renklendirme sağlar."
       },
       {
         "item": "Kağıt kıskacı (binder clip)",
         "is_mandatory": false,
-        "approx_cost": 30,
+        "approx_cost": 50,
         "note": "Rüzgârlı havada defter sayfalarının kapanmasını engeller."
       }
     ],
@@ -29310,8 +29310,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 490,
-      "monthly_recurring_min": 120,
+      "initial_setup_min": 700,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -29331,25 +29331,25 @@ export const HOBBIES = [
       {
         "item": "200 gr A4 bristol veya çizgi roman kâğıdı bloğu",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Pürüzsüz yüzey hem fineliner hem tarama uçlarıyla temiz çizgi verir."
       },
       {
         "item": "Mavi eskiz kalemi (non-photo blue) + 0.5 uçlu kalem",
         "is_mandatory": true,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Mavi kalemle kaba taslak çizip üstünü siyahla geçmek temizliği artırır."
       },
       {
         "item": "Siyah fineliner seti (0.1, 0.3, 0.8 mm) ve fırça kalem",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Farklı kalınlıklar panel çerçevesi ile karakter konturunu ayırır."
       },
       {
         "item": "30 cm şeffaf cetvel",
         "is_mandatory": false,
-        "approx_cost": 45,
+        "approx_cost": 50,
         "note": "Panel kutularını ve perspektif çizgilerini eşit aralıklarla bölmek için yararlı."
       }
     ],
@@ -29490,14 +29490,14 @@ export const HOBBIES = [
       "creativity": 0.8,
       "physical_movement": 0.15,
       "discovery_curation": 0.75,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.85,
       "social_connection": 0.15
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 625,
-      "monthly_recurring_min": 140,
+      "initial_setup_min": 900,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -29517,25 +29517,25 @@ export const HOBBIES = [
       {
         "item": "24'lü kaliteli kuru boya kalemi seti veya mini suluboya",
         "is_mandatory": true,
-        "approx_cost": 360,
+        "approx_cost": 500,
         "note": "Katmanlanabilen yumuşak uçlu kuru boyalar ince damarlarda büyük kontrol sağlar."
       },
       {
         "item": "Sıcak baskı (pürüzsüz) 300 gr suluboya/illüstrasyon kâğıdı",
         "is_mandatory": true,
-        "approx_cost": 210,
+        "approx_cost": 300,
         "note": "Pürüzsüz yüzey botanik detayların net kalmasını sağlar."
       },
       {
         "item": "HB/2H kurşun kalem ve ince kalemtıraş",
         "is_mandatory": true,
-        "approx_cost": 55,
+        "approx_cost": 100,
         "note": "İnce eskiz hatları ve kalem ucunu sürekli sivri tutmak için şart."
       },
       {
         "item": "İnce su geçirmez kalem (0.1 mm sepia veya siyah)",
         "is_mandatory": false,
-        "approx_cost": 75,
+        "approx_cost": 100,
         "note": "Bitki anatomisi notları eklemek ve keskin gölgeleri desteklemek için ideal."
       }
     ],
@@ -29682,8 +29682,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 640,
-      "monthly_recurring_min": 150,
+      "initial_setup_min": 900,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -29703,25 +29703,25 @@ export const HOBBIES = [
       {
         "item": "12'li alkol bazlı veya su bazlı fırça uçlu marker seti",
         "is_mandatory": true,
-        "approx_cost": 420,
+        "approx_cost": 600,
         "note": "Fırça uçlu markerlar kumaş akışını ve hızlı taramaları tek darbede gösterir."
       },
       {
         "item": "Marker uyumlu A4 defter (bleedproof veya 160 gr)",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Marker mürekkebinin arka sayfaya geçmesini ve dağılmasını engeller."
       },
       {
         "item": "HB kalem ve siyah fineliner (0.2 mm)",
         "is_mandatory": true,
-        "approx_cost": 80,
+        "approx_cost": 100,
         "note": "Croquis (temel vücut şablonu) ve dikiş/yaka detayları için gerekli."
       },
       {
         "item": "Beyaz jel kalem",
         "is_mandatory": false,
-        "approx_cost": 55,
+        "approx_cost": 100,
         "note": "Düğme parıltısı, dantel ve saten ışıltısı eklemekte çok etkilidir."
       }
     ],
@@ -29862,14 +29862,14 @@ export const HOBBIES = [
       "creativity": 0.75,
       "physical_movement": 0.1,
       "discovery_curation": 0.45,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.65,
       "social_connection": 0.15
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 440,
-      "monthly_recurring_min": 90,
+      "initial_setup_min": 650,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -29889,25 +29889,25 @@ export const HOBBIES = [
       {
         "item": "0.5 mm mekanik uçlu kalem (2H veya HB uç) + silgi",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "İnşa çizgilerini ince ve eşit kalınlıkta çekmek için mekanik kalem idealdir."
       },
       {
         "item": "30 cm şeffaf cetvel ve küçük gönye",
         "is_mandatory": true,
-        "approx_cost": 80,
+        "approx_cost": 100,
         "note": "Dikey duvar hatlarının gerçekten 90 derece olmasını sağlar."
       },
       {
         "item": "A4 kalın resim/eskiz defteri (120–160 gr)",
         "is_mandatory": true,
-        "approx_cost": 130,
+        "approx_cost": 200,
         "note": "Geniş kaçış noktaları için yatay kullanıma uygun A4 boyut rahattır."
       },
       {
         "item": "Siyah fineliner (0.2 mm ve 0.4 mm)",
         "is_mandatory": true,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Rehber çizgileri sildikten sonra ana mimari yapıyı netleştirmek için kullanılır."
       }
     ],
@@ -30054,8 +30054,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 360,
-      "monthly_recurring_min": 80,
+      "initial_setup_min": 500,
+      "monthly_recurring_min": 100,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -30075,25 +30075,25 @@ export const HOBBIES = [
       {
         "item": "Siyah fineliner ve geniş uçlu siyah marker (kalın doldurma için)",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Kareleri doldururken zaman kazanmak için kalın uçlu siyah kalem çok işe yarar."
       },
       {
         "item": "Cetvel, pergel ve HB kurşun kalem",
         "is_mandatory": true,
-        "approx_cost": 110,
+        "approx_cost": 150,
         "note": "Simetrik ızgaralar kurmak için temiz ölçüm şart."
       },
       {
         "item": "Pürüzsüz A4 çizim bloğu (160 gr)",
         "is_mandatory": true,
-        "approx_cost": 110,
+        "approx_cost": 150,
         "note": "Yoğun siyah mürekkebin arka sayfaya geçmemesi için kalın kâğıt seç."
       },
       {
         "item": "Renkli fineliner veya fırça kalem (3–4 renk)",
         "is_mandatory": false,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Siyah-beyaz dışında tamamlayıcı renk titreşimleri denemek istersen ekle."
       }
     ],
@@ -30234,13 +30234,13 @@ export const HOBBIES = [
       "creativity": 0.8,
       "physical_movement": 0.05,
       "discovery_curation": 0.35,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.95,
       "social_connection": 0.15
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 215,
+      "initial_setup_min": 350,
       "monthly_recurring_min": 50,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -30261,25 +30261,25 @@ export const HOBBIES = [
       {
         "item": "Siyah fineliner kalem (0.1 mm ve 0.3 mm)",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Akıcı mürekkepli ince uçlar detay motifleri yorulmadan çizdirir."
       },
       {
         "item": "Küçük kare veya A5 kalın eskiz kartları/defteri",
         "is_mandatory": true,
-        "approx_cost": 85,
+        "approx_cost": 150,
         "note": "9x9 cm küçük kare formatlar 15 dakikada bir eseri bitirmeni sağlar."
       },
       {
         "item": "HB kurşun kalem ve kâğıt dağıtıcı (veya kulak çubuğu)",
         "is_mandatory": true,
-        "approx_cost": 30,
+        "approx_cost": 50,
         "note": "Desenlerin üst üste bindiği yerlere derinlik gölgesi vermek için kullanılır."
       },
       {
         "item": "Beyaz jel kalem",
         "is_mandatory": false,
-        "approx_cost": 55,
+        "approx_cost": 100,
         "note": "Siyah veya kraft kâğıt üzerinde desen yapmak istersen harika görünür."
       }
     ],
@@ -30420,14 +30420,14 @@ export const HOBBIES = [
       "creativity": 0.75,
       "physical_movement": 0.25,
       "discovery_curation": 0.35,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.45,
       "social_connection": 0.65
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 390,
-      "monthly_recurring_min": 450,
+      "initial_setup_min": 550,
+      "monthly_recurring_min": 600,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -30447,25 +30447,25 @@ export const HOBBIES = [
       {
         "item": "A3 büyük boy eskiz defteri veya gazete/kraft kâğıt bloğu",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Büyük kâğıt sadece bilekle değil, tüm kolla serbest hareket etmeni sağlar."
       },
       {
         "item": "Füzen (söğüt kömür) veya 4B–6B kalın grafit/pitt kalem",
         "is_mandatory": true,
-        "approx_cost": 110,
+        "approx_cost": 150,
         "note": "Hızlı pozlarda saniyeler içinde büyük gölge ve akış çizgileri verir."
       },
       {
         "item": "Hamur silgi",
         "is_mandatory": true,
-        "approx_cost": 60,
+        "approx_cost": 100,
         "note": "Yanlış çizgiden ziyade ışık açmak için kullanılır."
       },
       {
         "item": "Karton şövale altı (duralit) ve büyük maşa kıskaç",
         "is_mandatory": false,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Atölye taburesinde kâğıdı dik ve sabit tutar."
       }
     ],
@@ -30606,14 +30606,14 @@ export const HOBBIES = [
       "creativity": 0.9,
       "physical_movement": 0.65,
       "discovery_curation": 0.35,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.55,
       "social_connection": 0.45
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1610,
-      "monthly_recurring_min": 250,
+      "initial_setup_min": 2250,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -30633,25 +30633,25 @@ export const HOBBIES = [
       {
         "item": "Su bazlı mat akrilik duvar boyaları (ana renkler + beyaz)",
         "is_mandatory": true,
-        "approx_cost": 920,
+        "approx_cost": 1250,
         "note": "Küçük tüp yerine su bazlı iç cephe test/renk tüpleri ve saten beyaz çok ekonomik olur."
       },
       {
         "item": "Geniş kestirme fırça, ince detay fırçaları ve mini rulo",
         "is_mandatory": true,
-        "approx_cost": 360,
+        "approx_cost": 500,
         "note": "Büyük alanları ruloyla kapatıp konturları kesik uçlu kestirme fırçayla dön."
       },
       {
         "item": "Maskeleme bandı ve yer koruma naylonu (hışır örtü)",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Süpürgelikleri ve zemini korumak sonradan saatlerce temizlik yapmanı önler."
       },
       {
         "item": "Renkli tebeşir veya suluboya kalemi",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Duvara taslak çizerken kurşun kalem izi bırakmamak için nemli bezle silinen tebeşir kullan."
       }
     ],
@@ -30798,8 +30798,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1450,
-      "monthly_recurring_min": 150,
+      "initial_setup_min": 2000,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -30819,25 +30819,25 @@ export const HOBBIES = [
       {
         "item": "35x50 cm Ebru teknesi ve emici ebru kâğıdı paketi",
         "is_mandatory": true,
-        "approx_cost": 500,
+        "approx_cost": 700,
         "note": "İlk denemeler için sığ plastik veya galvaniz A4-A3 tekne işini görür."
       },
       {
         "item": "Hazır kitre (veya deniz kadayıfı) ve ödlü ebru boya seti",
         "is_mandatory": true,
-        "approx_cost": 600,
+        "approx_cost": 800,
         "note": "Ödü önceden ayarlanmış hazır şişe boyalar başlangıçta büyük kolaylık sağlar."
       },
       {
         "item": "At kılı fırça ve ince-kalın biz seti",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "İki fırça ve iki farklı kalınlıkta biz başlangıç için yeterlidir."
       },
       {
         "item": "Metal ebru tarağı",
         "is_mandatory": false,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Gelgit ve taraklı ebru desenlerine geçerken alabilirsin."
       }
     ],
@@ -30986,8 +30986,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 770,
-      "monthly_recurring_min": 100,
+      "initial_setup_min": 1100,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -31007,25 +31007,25 @@ export const HOBBIES = [
       {
         "item": "000 ve 0 numara ince tezhip fırçaları (2 adet)",
         "is_mandatory": true,
-        "approx_cost": 240,
+        "approx_cost": 350,
         "note": "Ucu sivrilen ince uçlu sentetik veya samur fırça tahrir çizgisi için şarttır."
       },
       {
         "item": "Pürüzsüz sıcak pres kâğıt ve aydınger kopya kâğıdı",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Başlangıçta aharlı kâğıt yerine 250-300 gr pürüzsüz suluboya kâğıdı kullanabilirsin."
       },
       {
         "item": "Guaj boya temel seti ve mika altın boya",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Gerçek ezme altına geçmeden önce mika altınla aynı tekniği ucuza çalışabilirsin."
       },
       {
         "item": "Akik mühre taşı ve porselen gode",
         "is_mandatory": false,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Gerçek altın varak parlatmaya geçtiğinde gerekir."
       }
     ],
@@ -31173,9 +31173,9 @@ export const HOBBIES = [
       "social_connection": 0.1
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 880,
-      "monthly_recurring_min": 120,
+      "tier": "low",
+      "initial_setup_min": 1250,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -31195,25 +31195,25 @@ export const HOBBIES = [
       {
         "item": "000 ve 0 numara ince minyatür fırçası",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "Kumaş kıvrımı ve ağaç yaprağı noktalaması için sivri uçlu fırça gerekir."
       },
       {
         "item": "Sıcak pres 300 gr pamuklu kâğıt ve eskiz defteri",
         "is_mandatory": true,
-        "approx_cost": 240,
+        "approx_cost": 350,
         "note": "Pürüzsüz doku, çok katlı boyamanın topaklanmasını önler."
       },
       {
         "item": "Guaj veya opak suluboya seti ve 0.3 mm kalem",
         "is_mandatory": true,
-        "approx_cost": 380,
+        "approx_cost": 550,
         "note": "Gölgesiz, düz ve canlı renk blokları için guaj idealdir."
       },
       {
         "item": "Büyüteçli masa lambası",
         "is_mandatory": false,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "İnce detayları gözünü yormadan görmek için yardımcı olur."
       }
     ],
@@ -31361,9 +31361,9 @@ export const HOBBIES = [
       "social_connection": 0.2
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 990,
-      "monthly_recurring_min": 250,
+      "tier": "low",
+      "initial_setup_min": 1400,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -31383,25 +31383,25 @@ export const HOBBIES = [
       {
         "item": "Bisküvi pişirimli ham çini karo (15x15 cm, 2 adet)",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "Düz karo üzerinde başlamak, kavisli tabak boyamaktan çok daha kolaydır."
       },
       {
         "item": "Çini tahrir-dolgu fırçası ve parşömen/kömür tozu seti",
         "is_mandatory": true,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Kömür tozu deseni bisküviye çizmeden aktarmayı sağlar ve fırında tamamen yanıp kaybolur."
       },
       {
         "item": "Sıraltı çini boyası başlangıç seti (kobalt, turkuaz, kırmızı, siyah)",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Hazır sıvı sıraltı boyalar suyla kolayca incelir."
       },
       {
         "item": "Yerel çini/seramik atölyesinde sırlama ve fırınlama ücreti",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Boyama bittikten sonra parçanı sırlatıp 900-950 derecede pişirtmek için ödenir."
       }
     ],
@@ -31550,8 +31550,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 720,
-      "monthly_recurring_min": 80,
+      "initial_setup_min": 1000,
+      "monthly_recurring_min": 100,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -31571,25 +31571,25 @@ export const HOBBIES = [
       {
         "item": "İnce uçlu neşter / kretuar bıçağı ve 10'lu yedek uç",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Kâğıt liflerini yırtmamak için uç köreldikçe hemen değiştirmelisin."
       },
       {
         "item": "A3 kendini iyileştiren kesim matı",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "Bıçak ucunun kırılmasını önler ve masanı korur."
       },
       {
         "item": "Boyalı/ebrulu ince katı’ kâğıtları ve nişasta-PVA yapıştırıcı",
         "is_mandatory": true,
-        "approx_cost": 240,
+        "approx_cost": 350,
         "note": "İnce ve uzun lifli kâğıtlar kesim sırasında dağılmaz."
       },
       {
         "item": "İnce uçlu cımbız ve kemik perdahlama çubuğu",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Mikro parçaları el değmeden tutup zemine oturtmayı kolaylaştırır."
       }
     ],
@@ -31737,9 +31737,9 @@ export const HOBBIES = [
       "social_connection": 0.2
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 950,
-      "monthly_recurring_min": 150,
+      "tier": "low",
+      "initial_setup_min": 1350,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -31759,25 +31759,25 @@ export const HOBBIES = [
       {
         "item": "El oyması küçük ıhlamur ağacı baskı kalıbı (2 motif)",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Başlangıç için kenar bordürü ve orta çiçek kalıbı harika uyum sağlar."
       },
       {
         "item": "Su bazlı kumaş baskı boyası seti ve sünger boya tamponu",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Boya tepsisine ince bir sünger sermek kalıba fazla boya dolmasını önler."
       },
       {
         "item": "Ham pamuklu bez / tülbent ve kalın keçe baskı altlığı",
         "is_mandatory": true,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Altına keçe veya katlanmış havlu sermek ahşabın kumaşa tam oturmasını sağlar."
       },
       {
         "item": "Ihlamur blok ve küçük ahşap oyma bıçağı",
         "is_mandatory": false,
-        "approx_cost": 480,
+        "approx_cost": 700,
         "note": "Hazır kalıplara alıştıktan sonra kendi desenini oymak istersen edinebilirsin."
       }
     ],
@@ -31925,9 +31925,9 @@ export const HOBBIES = [
       "social_connection": 0.3
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 860,
-      "monthly_recurring_min": 100,
+      "tier": "low",
+      "initial_setup_min": 1200,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -31947,25 +31947,25 @@ export const HOBBIES = [
       {
         "item": "Şeffaf işlenmiş küçük deve/dana derisi veya başlangıç parşömen kartı",
         "is_mandatory": true,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "İlk egzersiz için sert parşömen veya kalın asetatla eklem ve kesim pratiği yapabilirsin."
       },
       {
         "item": "Şeffaf deri/vitray boyaları ve ince fırça seti",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Işığı geçiren yarı saydam boyalar perdede vitray etkisi yaratır."
       },
       {
         "item": "Oyma bıçağı, kesim matı, zımba ve düğümlü eklem ipi/perçin",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "Kol ve gövde hareketini sağlayan oynar mafsallar için ince mumlu ip kullanılır."
       },
       {
         "item": "Ahşap oynatma çubukları ve masaüstü beyaz perde düzeneği",
         "is_mandatory": false,
-        "approx_cost": 380,
+        "approx_cost": 550,
         "note": "Kendi yaptığın tasvirleri evde oynatmak istersen basit bir mukavva sahne kurabilirsin."
       }
     ],
@@ -32114,7 +32114,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 790,
+      "initial_setup_min": 1150,
       "monthly_recurring_min": 50,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -32135,25 +32135,25 @@ export const HOBBIES = [
       {
         "item": "A5 Ahşap elek ve çerçeve seti (mould & deckle)",
         "is_mandatory": true,
-        "approx_cost": 380,
+        "approx_cost": 550,
         "note": "Eski bir fotoğraf çerçevesine sineklik teli zımbalayarak kendi eleğini de yapabilirsin."
       },
       {
         "item": "Geniş dikdörtgen leğen, sünger ve pamuklu bezler (keçe)",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "Yeni süzdüğün yaş kâğıtları bezlerin arasına devirip kurutacaksın."
       },
       {
         "item": "Pamuk linter veya doğal bitkisel lif/kurutulmuş çiçek paketi",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Evdeki atık kâğıt, yumurta kartonu ve eski notlarla karıştırınca sağlam dokular verir."
       },
       {
         "item": "Ahşap pres tahtası ve işkence mandalı",
         "is_mandatory": false,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Kâğıt yüzeyini daha düz ve pürüzsüz yapmak istediğinde gerekir."
       }
     ],
@@ -32302,8 +32302,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 600,
-      "monthly_recurring_min": 80,
+      "initial_setup_min": 900,
+      "monthly_recurring_min": 100,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -32323,25 +32323,25 @@ export const HOBBIES = [
       {
         "item": "250-300 gr renkli karton seti (A4, 20 yaprak)",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 250,
         "note": "Normal yazıcı kâğıdı mekanizmayı taşımaz; 250 gr karton dik duruş sağlar."
       },
       {
         "item": "Maket bıçağı, metal cetvel ve A4 kesim matı",
         "is_mandatory": true,
-        "approx_cost": 290,
+        "approx_cost": 400,
         "note": "Plastik cetvel bıçakla kesilebilir, mutlaka metal cetvel kullan."
       },
       {
         "item": "Kırım kalemi (kemik katlayıcı) ve beyaz tutkal / çift taraflı bant",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Katlama yerlerinden önce boş tükenmez kalem veya kırım kalemiyle iz geçmek çatlamayı önler."
       },
       {
         "item": "Fineliner kalem seti ve pergel",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "İç mekân çizimlerini renklendirip açılı çizimler yapmak istersen ekleyebilirsin."
       }
     ],
@@ -32490,8 +32490,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 590,
-      "monthly_recurring_min": 100,
+      "initial_setup_min": 850,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -32511,25 +32511,25 @@ export const HOBBIES = [
       {
         "item": "A3 kesim matı, metal cetvel ve maket bıçağı",
         "is_mandatory": true,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Düz hatları cetvelle kesmek parçaların birbirine kusursuz oturmasını sağlar."
       },
       {
         "item": "180-220 gr mat maket kartonu (25 yaprak)",
         "is_mandatory": true,
-        "approx_cost": 170,
+        "approx_cost": 250,
         "note": "Ev yazıcısının sıkışmadan basabileceği en ideal kalınlık 180-200 gramdır."
       },
       {
         "item": "İnce uçlu PVA beyaz tutkal ve düz uçlu cımbız",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Cımbız, kapanan son kulakçıkları içeriden bastırıp tutturmak için çok işe yarar."
       },
       {
         "item": "Kenar rötuşu için renkli keçeli kalem seti",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Kesilen beyaz kâğıt kenarlarını aynı renge boyayarak birleşim izlerini gizleyebilirsin."
       }
     ],
@@ -32678,8 +32678,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 440,
-      "monthly_recurring_min": 40,
+      "initial_setup_min": 650,
+      "monthly_recurring_min": 50,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -32699,25 +32699,25 @@ export const HOBBIES = [
       {
         "item": "Eski dergi/broşür arşivi ve renkli dokulu kâğıt paketi",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Sahaflardan alınan eski dergiler harika renk ve retro doku kaynağıdır."
       },
       {
         "item": "Küçük detay makası, maket bıçağı ve kesim altlığı",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "İç boşlukları oymak için sivri uçlu küçük bir nakış makası veya bıçak çok rahatlatır."
       },
       {
         "item": "Asitsiz stick yapıştırıcı ve kalın sayfalı resim defteri",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 250,
         "note": "Kaliteli stick yapıştırıcı ince dergi sayfalarını ıslatıp buruşturmaz."
       },
       {
         "item": "Düz uçlu cımbız ve kâğıt rulosu",
         "is_mandatory": false,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Yapıştırılan parçaların altındaki hava kabarcıklarını düzeltmek için kullanılır."
       }
     ],
@@ -32866,8 +32866,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 720,
-      "monthly_recurring_min": 120,
+      "initial_setup_min": 1000,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -32887,25 +32887,25 @@ export const HOBBIES = [
       {
         "item": "Kalın yapraklı spiralli veya ciltli kraft/beyaz anı defteri",
         "is_mandatory": true,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Katmanlı eklemelerde defterin şişmemesi için spiralli veya geniş sırtlı albümler daha rahattır."
       },
       {
         "item": "Asitsiz çift taraflı bant, fotoğraf köşeliği ve makas",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Asitsiz yapıştırıcılar fotoğrafların yıllar içinde sararmasını önler."
       },
       {
         "item": "Desenli fon kartonları, washi bant ve etiket seti",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "Birkaç renk uyumlu fon kartonu ve 2-3 rulo kağıt bant hemen sayfa düzeni kurmanı sağlar."
       },
       {
         "item": "Köşe yuvarlama zımbası ve jel kalemler",
         "is_mandatory": false,
-        "approx_cost": 210,
+        "approx_cost": 300,
         "note": "Koyu kraft kâğıtlar üzerine beyaz jel kalemle tarih ve not yazmak çok şık durur."
       }
     ],
@@ -33053,9 +33053,9 @@ export const HOBBIES = [
       "social_connection": 0.2
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 880,
-      "monthly_recurring_min": 90,
+      "tier": "low",
+      "initial_setup_min": 1250,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -33075,25 +33075,25 @@ export const HOBBIES = [
       {
         "item": "Yumuşak kauçuk/linolyum baskı plakası (A6, 2 adet) ve oyma bıçağı seti",
         "is_mandatory": true,
-        "approx_cost": 360,
+        "approx_cost": 500,
         "note": "Yumuşak kauçuk bloklar elini hiç yormadan çok keskin hatlar oymanı sağlar."
       },
       {
         "item": "Su bazlı blok baskı mürekkebi (siyah) ve kauçuk merdane (brayer)",
         "is_mandatory": true,
-        "approx_cost": 340,
+        "approx_cost": 500,
         "note": "Mürekkebi düz bir cam veya akrilik plaka üzerinde merdaneyle incelterek sürersin."
       },
       {
         "item": "160-200 gr baskı kâğıdı ve aydınger kopya kâğıdı",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Ekslibrisler genelde 7x10 cm gibi küçük etiketler halinde basılıp kitap içine yapıştırılır."
       },
       {
         "item": "Baren baskı aparatı veya tahta kaşık",
         "is_mandatory": false,
-        "approx_cost": 160,
+        "approx_cost": 250,
         "note": "Evdeki pürüzsüz bir tahta kaşık baskı presi işini ücretsiz görür."
       }
     ],
@@ -33242,8 +33242,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 660,
-      "monthly_recurring_min": 120,
+      "initial_setup_min": 900,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -33263,25 +33263,25 @@ export const HOBBIES = [
       {
         "item": "Aynı görselin 5-6 adet kaliteli kuşe veya mat poster çıktısı",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "İlk proje için A5 boyutunda belirgin çiçek veya manzara görseli seçmek işini kolaylaştırır."
       },
       {
         "item": "İnce uçlu makas, kretuar bıçağı ve kesim matı",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Düzgün hatlar için kâğıdı bıçağın altında çevirerek kesersin."
       },
       {
         "item": "Şeffaf silikon tüp yapıştırıcı ve şekillendirme (embossing) çubuğu",
         "is_mandatory": true,
-        "approx_cost": 190,
+        "approx_cost": 250,
         "note": "Silikon hem boşluk doldurup yükseklik verir hem de kuruyunca saydamlaşır."
       },
       {
         "item": "Derinlikli 3D kutu çerçeve",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Tamamlanan eseri tozdan korumak ve sergilemek için derin çerçeve gerekir."
       }
     ],
@@ -33430,8 +33430,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 740,
-      "monthly_recurring_min": 140,
+      "initial_setup_min": 1050,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -33451,25 +33451,25 @@ export const HOBBIES = [
       {
         "item": "2 mm kalınlığında gri mukavva plakalar (A4-A3, 4 adet)",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "2 mm kalınlık hem maket bıçağıyla kolay kesilir hem de taş gibi sağlam kutular çıkarır."
       },
       {
         "item": "Metal cetvel, ağır tip maket bıçağı ve kesim matı",
         "is_mandatory": true,
-        "approx_cost": 290,
+        "approx_cost": 400,
         "note": "Mukavvayı tek seferde kesmeye çalışma; metal cetvel boyunca 4-5 hafif geçişle pürüzsüz kes."
       },
       {
         "item": "Pamuklu kumaş / cilt kâğıdı ve beyaz PVA cilt tutkalı + fırça",
         "is_mandatory": true,
-        "approx_cost": 270,
+        "approx_cost": 400,
         "note": "İnce pamuklu poplin kumaşlar köşe kıvırmada en temiz sonucu verir."
       },
       {
         "item": "Kemik katlayıcı ve kağıt maskeleme bandı",
         "is_mandatory": false,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Kutu duvarlarını tutkal kuruyana kadar dik tutmak için maskeleme bandı kullanılır."
       }
     ],
@@ -33618,8 +33618,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 280,
-      "monthly_recurring_min": 200,
+      "initial_setup_min": 450,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -33639,19 +33639,19 @@ export const HOBBIES = [
       {
         "item": "Orta kalınlıkta akrilik veya pamuk karışımlı örgü ipi (100 g)",
         "is_mandatory": true,
-        "approx_cost": 130,
+        "approx_cost": 200,
         "note": "Açık renk ve pürüzsüz bir ip seçersen ilmekleri çok rahat görürsün."
       },
       {
         "item": "5 mm bambu veya alüminyum düz örgü şişi çifti",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Bambu şişler ipi kaydırmadığı için başlangıçta elinden kaçmaz."
       },
       {
         "item": "Yün iğnesi ve ilmek belirleyici klips seti",
         "is_mandatory": false,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Kenar birleştirme ve sıra başı takibini kolaylaştırır."
       }
     ],
@@ -33801,8 +33801,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 5850,
-      "monthly_recurring_min": 450,
+      "initial_setup_min": 7100,
+      "monthly_recurring_min": 600,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -33822,25 +33822,25 @@ export const HOBBIES = [
       {
         "item": "Ev tipi mekanik başlangıç dikiş makinesi",
         "is_mandatory": true,
-        "approx_cost": 5000,
+        "approx_cost": 5900,
         "note": "Düz dikiş ve zikzak yapabilen sağlam bir mekanik model yıllarca yeter."
       },
       {
         "item": "Kumaş makası, mezura, toplu iğne ve dikiş sökücü seti",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Kumaş makasını kâğıt kesmek için kullanmazsan ağzı keskin kalır."
       },
       {
         "item": "2 metre dokuma pamuklu poplin veya keten kumaş ile polyester iplik",
         "is_mandatory": true,
-        "approx_cost": 400,
+        "approx_cost": 550,
         "note": "Esnek penye yerine kaymayan dokuma pamuklu ile başlamak çok daha kolaydır."
       },
       {
         "item": "Büyük boy parşömen/kalıp kâğıdı ve kumaş sabunu",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Kalıp çıkarırken ve dikiş payı çizerken işini hızlandırır."
       }
     ],
@@ -33989,8 +33989,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 680,
-      "monthly_recurring_min": 250,
+      "initial_setup_min": 950,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -34010,25 +34010,25 @@ export const HOBBIES = [
       {
         "item": "Uyumlu renklerde 6'lı pamuklu poplin kumaş paketi",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Esnemeyen %100 pamuklu dokuma kumaşlar köşelerin tam oturmasını sağlar."
       },
       {
         "item": "Kumaş makası, 30 cm şeffaf cetvel ve uçan kumaş kalemi",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "Şeffaf cetvelle hem kare ölçmek hem dikiş payı çizmek çok kolaydır."
       },
       {
         "item": "El dikişi iğnesi, pamuklu iplik ve toplu iğne",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "İlk kırkyama bloklarını dikiş makinesi olmadan elde de dikebilirsin."
       },
       {
         "item": "A3 kesim matı ve döner kumaş kesici (rotary cutter)",
         "is_mandatory": false,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Çok sayıda kare ve şerit kesmeye başladığında hızını üç katına çıkarır."
       }
     ],
@@ -34177,8 +34177,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 440,
-      "monthly_recurring_min": 100,
+      "initial_setup_min": 650,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -34198,25 +34198,25 @@ export const HOBBIES = [
       {
         "item": "Sashiko veya kalın nakış iğnesi ile 3 renk pamuklu muline/sashiko ipi",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 250,
         "note": "6 katlı muline ipi kalın doku verdiği için kot ve kanvasta çok şık durur."
       },
       {
         "item": "Ahşap yama mantarı veya küçük nakış kasnağı",
         "is_mandatory": true,
-        "approx_cost": 170,
+        "approx_cost": 250,
         "note": "Örgü çorap ve kazak onarımında yüzeyi gergin tutar."
       },
       {
         "item": "Pamuklu yama kumaşı parçaları ve küçük nakış makası",
         "is_mandatory": true,
-        "approx_cost": 110,
+        "approx_cost": 150,
         "note": "Eski gömlek veya kot parçaları yama tabanı olarak harika iş görür."
       },
       {
         "item": "Mini hızar dokuma yama tezgâhı (Speedweve tarzı)",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Deliklerin üzerine dakikalar içinde kare dokuma yama örmek istersen çok pratiktir."
       }
     ],
@@ -34365,8 +34365,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1350,
-      "monthly_recurring_min": 300,
+      "initial_setup_min": 1850,
+      "monthly_recurring_min": 400,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -34386,25 +34386,25 @@ export const HOBBIES = [
       {
         "item": "Masaüstü çentikli ahşap dokuma çerçevesi (yaklaşık 35x50 cm), mekik ve ahşap tarak",
         "is_mandatory": true,
-        "approx_cost": 750,
+        "approx_cost": 1000,
         "note": "Çentikli çerçeveler ilk çözgü germeyi son derece pratik hâle getirir."
       },
       {
         "item": "Pamuklu çözgü ipi (200 g sağlam bükümlü ip)",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Çözgü ipi esnemeyen sağlam pamuk olmalıdır, yün ip gerilince kopabilir."
       },
       {
         "item": "5 renk kalın yün/akrilik atkı ipi seti ve geniş gözlü yün iğnesi",
         "is_mandatory": true,
-        "approx_cost": 420,
+        "approx_cost": 600,
         "note": "Farklı kalınlıktaki ipler dokumaya hacim ve karakter kazandırır."
       },
       {
         "item": "Asma çubuğu olarak doğal ahşap dal veya kavela",
         "is_mandatory": false,
-        "approx_cost": 80,
+        "approx_cost": 100,
         "note": "Bitirdiğin panoyu duvara asmak için harika bir son dokunuştur."
       }
     ],
@@ -34553,8 +34553,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 360,
-      "monthly_recurring_min": 120,
+      "initial_setup_min": 550,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -34574,25 +34574,25 @@ export const HOBBIES = [
       {
         "item": "İnce ve kısa iğne oyası iğnesi paketi",
         "is_mandatory": true,
-        "approx_cost": 50,
+        "approx_cost": 100,
         "note": "Normal dikiş iğnesine göre daha kısa ve ince olması düğüm hakimiyetini artırır."
       },
       {
         "item": "3 bobin 4 katlı polyester veya naylon oya ipliği",
         "is_mandatory": true,
-        "approx_cost": 170,
+        "approx_cost": 250,
         "note": "Başlangıçta biraz daha kalın bükümlü oya ipi seçersen düğümler çok daha net görünür."
       },
       {
         "item": "Düz pamuklu alıştırma bezi/yazma kenarı ve küçük nakış makası",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Desensiz düz kumaş kenarı ilk zürafa sıralarını gözünü yormadan yapmanı sağlar."
       },
       {
         "item": "Silikon parmak koruyucu ve masa lambası büyüteci",
         "is_mandatory": false,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Akşam çalışırken göz ve parmak yorgunluğunu azaltır."
       }
     ],
@@ -34741,8 +34741,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 380,
-      "monthly_recurring_min": 110,
+      "initial_setup_min": 600,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -34762,19 +34762,19 @@ export const HOBBIES = [
       {
         "item": "İnce uçlu veya kancalı 2 adet plastik/metal dantel mekiği",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Kancalı mekik başlangıçta motif birleştirmede ek tığ ihtiyacını ortadan kaldırır."
       },
       {
         "item": "2 bobin kalın merserize dantel ipliği (No:10 veya No:20)",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 250,
         "note": "Başlarken çok ince 50 numara ip yerine kalın 10 numara merserize ip seç."
       },
       {
         "item": "İnce uçlu tığ (0.75 mm) ve küçük nakış makası",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Halkaları birbirine eklerken ilmek çekmek için kullanılır."
       }
     ],
@@ -34924,8 +34924,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1400,
-      "monthly_recurring_min": 150,
+      "initial_setup_min": 1900,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -34945,19 +34945,19 @@ export const HOBBIES = [
       {
         "item": "16 adet ahşap dantel bobini (kopilya çubuğu)",
         "is_mandatory": true,
-        "approx_cost": 520,
+        "approx_cost": 700,
         "note": "İlk örgüler için 8 veya 12 çift (16 bobin) temel şerit çalışmalarına fazlasıyla yeter."
       },
       {
         "item": "Sıkı doldurulmuş dantel yastığı (kırlent veya silindir minder)",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Toplu iğneleri sıkıca tutabilecek sertlikte talaş veya sünger/keçe kaplı olmalıdır."
       },
       {
         "item": "Merserize pamuklu dantel ipi, 50 adet ince cam başlı toplu iğne ve desen kartonu",
         "is_mandatory": true,
-        "approx_cost": 230,
+        "approx_cost": 350,
         "note": "İğnelerin ince ve paslanmaz olması dantelde leke kalmasını önler."
       }
     ],
@@ -35106,8 +35106,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 760,
-      "monthly_recurring_min": 200,
+      "initial_setup_min": 1050,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -35127,25 +35127,25 @@ export const HOBBIES = [
       {
         "item": "Ayarlanabilir metal veya ahşap boncuk dokuma tezgâhı",
         "is_mandatory": true,
-        "approx_cost": 360,
+        "approx_cost": 500,
         "note": "Yaylı çözgü çubuğu olan basit bir masaüstü tezgâh uzun süre iş görür."
       },
       {
         "item": "4-5 renk 11/0 boy cam kum boncuk seti (örneğin Miyuki veya Çek boncuğu)",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "Silindirik veya düzgün kesimli 11/0 boncuklar sıraların taş gibi hizalanmasını sağlar."
       },
       {
         "item": "Naylon boncuk ipi, uzun ince boncuk iğnesi ve küçük keçe boncuk matı",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Keçe mat boncukların masadan yuvarlanıp dökülmesini önler."
       },
       {
         "item": "Bileklik kapama klipsi ve uç sıkıştırma aparatları",
         "is_mandatory": false,
-        "approx_cost": 110,
+        "approx_cost": 150,
         "note": "İpleri düğümlemek yerine şık metal klipsle bitirmek istersen kullanabilirsin."
       }
     ],
@@ -35294,8 +35294,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 460,
-      "monthly_recurring_min": 140,
+      "initial_setup_min": 700,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -35315,19 +35315,19 @@ export const HOBBIES = [
       {
         "item": "32 çentikli yuvarlak EVA köpük kumihimo diski",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Yüksek yoğunluklu sert köpük diskler ipleri sağlam tutar ve yıllarca aşınmaz."
       },
       {
         "item": "4 farklı renkte 1-1.5 mm saten rattail veya mumlu pamuk kordon ipi",
         "is_mandatory": true,
-        "approx_cost": 210,
+        "approx_cost": 300,
         "note": "Saten kordonlar hem kolay kayar hem desenleri çok parlak gösterir."
       },
       {
         "item": "Ağırlık klipsi veya orta deliğe takılacak küçük ağırlık ile uç kapama aparatları",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Altına asılan küçük bir ağırlık örgünün gergin ve düzgün çıkmasını sağlar."
       }
     ],
@@ -35476,8 +35476,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 660,
-      "monthly_recurring_min": 180,
+      "initial_setup_min": 1000,
+      "monthly_recurring_min": 250,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -35497,19 +35497,19 @@ export const HOBBIES = [
       {
         "item": "Çift taraflı yapışkanlı tela (aplike kağıdı, 1 metre)",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Ütüyle yapıştığı için dikerken kumaş figürünün kaymasını tamamen engeller."
       },
       {
         "item": "Taban kumaş/ham bez çanta ve renkli pamuklu artık kumaş paketi",
         "is_mandatory": true,
-        "approx_cost": 310,
+        "approx_cost": 450,
         "note": "Eskimiş gömlekler veya mutfak havluları da harika desen malzemesidir."
       },
       {
         "item": "Küçük keskin makas, nakış iğnesi ve 4 renk muline ip",
         "is_mandatory": true,
-        "approx_cost": 200,
+        "approx_cost": 300,
         "note": "İnce uçlu makas kıvrımlı yaprak ve harf şekillerini temiz kesmeni sağlar."
       }
     ],
@@ -35658,8 +35658,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 2400,
-      "monthly_recurring_min": 500,
+      "initial_setup_min": 3300,
+      "monthly_recurring_min": 650,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -35679,25 +35679,25 @@ export const HOBBIES = [
       {
         "item": "Yüksek yoğunluklu EVA köpük levhalar (5 mm ve 2 mm)",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Zırh, bileklik ve aksesuar gövdesi için esnek ama formunu koruyan en temel malzemedir."
       },
       {
         "item": "Sıcak hava tabancası (heat gun)",
         "is_mandatory": true,
-        "approx_cost": 950,
+        "approx_cost": 1300,
         "note": "EVA köpüğü ısıtıp kalıba oturtmak ve gözeneklerini kapatmak için gereklidir."
       },
       {
         "item": "Maket bıçağı, yedek bıçak ucu, metal cetvel ve kontakt yapıştırıcı (Bally/Pattex)",
         "is_mandatory": true,
-        "approx_cost": 380,
+        "approx_cost": 550,
         "note": "Köpüğü temiz kesmek için bıçak ucunu çok sık bilemeli veya yenilemelisin."
       },
       {
         "item": "Esnek astar (Plasti Dip/PVA tutkal) ve temel akrilik boya seti",
         "is_mandatory": true,
-        "approx_cost": 420,
+        "approx_cost": 600,
         "note": "Astar atılmadan boyanan köpük boyayı emer ve bükülünce çatlar."
       }
     ],
@@ -35846,8 +35846,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1720,
-      "monthly_recurring_min": 350,
+      "initial_setup_min": 2350,
+      "monthly_recurring_min": 450,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -35867,25 +35867,25 @@ export const HOBBIES = [
       {
         "item": "Yün keçe şapka taslağı (cone/capeline) veya sertleştirilmiş sinamay kumaş",
         "is_mandatory": true,
-        "approx_cost": 550,
+        "approx_cost": 750,
         "note": "İlk form verme denemelerinde %100 yün keçe taslağı çok kolay esner."
       },
       {
         "item": "Kafa ölçüne uygun köpük veya ahşap şapka kalıbı (millinery block)",
         "is_mandatory": true,
-        "approx_cost": 850,
+        "approx_cost": 1150,
         "note": "Köpük kalıbı streç film ve kalın alüminyum folyoyla sararak iğneye dayanıklı hâle getirebilirsin."
       },
       {
         "item": "Şapka teli (millinery wire), grogren iç şerit, toplu iğne ve iğne-iplik",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Grogren şerit şapkanın alın kısmına dikilerek formun bozulmasını önler."
       },
       {
         "item": "El tipi buharlı ütü veya sertleştirici kola (stiffener)",
         "is_mandatory": false,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Evdeki buharlı ütünün buhar püskürtme özelliği başlangıçta yeterli olur."
       }
     ],
@@ -36034,8 +36034,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 760,
-      "monthly_recurring_min": 220,
+      "initial_setup_min": 1100,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -36055,25 +36055,25 @@ export const HOBBIES = [
       {
         "item": "Ten rengi ve desenli pamuklu poplin/akfil kumaşlar",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Orta kalınlıkta pamuklu dokuma kumaşlar elyaf doldurunca esneyip formunu bozmaz."
       },
       {
         "item": "500 g silikon boncuk elyaf dolgu",
         "is_mandatory": true,
-        "approx_cost": 130,
+        "approx_cost": 200,
         "note": "Boncuk elyaf topaklanmadığı için kol ve bacaklarda pürüzsüz bir görünüm verir."
       },
       {
         "item": "El dikişi iğneleri, muline yüz işleme iplikleri ve saç için yün ip",
         "is_mandatory": true,
-        "approx_cost": 210,
+        "approx_cost": 300,
         "note": "Yüz ifadesinde plastik göz yerine iplikle işleme yapmak çok daha güvenli ve sıcaktır."
       },
       {
         "item": "Kumaş makası ve uçan kumaş kalemi",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Küçük kıvrımlı parçalarda keskin bir kumaş makası işini çok kolaylaştırır."
       }
     ],
@@ -36222,8 +36222,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 640,
-      "monthly_recurring_min": 140,
+      "initial_setup_min": 900,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -36243,25 +36243,25 @@ export const HOBBIES = [
       {
         "item": "İnce kareli (pötikare) pamuklu poplin kumaş (1 metre)",
         "is_mandatory": true,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Pötikare kumaş nokta işaretleme zahmetini ortadan kaldırır; kare köşeleri doğal rehber olur."
       },
       {
         "item": "3-4 renk muline nakış ipi ve uzun ince nakış iğneleri",
         "is_mandatory": true,
-        "approx_cost": 190,
+        "approx_cost": 250,
         "note": "6 katlı muline ipten 3 kat ayırarak çalışmak pilileri temiz bağlar."
       },
       {
         "item": "Cetvel, uçan kumaş kalemi, toplu iğne ve makas",
         "is_mandatory": true,
-        "approx_cost": 170,
+        "approx_cost": 250,
         "note": "Teyel ipini gerdirmek için dayanıklı polyester dikiş ipi de elinin altında olsun."
       },
       {
         "item": "Manuel pili çekme makinesi (Smocking pleater)",
         "is_mandatory": false,
-        "approx_cost": 2800,
+        "approx_cost": 3300,
         "note": "Büyük giysi projelerine geçersen 16-24 iğneli bu alet saatler süren teyeli dakikaya indirir."
       }
     ],
@@ -36404,14 +36404,14 @@ export const HOBBIES = [
       "creativity": 0.85,
       "physical_movement": 0.55,
       "discovery_curation": 0.5,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.6,
       "social_connection": 0.25
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 950,
-      "monthly_recurring_min": 350,
+      "tier": "low",
+      "initial_setup_min": 1350,
+      "monthly_recurring_min": 450,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -36431,25 +36431,25 @@ export const HOBBIES = [
       {
         "item": "Su bazlı chalk paint veya akrilik mobilya boyası (500 ml)",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Küçük-orta boy bir parça için 2-3 katta yeterli olur."
       },
       {
         "item": "Çeşitli kumlarda zımpara seti (120-240-320) ve sünger blok",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Yüzeydeki verniği matlaştırmak ve boyanın tutunmasını sağlamak için."
       },
       {
         "item": "İpek fırça ve küçük kadife rulo seti",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Rulo iz bırakmadan pürüzsüz yüzey elde etmeni kolaylaştırır."
       },
       {
         "item": "Su bazlı mat vernik (250 ml)",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Çizilmelere karşı yüzeyi korur; istersen ahşap dolgu macunu veya yeni kulp da ekleyebilirsin."
       }
     ],
@@ -36592,14 +36592,14 @@ export const HOBBIES = [
       "creativity": 0.85,
       "physical_movement": 0.25,
       "discovery_curation": 0.6,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.7,
       "social_connection": 0.15
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 780,
-      "monthly_recurring_min": 250,
+      "initial_setup_min": 1150,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -36619,25 +36619,25 @@ export const HOBBIES = [
       {
         "item": "Karışık türlerde doğal ahşap kaplama (papela) deneme paketi",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Ceviz, akçaağaç, maun gibi kontrast renklerde 0.6 mm ince yapraklar."
       },
       {
         "item": "Neşter / bistüri sapı ve yedek 11 numara bıçaklar",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 250,
         "note": "Kaplamayı damar yönünde ezmeden kesmek için keskin uç şarttır."
       },
       {
         "item": "A4 kesim matı ve çelik cetvel",
         "is_mandatory": true,
-        "approx_cost": 210,
+        "approx_cost": 300,
         "note": "Düzgün geometrik kesimler ve masa koruması için."
       },
       {
         "item": "Kağıt bant (kaplama bandı) ve PVA beyaz ahşap tutkalı",
         "is_mandatory": true,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Parçaları bir arada tutmak ve MDF alt zemine baskı altında yapıştırmak için."
       }
     ],
@@ -36780,14 +36780,14 @@ export const HOBBIES = [
       "creativity": 0.75,
       "physical_movement": 0.65,
       "discovery_curation": 0.45,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.5,
       "social_connection": 0.2
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1150,
-      "monthly_recurring_min": 400,
+      "initial_setup_min": 1650,
+      "monthly_recurring_min": 500,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -36807,25 +36807,25 @@ export const HOBBIES = [
       {
         "item": "Manuel mekanik zımba tabancası ve 8-10 mm zımba teli kutusu",
         "is_mandatory": true,
-        "approx_cost": 480,
+        "approx_cost": 700,
         "note": "Sandalyeler ve küçük puflar için elektrikli modele gerek kalmadan yeterlidir."
       },
       {
         "item": "Zımba sökücü (karga burun) ve yankeski",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Eski kumaşı sökerken ahşaba zarar vermemek için."
       },
       {
         "item": "Döşemelik kumaş (1 metre parça) ve 3 cm yoğun sünger",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "İki yemek sandalyesi oturma minderi için fazlasıyla yeter."
       },
       {
         "item": "İnce elyaf (vatka) tabakası ve kumaş makası",
         "is_mandatory": false,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Süngerin kenarlarını yumuşatıp kumaşın daha dolgun durmasını sağlar."
       }
     ],
@@ -36968,14 +36968,14 @@ export const HOBBIES = [
       "creativity": 0.8,
       "physical_movement": 0.65,
       "discovery_curation": 0.4,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.55,
       "social_connection": 0.35
     },
     "budget": {
-      "tier": "high",
-      "initial_setup_min": 3200,
-      "monthly_recurring_min": 600,
+      "tier": "medium",
+      "initial_setup_min": 4100,
+      "monthly_recurring_min": 700,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -36995,25 +36995,25 @@ export const HOBBIES = [
       {
         "item": "Paylaşımlı ahşap atölyesi başlangıç torna dersi / tezgah kullanımı (2 seans)",
         "is_mandatory": true,
-        "approx_cost": 1950,
+        "approx_cost": 2450,
         "note": "Evde makine almadan önce torna güvenliğini ve bıçak açısını öğrenmenin en akıllı yolu."
       },
       {
         "item": "Tam yüz koruyucu siperlik ve toz maskesi",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Torna başında göz ve yüz güvenliği kesinlikle ihmal edilmez."
       },
       {
         "item": "Torna için kuru ihlamur veya ceviz kütük blok seti (4 adet)",
         "is_mandatory": true,
-        "approx_cost": 600,
+        "approx_cost": 800,
         "note": "Ihlamur yumuşak yapısıyla yeni başlayanlar için en bağışlayıcı ağaçtır."
       },
       {
         "item": "Başlangıç 3'lü HSS torna iskarpela seti",
         "is_mandatory": false,
-        "approx_cost": 2200,
+        "approx_cost": 2750,
         "note": "Atölye dışına çıkıp kendi mini tornanı kurduğunda gereken temel bıçaklar."
       }
     ],
@@ -37156,14 +37156,14 @@ export const HOBBIES = [
       "creativity": 0.85,
       "physical_movement": 0.3,
       "discovery_curation": 0.4,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.75,
       "social_connection": 0.3
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 580,
-      "monthly_recurring_min": 220,
+      "initial_setup_min": 1100,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -37183,25 +37183,25 @@ export const HOBBIES = [
       {
         "item": "Ekstra sert taş alçısı (Alfa alçı / Heykel alçısı, 2 kg)",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 250,
         "note": "Normal kartonpiyer alçısına göre çok daha pürüzsüz ve kırılmaya dayanıklıdır."
       },
       {
         "item": "Oval veya altıgen takı tepsisi silikon kalıbı",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Esnek kalıp sayesinde objeyi çatlatmadan kolayca çıkarırsın."
       },
       {
         "item": "Dijital mutfak terazisi (veya ölçü kabı) ve karıştırma kapları",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 450,
         "note": "Su-toz oranını tutturmak için eski yoğurt kapları da iş görür."
       },
       {
         "item": "Su bazlı mat koruyucu vernik veya akrilik pigment",
         "is_mandatory": true,
-        "approx_cost": 80,
+        "approx_cost": 100,
         "note": "Objeyi leke tutmaz hale getirir ve pastel tonlar verir."
       }
     ],
@@ -37344,14 +37344,14 @@ export const HOBBIES = [
       "creativity": 0.85,
       "physical_movement": 0.25,
       "discovery_curation": 0.4,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.6,
       "social_connection": 0.35
     },
     "budget": {
-      "tier": "high",
-      "initial_setup_min": 3100,
-      "monthly_recurring_min": 550,
+      "tier": "medium",
+      "initial_setup_min": 4050,
+      "monthly_recurring_min": 650,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -37371,25 +37371,25 @@ export const HOBBIES = [
       {
         "item": "Cam boncuk (lampwork) başlangıç atölyesi veya tezgah kirası",
         "is_mandatory": true,
-        "approx_cost": 1800,
+        "approx_cost": 2250,
         "note": "Yüksek ısı ve gaz güvenliği nedeniyle ilk denemeyi cam atölyesinde yapmak en güvenli adımdır."
       },
       {
         "item": "Didimium (sodyum alev filtreli) cam işleme gözlüğü",
         "is_mandatory": true,
-        "approx_cost": 850,
+        "approx_cost": 1150,
         "note": "Alevin parlak sarı ışığını süzerek camın gerçek rengini ve formunu görmeni sağlar."
       },
       {
         "item": "Başlangıç renkli Murano / Effetre cam çubuk seti (104 COE)",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Farklı renklerin çatlamadan kaynaşması için aynı genleşme katsayısında (104 COE) olmalıdır."
       },
       {
         "item": "Çelik mandreller ve boncuk ayırıcı (bead release) solüsyon",
         "is_mandatory": false,
-        "approx_cost": 420,
+        "approx_cost": 600,
         "note": "Kendi mini şaloma düzenini kurduğunda gerekecek temel sarf malzemesi."
       }
     ],
@@ -37532,14 +37532,14 @@ export const HOBBIES = [
       "creativity": 0.9,
       "physical_movement": 0.3,
       "discovery_curation": 0.45,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.6,
       "social_connection": 0.25
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1650,
-      "monthly_recurring_min": 450,
+      "initial_setup_min": 2300,
+      "monthly_recurring_min": 600,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -37559,25 +37559,25 @@ export const HOBBIES = [
       {
         "item": "Kuyumcu kıl testeresi kolu ve 2/0 numara testere ağzı paketi",
         "is_mandatory": true,
-        "approx_cost": 420,
+        "approx_cost": 600,
         "note": "Metal kesiminin temel aracıdır; yedek bıçakları bol tut."
       },
       {
         "item": "Masa mengenesine takılan ahşap takoz (malikane) ve eğe seti",
         "is_mandatory": true,
-        "approx_cost": 530,
+        "approx_cost": 700,
         "note": "Kesim sırasında metali destekler ve keskin kenarları düzeltir."
       },
       {
         "item": "Pirinç ve bakır deneme levha/tel seti (0.8 mm)",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Gümüşe geçmeden önce ekonomik metalle kesim ve form pratiği yapmak için."
       },
       {
         "item": "Yuvarlak uçlu kargaburun pense, zımpara çıtaları ve parlatma bezi",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Halka kıvırma ve son parlaklığı verme için yeterli başlangıç seti."
       }
     ],
@@ -37720,14 +37720,14 @@ export const HOBBIES = [
       "creativity": 0.9,
       "physical_movement": 0.2,
       "discovery_curation": 0.5,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.7,
       "social_connection": 0.2
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 2150,
-      "monthly_recurring_min": 400,
+      "initial_setup_min": 2950,
+      "monthly_recurring_min": 500,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -37747,25 +37747,25 @@ export const HOBBIES = [
       {
         "item": "Kurşunsuz soğuk/sıcak mine tozları başlangıç seti (5 renk x 25 g)",
         "is_mandatory": true,
-        "approx_cost": 850,
+        "approx_cost": 1150,
         "note": "Opak ve şeffaf cam tozları uzun süre çok sayıda küçük parça çıkarır."
       },
       {
         "item": "Hazır kesilmiş 0.8-1 mm bakır boş plakalar (10 adet) ve elek",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Bakır mine tutuşu en güçlü ve ekonomik metaldir."
       },
       {
         "item": "Alttan ısıtma sacı (trivet), pürmüz veya atölye mine fırını erişimi",
         "is_mandatory": true,
-        "approx_cost": 850,
+        "approx_cost": 1150,
         "note": "Küçük bakır plakaları şaloma ile alttan eşit ısıtarak da eritebilirsin."
       },
       {
         "item": "Alundum taş ve bakır temizleme çözeltisi (limon tuzu)",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Pişme sonrası açıkta kalan oksitli bakır kenarları parlatmak için."
       }
     ],
@@ -37908,14 +37908,14 @@ export const HOBBIES = [
       "creativity": 0.8,
       "physical_movement": 0.2,
       "discovery_curation": 0.45,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.9,
       "social_connection": 0.2
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 560,
-      "monthly_recurring_min": 180,
+      "initial_setup_min": 850,
+      "monthly_recurring_min": 250,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -37935,25 +37935,25 @@ export const HOBBIES = [
       {
         "item": "İki bileşenli hızlı şeffaf epoksi yapıştırıcı (25 ml)",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Modern dekoratif kintsugi tekniğinde sağlam ve temiz yapıştırma sağlar."
       },
       {
         "item": "Altın mika tozu (metalik pigment, 10 g)",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Epoksiye karıştırıldığında parlak altın damar görünümü verir."
       },
       {
         "item": "İnce uçlu detay fırçası, karıştırma çubuğu ve maskeleme bandı",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Parçalar kururken kaymaması için sabitleme ve rötuşlarda kullanılır."
       },
       {
         "item": "Koruyucu nitril eldiven ve küçük maket bıçağı",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Epoksi teması için eldiven, taşan fazlalıkları almak için bıçak."
       }
     ],
@@ -38096,14 +38096,14 @@ export const HOBBIES = [
       "creativity": 0.9,
       "physical_movement": 0.25,
       "discovery_curation": 0.65,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.95,
       "social_connection": 0.2
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 650,
-      "monthly_recurring_min": 250,
+      "initial_setup_min": 950,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -38123,25 +38123,25 @@ export const HOBBIES = [
       {
         "item": "Ağır pirinç/çelik iğneli çiçek tutucu (Kenzan, 5-6 cm)",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Dalları sünger kullanmadan istediğin açıda ayakta tutan temel parça."
       },
       {
         "item": "Yayvan ve sığ seramik tabak (Suiban) veya kase",
         "is_mandatory": true,
-        "approx_cost": 210,
+        "approx_cost": 300,
         "note": "Su yüzeyinin de tasarımın bir parçası olarak görünmesini sağlar."
       },
       {
         "item": "Keskin bahçe/çiçek makası",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Bitki saplarını ezmeden verev keserek su emilimini artırmak için."
       },
       {
         "item": "Kenzan iğne düzeltici ve temizleme tarağı",
         "is_mandatory": false,
-        "approx_cost": 110,
+        "approx_cost": 150,
         "note": "Eğilen iğneleri düzeltmek ve bitki artıklarını temizlemek için."
       }
     ],
@@ -38290,8 +38290,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 420,
-      "monthly_recurring_min": 100,
+      "initial_setup_min": 600,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -38311,25 +38311,25 @@ export const HOBBIES = [
       {
         "item": "5 metre şerit metre ve milimetrik/kareli tasarım defteri",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Mobilya yerleşimini kağıt üzerinde 1:50 ölçekle denemek için."
       },
       {
         "item": "Yapı marketten ücretsiz/düşük maliyetli boya renk kartelası ve doku örnekleri",
         "is_mandatory": true,
-        "approx_cost": 80,
+        "approx_cost": 100,
         "note": "Gün ışığında renklerin gerçek tonunu görmek için olmazsa olmazdır."
       },
       {
         "item": "Mantar pano veya A3 fon kartonu (Fiziksel Moodboard için)",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Kumaş parçaları, dergi kesikleri ve ahşap tonlarını yan yana test etmek için."
       },
       {
         "item": "3 adet sıcak beyaz (2700K) düşük wattlı ampul",
         "is_mandatory": false,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Tek başına aydınlatma sıcaklığını değiştirmenin etkisini görmek için."
       }
     ],
@@ -38472,14 +38472,14 @@ export const HOBBIES = [
       "creativity": 0.85,
       "physical_movement": 0.3,
       "discovery_curation": 0.75,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.85,
       "social_connection": 0.35
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 490,
-      "monthly_recurring_min": 180,
+      "initial_setup_min": 700,
+      "monthly_recurring_min": 250,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -38499,25 +38499,25 @@ export const HOBBIES = [
       {
         "item": "Ahşap, hasır veya metal çelenk kasnağı (25-30 cm)",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Asimetrik yarım çelenk tasarımları için ince metal halka çok şık durur."
       },
       {
         "item": "İnce yeşil veya altın çiçekçi bağlama teli ve yan keski",
         "is_mandatory": true,
-        "approx_cost": 110,
+        "approx_cost": 150,
         "note": "Sıcak silikona göre çok daha doğal görünür ve dalları kırmadan sabitler."
       },
       {
         "item": "Kurutulmuş okaliptüs, başak ve cipso/lavanta demetleri",
         "is_mandatory": true,
-        "approx_cost": 240,
+        "approx_cost": 350,
         "note": "İnternetten veya çiçekçi mezatından alınan 2-3 demet başlangıç için yeterlidir."
       },
       {
         "item": "Doğal keten kurdele ve saç spreyi (dökülmeyi azaltmak için)",
         "is_mandatory": false,
-        "approx_cost": 130,
+        "approx_cost": 200,
         "note": "Çelengin asma noktası ve son koruyucu sprey katı için."
       }
     ],
@@ -38660,14 +38660,14 @@ export const HOBBIES = [
       "creativity": 0.85,
       "physical_movement": 0.3,
       "discovery_curation": 0.5,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.7,
       "social_connection": 0.2
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 680,
-      "monthly_recurring_min": 250,
+      "initial_setup_min": 950,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -38687,25 +38687,25 @@ export const HOBBIES = [
       {
         "item": "20-25 cm silindir abajur teli takımı (üst ve alt halka)",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "E27 veya E14 duy yuvalı hazır metal çember seti."
       },
       {
         "item": "Tek tarafı yapışkanlı PVC abajur folyosu (30x75 cm)",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Kumaşı gergin ve ısıya dayanıklı silindir formda tutan profesyonel iç astar."
       },
       {
         "item": "İnce pamuklu veya keten kumaş (50x90 cm) ve çift taraflı ince bant",
         "is_mandatory": true,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Çok kalın kumaşlar ışığı keser; ışık geçiren doğal dokular en iyi sonucu verir."
       },
       {
         "item": "Rulo kıvırma spatulası (veya eski plastik kart)",
         "is_mandatory": false,
-        "approx_cost": 80,
+        "approx_cost": 100,
         "note": "Kumaş payını metal halkanın altına temizce kıvırmak için."
       }
     ],
@@ -38848,14 +38848,14 @@ export const HOBBIES = [
       "creativity": 0.9,
       "physical_movement": 0.4,
       "discovery_curation": 0.45,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.75,
       "social_connection": 0.2
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 460,
-      "monthly_recurring_min": 150,
+      "initial_setup_min": 650,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -38875,25 +38875,25 @@ export const HOBBIES = [
       {
         "item": "Hassas yüzey maskeleme bandı (2 rulo: 18 mm ve 25 mm)",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Klasik kağıt bant yerine mor/mavi düşük yapışkanlı bantlar boya sızdırmaz."
       },
       {
         "item": "3 adet mat akrilik boya (100 ml, birbiriyle uyumlu tonlar)",
         "is_mandatory": true,
-        "approx_cost": 210,
+        "approx_cost": 300,
         "note": "Ahşap, tuval, saksı veya küçük duvar panellerinde kullanıma uygundur."
       },
       {
         "item": "Küçük sünger rulo veya düz kesik fırça seti",
         "is_mandatory": true,
-        "approx_cost": 110,
+        "approx_cost": 150,
         "note": "Bant kenarlarına boya kaçırmamak için az boyalı rulolar idealdir."
       },
       {
         "item": "Lazer su terazisi veya uzun cetvel ve pergel",
         "is_mandatory": false,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Kemer ve büyük daire/açı çizimlerinde kusursuz simetri için."
       }
     ],
@@ -39036,14 +39036,14 @@ export const HOBBIES = [
       "creativity": 0.95,
       "physical_movement": 0.2,
       "discovery_curation": 0.65,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.85,
       "social_connection": 0.3
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 590,
-      "monthly_recurring_min": 180,
+      "initial_setup_min": 900,
+      "monthly_recurring_min": 250,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -39063,25 +39063,25 @@ export const HOBBIES = [
       {
         "item": "20x20 cm derin ahşap çerçeve (en az 3-4 cm iç derinlik)",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "Katmanların arasına mesafe koymak ve ışığı gizlemek için derin çerçeve şarttır."
       },
       {
         "item": "160-220 gr kalın resim/fon kağıdı paketi (beyaz ve pastel tonlar)",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "İnce kağıtlar ışığı fazla geçirip eğrilir; kalın kağıt formunu korur."
       },
       {
         "item": "Maket bıçağı/bistüri, kesim matı ve çift taraflı kalın köpük bant",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Köpük bant katmanlar arasında gölge boşluğu oluşturur."
       },
       {
         "item": "Pilli mini peri LED ışık şeridi (sıcak sarı, 1-2 m)",
         "is_mandatory": true,
-        "approx_cost": 60,
+        "approx_cost": 100,
         "note": "En arka katmana yerleştirildiğinde derinlik etkisini iki katına çıkarır."
       }
     ],
@@ -39230,8 +39230,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 680,
-      "monthly_recurring_min": 0,
+      "initial_setup_min": 1000,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -39251,25 +39251,25 @@ export const HOBBIES = [
       {
         "item": "XPS köpük plaka veya kalın mukavva taban",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "İlk sahne için 15x15 cm bir parça yeterli olur."
       },
       {
         "item": "Maket bıçağı ve metal cetvel",
         "is_mandatory": true,
-        "approx_cost": 240,
+        "approx_cost": 350,
         "note": "Temiz ve düz kesimler için kilidi sağlam bir bıçak seç."
       },
       {
         "item": "Beyaz tutkal ve temel akrilik boya seti",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Toprak, taş ve yosun tonları başlangıçta tüm dokuları çözer."
       },
       {
         "item": "Statik çim tozu ve kuru dal parçaları",
         "is_mandatory": false,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Doğadan topladığın kuru dallar ve çay posası ücretsiz alternatif sunar."
       }
     ],
@@ -39417,7 +39417,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 5050,
+      "initial_setup_min": 6000,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -39438,19 +39438,19 @@ export const HOBBIES = [
       {
         "item": "HO veya N ölçek başlangıç ray ve lokomotif seti",
         "is_mandatory": true,
-        "approx_cost": 4800,
+        "approx_cost": 5650,
         "note": "İlk adım için küçük bir oval hat ve güç adaptörü içeren giriş seti yeterlidir."
       },
       {
         "item": "Ray temizleme silgisi ve ince uçlu tornavida",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Temassızlık kesintilerini hızla gidermek için gerekir."
       },
       {
         "item": "Mantar şerit veya ince kontrplak taban",
         "is_mandatory": false,
-        "approx_cost": 420,
+        "approx_cost": 600,
         "note": "Ray sesini azaltır ve hattı masadan kolayca kaldırmanı sağlar."
       }
     ],
@@ -39598,8 +39598,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1780,
-      "monthly_recurring_min": 0,
+      "initial_setup_min": 2300,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -39619,25 +39619,25 @@ export const HOBBIES = [
       {
         "item": "Başlangıç seviyesi lazer kesim ahşap tekne kiti",
         "is_mandatory": true,
-        "approx_cost": 1350,
+        "approx_cost": 1700,
         "note": "İlk model olarak tek direkli küçük bir balıkçı teknesi veya taka seç."
       },
       {
         "item": "İnce uçlu cımbız ve küçük mandallar",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Kaplama çıtalarını tutkal kururken sabit tutmak için şarttır."
       },
       {
         "item": "Hızlı ahşap tutkalı ve 180-320 kum zımpara",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Birleşimleri sağlamlaştırıp gövdeyi pürüzsüzleştirir."
       },
       {
         "item": "Küçük ahşap tezgâh mengenesi",
         "is_mandatory": false,
-        "approx_cost": 340,
+        "approx_cost": 500,
         "note": "İki elin serbest kalmasını sağlayarak omurga dizilimini kolaylaştırır."
       }
     ],
@@ -39785,7 +39785,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1320,
+      "initial_setup_min": 1800,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -39806,25 +39806,25 @@ export const HOBBIES = [
       {
         "item": "1/72 veya 1/48 ölçek başlangıç plastik maket kiti",
         "is_mandatory": true,
-        "approx_cost": 750,
+        "approx_cost": 1000,
         "note": "İlk model için az parçalı klasik bir pervaneli uçak veya sivil araç seç."
       },
       {
         "item": "Yan keski (sprue cutter) ve maket bıçağı",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Parçaları bükmeden temiz kesmek kırılmaları önler."
       },
       {
         "item": "İğne uçlu veya ekstra ince plastik maket yapıştırıcısı",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Plastiği eriterek kaynattığı için çok az sürmek yeter."
       },
       {
         "item": "Su bazlı model boyası ve ince fırça seti",
         "is_mandatory": false,
-        "approx_cost": 480,
+        "approx_cost": 700,
         "note": "Su bazlı akrilik boyalar kokusuzdur ve fırçayı suyla temizlemeni sağlar."
       }
     ],
@@ -39972,8 +39972,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 660,
-      "monthly_recurring_min": 0,
+      "initial_setup_min": 900,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -39993,19 +39993,19 @@ export const HOBBIES = [
       {
         "item": "Balsa ahşap çıta ve mukavva paketi",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "Maket bıçağıyla bile kolayca kesildiği için testere gerektirmez."
       },
       {
         "item": "Hızlı kuruyan beyaz hobi tutkalı",
         "is_mandatory": true,
-        "approx_cost": 110,
+        "approx_cost": 150,
         "note": "Kağıt, ahşap ve kumaşı iz bırakmadan tutar."
       },
       {
         "item": "Maket bıçağı, kesim matı ve metal cetvel",
         "is_mandatory": true,
-        "approx_cost": 290,
+        "approx_cost": 400,
         "note": "1/12 ölçekte düzgün mobilya köşeleri için hassas kesim sağlar."
       },
       {
@@ -40159,8 +40159,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 350,
-      "monthly_recurring_min": 0,
+      "initial_setup_min": 500,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -40180,19 +40180,19 @@ export const HOBBIES = [
       {
         "item": "Kalın oluklu mukavva ve 4 mm ahşap çöp şişler",
         "is_mandatory": true,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "İlk kam ve mil mekanizmaları için karton ve bambu çubuk yeterlidir."
       },
       {
         "item": "Maket bıçağı, delici biz ve hızlı hobi tutkalı",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "Düzgün aks delikleri açmak sürtünmeyi azaltır."
       },
       {
         "item": "Hazır lazer kesim ahşap otomat kiti",
         "is_mandatory": false,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Kendi tasarımına geçmeden önce dişli ve kam mantığını görmek istersen alabilirsin."
       }
     ],
@@ -40340,8 +40340,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 180,
-      "monthly_recurring_min": 0,
+      "initial_setup_min": 250,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -40361,19 +40361,19 @@ export const HOBBIES = [
       {
         "item": "Standart cam bilye paketi (20'li)",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Aynı ağırlık ve çapta bilyeler testlerin tutarlı olmasını sağlar."
       },
       {
         "item": "Kalın karton, kağıt bant ve rulo borular",
         "is_mandatory": true,
-        "approx_cost": 80,
+        "approx_cost": 100,
         "note": "Kağıt bant iz bırakmadığı için duvar ve kapı yanlarında da güvenle kullanılır."
       },
       {
         "item": "Ahşap veya modüler bilye parkuru seti",
         "is_mandatory": false,
-        "approx_cost": 850,
+        "approx_cost": 1150,
         "note": "Kendi karton parkurunu kurduktan sonra kalıcı parça istersen düşünebilirsin."
       }
     ],
@@ -40522,7 +40522,7 @@ export const HOBBIES = [
     "budget": {
       "tier": "free",
       "initial_setup_min": 0,
-      "monthly_recurring_min": 0,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -40554,7 +40554,7 @@ export const HOBBIES = [
       {
         "item": "Ahşap domino veya denge bloğu seti",
         "is_mandatory": false,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "İleride daha uzun hatlar kurmak istersen kitapların yerine geçebilir."
       }
     ],
@@ -40702,7 +40702,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1350,
+      "initial_setup_min": 1700,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -40723,19 +40723,19 @@ export const HOBBIES = [
       {
         "item": "LEGO Classic orta boy yaratıcı yapım kutusu",
         "is_mandatory": true,
-        "approx_cost": 1350,
+        "approx_cost": 1700,
         "note": "Temel tuğlalar, pencereler ve tekerleklerle ilk özgün modelleri kurmaya yeter."
       },
       {
         "item": "Parça ayırıcı (brick separator)",
         "is_mandatory": false,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "İnce plakaları tırnağını zorlamadan ayırmak için çok kullanışlıdır."
       },
       {
         "item": "Bölmeli şeffaf parça düzenleme kutusu",
         "is_mandatory": false,
-        "approx_cost": 240,
+        "approx_cost": 350,
         "note": "Küçük parçaları türe göre ayırmak tasarım hızını ikiye katlar."
       }
     ],
@@ -40883,8 +40883,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 340,
-      "monthly_recurring_min": 0,
+      "initial_setup_min": 550,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -40904,25 +40904,25 @@ export const HOBBIES = [
       {
         "item": "Hafif ahşap çıta veya bambu çubuklar",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Eşit ağırlık ve esneklik için düğümsüz düz çıta seç."
       },
       {
         "item": "Sağlam naylon veya yırtılmaz kâğıt yelken",
         "is_mandatory": true,
-        "approx_cost": 60,
+        "approx_cost": 100,
         "note": "Büyük boy kalın çöp poşeti de hafif ve suya dayanıklı başlangıç yelkeni olur."
       },
       {
         "item": "Makara sarılı sağlam uçurtma ipi (50–100 m)",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 250,
         "note": "Ellerini kesmemesi için biraz kalın örgü ip ve tutma makarası tercih et."
       },
       {
         "item": "Kuyruk için hafif kurdele veya kumaş şerit",
         "is_mandatory": false,
-        "approx_cost": 50,
+        "approx_cost": 100,
         "note": "Eski bir tişörtü veya naylon poşeti şeritler hâlinde keserek hazırlayabilirsin."
       }
     ],
@@ -41070,7 +41070,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 720,
+      "initial_setup_min": 1000,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -41091,19 +41091,19 @@ export const HOBBIES = [
       {
         "item": "Balsa ahşap serbest uçuş planör kiti",
         "is_mandatory": true,
-        "approx_cost": 550,
+        "approx_cost": 750,
         "note": "Başlangıçta motor ve radyo kontrolsüz basit elden atış (chuck glider) kiti seç."
       },
       {
         "item": "Hızlı balsa tutkalı ve ince zımpara takozu",
         "is_mandatory": true,
-        "approx_cost": 170,
+        "approx_cost": 250,
         "note": "Kanat hücum kenarını yuvarlamak süzülme mesafesini belirgin artırır."
       },
       {
         "item": "Burun ayarı için oyun hamuru",
         "is_mandatory": false,
-        "approx_cost": 40,
+        "approx_cost": 50,
         "note": "Ağırlık merkezini kolayca öne ya da arkaya kaydırmak için kullanılır."
       }
     ],
@@ -41250,9 +41250,9 @@ export const HOBBIES = [
       "social_connection": 0.6
     },
     "budget": {
-      "tier": "high",
-      "initial_setup_min": 3850,
-      "monthly_recurring_min": 150,
+      "tier": "medium",
+      "initial_setup_min": 4600,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -41272,19 +41272,19 @@ export const HOBBIES = [
       {
         "item": "1/16 veya 1/14 ölçek hobi RC araç (pil ve kumanda dahil)",
         "is_mandatory": true,
-        "approx_cost": 3600,
+        "approx_cost": 4250,
         "note": "Yedek parçası kolay bulunan oransal gaz ve direksiyonlu bir giriş modeli seç."
       },
       {
         "item": "İnce allen anahtar ve yıldız tornavida seti",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Sürüş sonrası gevşeyen vidaları sıkmak için gereklidir."
       },
       {
         "item": "Yedek batarya ve yanmaz LiPo şarj torbası",
         "is_mandatory": false,
-        "approx_cost": 750,
+        "approx_cost": 1000,
         "note": "Sürüş süresini iki katına çıkarır ve şarj güvenliği sağlar."
       }
     ],
@@ -41432,7 +41432,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 400,
+      "initial_setup_min": 600,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -41453,25 +41453,25 @@ export const HOBBIES = [
       {
         "item": "Kalın karton rulo, ince mukavva ve balsa kanatçık şeridi",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Ölçekli gövde ve kanatçık geometrisi kurmak için kullanılır."
       },
       {
         "item": "Maket bıçağı, metal cetvel, iletki ve yapıştırıcı",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Kanatçıkların 120 derece simetriyle takılmasını sağlar."
       },
       {
         "item": "Hafif poşet ve pamuk ip (kurtarma paraşütü testi için)",
         "is_mandatory": true,
-        "approx_cost": 60,
+        "approx_cost": 100,
         "note": "İniş hızı ve paraşüt açılma simülasyonu için idealdir."
       },
       {
         "item": "Gram hassasiyetli dijital mutfak terazisi",
         "is_mandatory": false,
-        "approx_cost": 280,
+        "approx_cost": 450,
         "note": "Ağırlık merkezi (CG) ve basınç merkezi (CP) hesabını hassaslaştırır."
       }
     ],
@@ -41618,9 +41618,9 @@ export const HOBBIES = [
       "social_connection": 0.25
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 950,
-      "monthly_recurring_min": 100,
+      "tier": "low",
+      "initial_setup_min": 1350,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -41640,25 +41640,25 @@ export const HOBBIES = [
       {
         "item": "4-5-6 mm allen anahtar takımı ve yama seti",
         "is_mandatory": true,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Bisikletteki civataların neredeyse tamamını bu üç ölçü söker."
       },
       {
         "item": "Bisiklet zincir yağı ve yağ sökücü sprey",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Motor yağı veya WD-40 yerine gerçek bisiklet zincir yağı kullan."
       },
       {
         "item": "Plastik lastik levyesi ve basınç göstergeli pompa",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "İç lastik yamarken janta zarar vermemek için plastik levye şarttır."
       },
       {
         "item": "Zincir aşınma ölçer ve tamir sehpası",
         "is_mandatory": false,
-        "approx_cost": 1200,
+        "approx_cost": 1600,
         "note": "Başlangıçta bisikleti sele ve gidon üstüne ters çevirerek veya asarak da çalışabilirsin."
       }
     ],
@@ -41805,8 +41805,8 @@ export const HOBBIES = [
       "social_connection": 0.7
     },
     "budget": {
-      "tier": "high",
-      "initial_setup_min": 4050,
+      "tier": "medium",
+      "initial_setup_min": 4600,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -41827,19 +41827,19 @@ export const HOBBIES = [
       {
         "item": "Başlangıç seviyesi klasik veya akustik gitar",
         "is_mandatory": true,
-        "approx_cost": 3800,
+        "approx_cost": 4250,
         "note": "Sapı eğri olmayan ve telleri klavyeye çok uzak olmayan rahat bir model seç."
       },
       {
         "item": "Klipsli dijital akort cihazı ve pena seti",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Her çalışmaya akortla başlamak kulağını ve parmak hafızanı doğru geliştirir."
       },
       {
         "item": "Yedek tel takımı ve kapo",
         "is_mandatory": false,
-        "approx_cost": 450,
+        "approx_cost": 600,
         "note": "Tel koptuğunda pratiğinin yarıda kalmamasını sağlar."
       }
     ],
@@ -41987,7 +41987,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 5550,
+      "initial_setup_min": 6350,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -42008,19 +42008,19 @@ export const HOBBIES = [
       {
         "item": "61 Tuşlu Dokunma Hassasiyetli Başlangıç Klavyesi",
         "is_mandatory": true,
-        "approx_cost": 4800,
+        "approx_cost": 5400,
         "note": "Akustik piyano almadan önce tuş hassasiyetini ve kulaklık çıkışını sunan ekonomik başlangıç."
       },
       {
         "item": "X-Tipi Ayarlanabilir Klavye Sehpası",
         "is_mandatory": true,
-        "approx_cost": 750,
+        "approx_cost": 950,
         "note": "Dirsek ve bileklerin yere paralel durması için doğru yüksekliği ayarlar."
       },
       {
         "item": "Sustain (Uzatma) Pedalı",
         "is_mandatory": false,
-        "approx_cost": 450,
+        "approx_cost": 600,
         "note": "Akor geçişlerini birbirine bağlamak için ilerleyen haftalarda eklenebilir."
       }
     ],
@@ -42168,9 +42168,9 @@ export const HOBBIES = [
       "social_connection": 0.55
     },
     "budget": {
-      "tier": "high",
-      "initial_setup_min": 3690,
-      "monthly_recurring_min": 100,
+      "tier": "medium",
+      "initial_setup_min": 4200,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -42190,19 +42190,19 @@ export const HOBBIES = [
       {
         "item": "Kısa Sap Öğrenci Bağlaması (Maun veya Ardıç Tekne)",
         "is_mandatory": true,
-        "approx_cost": 3600,
+        "approx_cost": 4050,
         "note": "Yeni başlayanlar için kısa sap klavyesinde perdeler birbirine daha yakın ve kolaydır."
       },
       {
         "item": "Esnek Bağlama Tezenesi (5'li Paket)",
         "is_mandatory": true,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Orta-yumuşak esneklik tellerin üzerinde takılmadan kaymasını sağlar."
       },
       {
         "item": "Klipsli Akort Cihazı ve Kılıf",
         "is_mandatory": false,
-        "approx_cost": 450,
+        "approx_cost": 600,
         "note": "Telefon uygulaması yerine gürültülü ortamlarda daha hassas akort imkânı verir."
       }
     ],
@@ -42351,8 +42351,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 4800,
-      "monthly_recurring_min": 150,
+      "initial_setup_min": 5500,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -42372,25 +42372,25 @@ export const HOBBIES = [
       {
         "item": "4/4 Öğrenci Kemanı (Arşe ve Sert Kutu Dahil)",
         "is_mandatory": true,
-        "approx_cost": 4200,
+        "approx_cost": 4700,
         "note": "Yetişkinler için standart 4/4 boy keman tercih edilmelidir."
       },
       {
         "item": "Doğal Keman Reçinesi",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Arşe kıllarının teli kavraması ve ses üretmesi için gereklidir."
       },
       {
         "item": "Ayarlanabilir Keman Yastığı (Shoulder Rest)",
         "is_mandatory": true,
-        "approx_cost": 420,
+        "approx_cost": 550,
         "note": "Omuz boşluğunu doldurarak boyun tutulmasını önler."
       },
       {
         "item": "Kauçuk Çalışma Susturucusu",
         "is_mandatory": false,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Apartman ortamında ses şiddetini azaltmak için köprüye takılır."
       }
     ],
@@ -42539,8 +42539,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 15750,
-      "monthly_recurring_min": 200,
+      "initial_setup_min": 16650,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -42560,19 +42560,19 @@ export const HOBBIES = [
       {
         "item": "4/4 Başlangıç Çello Seti (Arşe, Reçine ve Soft Case Dahil)",
         "is_mandatory": true,
-        "approx_cost": 15500,
+        "approx_cost": 16300,
         "note": "Satın almadan önce müzik atölyelerinden aylık kiralama seçeneğini de değerlendirebilirsin."
       },
       {
         "item": "Kaydırmaz Çello Piki (Rock Stop)",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Metal pikin parke veya fayans üzerinde kaymasını önler."
       },
       {
         "item": "Katlanabilir Nota Standı ve Çello Sehpası",
         "is_mandatory": false,
-        "approx_cost": 850,
+        "approx_cost": 1100,
         "note": "Çelloyu kutusuna koymadan evde dik durdurmak için çok pratiktir."
       }
     ],
@@ -42721,8 +42721,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 6320,
-      "monthly_recurring_min": 150,
+      "initial_setup_min": 6650,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -42742,19 +42742,19 @@ export const HOBBIES = [
       {
         "item": "Maun veya Ceviz Başlangıç Udu",
         "is_mandatory": true,
-        "approx_cost": 6200,
+        "approx_cost": 6500,
         "note": "Türk udu akorduna uygun, dengeli klavye yüksekliğine sahip öğrenci modeli."
       },
       {
         "item": "Esnek Ud Mızrabı (3'lü Set)",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 150,
         "note": "Gitar penası yerine ud için tasarlanmış uzun, ince ve esnek mızrap gerekir."
       },
       {
         "item": "Yumuşak Taşıma Çantası (Gigbag)",
         "is_mandatory": false,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Ud teknesinin darbe ve nem değişiminden korunması için taşınırken gereklidir."
       }
     ],
@@ -42903,8 +42903,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 19800,
-      "monthly_recurring_min": 200,
+      "initial_setup_min": 20900,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -42924,19 +42924,19 @@ export const HOBBIES = [
       {
         "item": "Mandallı Başlangıç Kanunu (24-26 Ses)",
         "is_mandatory": true,
-        "approx_cost": 19500,
+        "approx_cost": 20500,
         "note": "Türk müziğindeki koma aralıklarını basabilmek için mandal sistemi şarttır."
       },
       {
         "item": "Kanun Mızrap ve Yüksük (Yüzük) Seti",
         "is_mandatory": true,
-        "approx_cost": 300,
+        "approx_cost": 400,
         "note": "Her iki işaret parmağına uygun sıkılıkta yüksük takılır."
       },
       {
         "item": "Akort Anahtarı ve Yedek Tel Paketi",
         "is_mandatory": false,
-        "approx_cost": 700,
+        "approx_cost": 900,
         "note": "Kopabilecek ince tiz teller için yedek bulundurmak kesintiyi önler."
       }
     ],
@@ -43085,7 +43085,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 2000,
+      "initial_setup_min": 2400,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -43106,19 +43106,19 @@ export const HOBBIES = [
       {
         "item": "Kız Ney (Başpare Dahil)",
         "is_mandatory": true,
-        "approx_cost": 1850,
+        "approx_cost": 2200,
         "note": "Yetişkinler için parmak açıklığı ve nefes dengesi en ideal boydur."
       },
       {
         "item": "Doğal Badem veya Fındık Yağı (100 ml)",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Kamış gövdenin kuruyup çatlamasını önlemek için bakımında kullanılır."
       },
       {
         "item": "Bez Ney Kılıfı ve Temizleme Harbisi",
         "is_mandatory": false,
-        "approx_cost": 300,
+        "approx_cost": 400,
         "note": "Üfleme sonrası içeride oluşan nemi silmek için kullanışlıdır."
       }
     ],
@@ -43267,7 +43267,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 7580,
+      "initial_setup_min": 8000,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -43288,19 +43288,19 @@ export const HOBBIES = [
       {
         "item": "Kapalı Perde (Closed-Hole) Öğrenci Yan Flütü",
         "is_mandatory": true,
-        "approx_cost": 7400,
+        "approx_cost": 7750,
         "note": "Kapalı perdeler ilk başlayanlarda parmakların hava kaçırmasını engeller."
       },
       {
         "item": "Temizleme Çubuğu ve Mikrofiber Bez",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Her çalışma sonrası boru içindeki nemi kurulayarak keçe ömrünü korur."
       },
       {
         "item": "Katlanabilir Yan Flüt Sehpası",
         "is_mandatory": false,
-        "approx_cost": 380,
+        "approx_cost": 500,
         "note": "Mola verirken flütü yuvarlanıp düşmeden dik tutar."
       }
     ],
@@ -43449,8 +43449,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 9050,
-      "monthly_recurring_min": 250,
+      "initial_setup_min": 9700,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -43470,25 +43470,25 @@ export const HOBBIES = [
       {
         "item": "Başlangıç Si Bemol (Bb) veya Sol (G) Klarnet",
         "is_mandatory": true,
-        "approx_cost": 8500,
+        "approx_cost": 8950,
         "note": "Klasik/caz için Bb, Türk müziği için Sol klarnet seçebilirsin."
       },
       {
         "item": "1.5 veya 2 Numara Klarnet Kamışı (3'lü Paket)",
         "is_mandatory": true,
-        "approx_cost": 420,
+        "approx_cost": 550,
         "note": "Yumuşak numaralı kamış başlangıçta nefes direncini azaltır."
       },
       {
         "item": "Bek Koruyucu Dişlik Pedi",
         "is_mandatory": true,
-        "approx_cost": 130,
+        "approx_cost": 200,
         "note": "Üst dişlerin sert plastik bekte kaymasını ve aşınmayı önler."
       },
       {
         "item": "İç Gövde Temizleme Bezi (Swab)",
         "is_mandatory": false,
-        "approx_cost": 200,
+        "approx_cost": 250,
         "note": "Her çalışma sonrası içerde biriken nemi çekip mantarları korur."
       }
     ],
@@ -43637,8 +43637,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 19500,
-      "monthly_recurring_min": 300,
+      "initial_setup_min": 20750,
+      "monthly_recurring_min": 400,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -43658,25 +43658,25 @@ export const HOBBIES = [
       {
         "item": "Başlangıç Alto Saksafon Seti (Bek, Askı ve Kutu Dahil)",
         "is_mandatory": true,
-        "approx_cost": 18500,
+        "approx_cost": 19450,
         "note": "Alto saksafon hem ağırlık hem de nefes ihtiyacı açısından başlangıç için en dengelisidir."
       },
       {
         "item": "2 Numara Alto Saksafon Kamışı (5'li Paket)",
         "is_mandatory": true,
-        "approx_cost": 550,
+        "approx_cost": 700,
         "note": "Yedekli kamış bulundurmak yıpranan kamışı anında değiştirmeyi sağlar."
       },
       {
         "item": "Dolgulu Boyun Askısı",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 600,
         "note": "Enstrümanın ağırlığını boyuna eşit yayarak çalım konforu sağlar."
       },
       {
         "item": "Bek Dişliği ve Gövde Temizleme Bezi",
         "is_mandatory": false,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Beki korur ve gövde içi nemi alır."
       }
     ],
@@ -43825,7 +43825,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 710,
+      "initial_setup_min": 950,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -43846,19 +43846,19 @@ export const HOBBIES = [
       {
         "item": "10 Delikli Do (C) Majör Diyatonik Mızıka",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Başlangıç kaynaklarının neredeyse tamamı Do (C) majör mızıka için hazırlanır."
       },
       {
         "item": "Mikrofiber Temizlik Bezi",
         "is_mandatory": true,
-        "approx_cost": 60,
+        "approx_cost": 100,
         "note": "Çalım sonrası ağızlığı kurulayıp kutusuna koymak hijyen ve kamış ömrü için şart."
       },
       {
         "item": "Boyun Askısı (Mızıka Tutucu)",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 450,
         "note": "Gitarla birlikte eş zamanlı çalmak istediğinde kullanılır."
       }
     ],
@@ -44007,7 +44007,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1300,
+      "initial_setup_min": 1650,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -44028,19 +44028,19 @@ export const HOBBIES = [
       {
         "item": "12 İnç Çift Yüzeyli Davul Çalışma Pedi",
         "is_mandatory": true,
-        "approx_cost": 950,
+        "approx_cost": 1200,
         "note": "Apartman içinde sessizce gerçek trampet sekmesi hissiyle çalışmanı sağlar."
       },
       {
         "item": "5A Ahşap Baget Çifti",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 450,
         "note": "Orta ağırlık ve kalınlığıyla başlangıç için en dengeli standart ölçüdür."
       },
       {
         "item": "Çalışma Pedi Sehpası",
         "is_mandatory": false,
-        "approx_cost": 900,
+        "approx_cost": 1150,
         "note": "Pedi masa veya kucağa koymak yerine ayakta/taburede gerçek davul açısıyla çalışmak için."
       }
     ],
@@ -44189,7 +44189,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1500,
+      "initial_setup_min": 1800,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -44210,7 +44210,7 @@ export const HOBBIES = [
       {
         "item": "Alüminyum Döküm Film Derili Darbuka",
         "is_mandatory": true,
-        "approx_cost": 1450,
+        "approx_cost": 1750,
         "note": "Sentetik film deri nemden etkilenmez ve yeni başlayanlar için en net tek-düm sesini verir."
       },
       {
@@ -44222,7 +44222,7 @@ export const HOBBIES = [
       {
         "item": "Yumuşak Taşıma Çantası",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 450,
         "note": "Dışarı veya toplu çalışmalara götürürken deriyi çizilmekten korur."
       }
     ],
@@ -44371,7 +44371,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 720,
+      "initial_setup_min": 900,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -44392,19 +44392,19 @@ export const HOBBIES = [
       {
         "item": "17 Tuşlu Oyuk Ahşap Kalimba (Akort Çekici Dahil)",
         "is_mandatory": true,
-        "approx_cost": 680,
+        "approx_cost": 850,
         "note": "Ses delikli oyuk gövdeler daha tok yankı verir ve tremolo efekti yapmayı kolaylaştırır."
       },
       {
         "item": "Tuş Nota Etiketleri (Sayı ve Harf)",
         "is_mandatory": true,
-        "approx_cost": 40,
+        "approx_cost": 50,
         "note": "Genellikle kutudan çıkar; tuşları hızlı tanımayı sağlar."
       },
       {
         "item": "Silikon Başparmak Koruyucu",
         "is_mandatory": false,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Tırnakların çok kısaysa parmak ucunun acımasını engeller."
       }
     ],
@@ -44553,8 +44553,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 650,
-      "monthly_recurring_min": 1600,
+      "initial_setup_min": 850,
+      "monthly_recurring_min": 1750,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -44580,13 +44580,13 @@ export const HOBBIES = [
       {
         "item": "Doğaçlama Tiyatro Tanışma Atölyesi Katılımı",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Şehirdeki tiyatro topluluklarının tek günlük başlangıç atölyesi ortalama ücreti."
       },
       {
         "item": "Cep Boyu Gözlem Not Defteri",
         "is_mandatory": false,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Atölye dışında sokakta yakaladığın ilginç karakter özelliklerini not etmek için."
       }
     ],
@@ -44735,8 +44735,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 180,
-      "monthly_recurring_min": 0,
+      "initial_setup_min": 300,
+      "monthly_recurring_min": 350,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -44756,19 +44756,19 @@ export const HOBBIES = [
       {
         "item": "Siyah nota klasörü (telli veya poşet dosyalı)",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Provalarda ve sahnede notaları dağılmadan tutmak için."
       },
       {
         "item": "Kurşun kalem ve yumuşak silgi",
         "is_mandatory": true,
-        "approx_cost": 60,
+        "approx_cost": 100,
         "note": "Şefin söylediği nefes yerlerini ve vurgu işaretlerini notaya işlemek için."
       },
       {
         "item": "Özel koro katılım aidatı (opsiyonel)",
         "is_mandatory": false,
-        "approx_cost": 400,
+        "approx_cost": 550,
         "note": "Belediye ve kültür merkezi korolarının çoğu ücretsizdir; bağımsız korolarda aylık küçük bir salon payı olabilir."
       }
     ],
@@ -44917,8 +44917,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 220,
-      "monthly_recurring_min": 0,
+      "initial_setup_min": 350,
+      "monthly_recurring_min": 450,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -44938,13 +44938,13 @@ export const HOBBIES = [
       {
         "item": "Kısa oyun metni veya monolog çıktısı",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Replikleri elinde rahat tutmak ve üzerine sahne yönü notları yazmak için."
       },
       {
         "item": "Fosforlu kalem ve kurşun kalem",
         "is_mandatory": true,
-        "approx_cost": 70,
+        "approx_cost": 100,
         "note": "Kendi karakterinin cümlelerini ve duraklama noktalarını işaretlemek için."
       },
       {
@@ -45099,8 +45099,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 180,
-      "monthly_recurring_min": 200,
+      "initial_setup_min": 250,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -45120,19 +45120,19 @@ export const HOBBIES = [
       {
         "item": "Cep boyu şaka ve gözlem defteri",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Toplu taşımada veya işte aklına gelen komik tespitleri sıcağı sıcağına yazmak için."
       },
       {
         "item": "Akıcı yazan jel veya tükenmez kalem",
         "is_mandatory": true,
-        "approx_cost": 40,
+        "approx_cost": 50,
         "note": "Sahneye çıkmadan önce set listeni kartlara büyük puntolarla yazmak için."
       },
       {
         "item": "Açık mikrofon (open mic) mekân katılım harcaması (opsiyonel)",
         "is_mandatory": false,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Açık mikrofon gecelerinin çoğu bilet gerektirmez, mekânda bir içecek almak yeterli olur."
       }
     ],
@@ -45281,8 +45281,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 450,
-      "monthly_recurring_min": 100,
+      "initial_setup_min": 650,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -45302,19 +45302,19 @@ export const HOBBIES = [
       {
         "item": "El kuklası (hazır başlangıç kuklası veya çorap/keçe yapım seti)",
         "is_mandatory": true,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Ağız hareketi kolay yapılan ağızlı bir el kuklası veya kalın çorapla keçe kumaş."
       },
       {
         "item": "Kumaş yapıştırıcısı, makas ve göz düğmeleri",
         "is_mandatory": true,
-        "approx_cost": 170,
+        "approx_cost": 250,
         "note": "Kuklanın göz odağını ayarlamak ve temel karakter aksesuarı eklemek için."
       },
       {
         "item": "Katlanabilir karton masa paravanı (opsiyonel)",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "İlk haftalarda masa kenarını veya koltuk arkasını paravan olarak kullanabilirsin."
       }
     ],
@@ -45496,7 +45496,7 @@ export const HOBBIES = [
       {
         "item": "Kaymaz tabanlı ince çorap veya patiği (opsiyonel)",
         "is_mandatory": false,
-        "approx_cost": 160,
+        "approx_cost": 250,
         "note": "Evde çıplak ayakla veya normal çorapla halı üzerinde çalışmak da tamamen uygundur."
       }
     ],
@@ -45645,8 +45645,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 330,
-      "monthly_recurring_min": 100,
+      "initial_setup_min": 500,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -45666,19 +45666,19 @@ export const HOBBIES = [
       {
         "item": "Anadolu veya dünya masalları derleme kitabı",
         "is_mandatory": true,
-        "approx_cost": 240,
+        "approx_cost": 350,
         "note": "Kısa ve ritimli geleneksel masalları seçip yapısını incelemek için."
       },
       {
         "item": "Hikâye iskelet kartları (karton not kartı ve kalem)",
         "is_mandatory": true,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Masalı kelime kelime ezberlemek yerine 5–6 sahne imgesini çizerek hatırlamak için."
       },
       {
         "item": "Küçük el zili veya tahta ritim kaşığı (opsiyonel)",
         "is_mandatory": false,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Tekerlemeye girerken dinleyici dikkatini toplamak için keyifli bir ses eşlikçisidir."
       }
     ],
@@ -45827,7 +45827,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 750,
+      "initial_setup_min": 1000,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -45848,19 +45848,19 @@ export const HOBBIES = [
       {
         "item": "Hoparlörlü kablosuz bluetooth karaoke mikrofonu",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Kendi sesini duyup mikrofon mesafesini ayarlamayı öğrenmek için pratik başlangıç aracı."
       },
       {
         "item": "Ilık su matarası ve şarkı listesi not defteri",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Sesini yormadan söylemek ve ses aralığına tam uyan şarkıları not etmek için."
       },
       {
         "item": "Karaoke mekânı veya kabin katılım payı (opsiyonel)",
         "is_mandatory": false,
-        "approx_cost": 400,
+        "approx_cost": 550,
         "note": "Evde arkadaşlarınla kendi ortamında ücretsiz olarak da karaoke gecesi düzenleyebilirsin."
       }
     ],
@@ -46042,7 +46042,7 @@ export const HOBBIES = [
       {
         "item": "Dinamik el mikrofonu (opsiyonel)",
         "is_mandatory": false,
-        "approx_cost": 950,
+        "approx_cost": 1300,
         "note": "İlk aylarda tamamen akustik olarak ekipmansız çalışmak tekniği daha temiz oturtur."
       }
     ],
@@ -46190,9 +46190,9 @@ export const HOBBIES = [
       "social_connection": 0.7
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 1100,
-      "monthly_recurring_min": 100,
+      "tier": "low",
+      "initial_setup_min": 1500,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -46212,25 +46212,25 @@ export const HOBBIES = [
       {
         "item": "Renkli ışık filtresi (jelatin/selofan seti ve ahşap mandal)",
         "is_mandatory": true,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Işık kaynağının önüne sıcak ve soğuk renk filtreleri koyarak atmosfer farkını görmek için."
       },
       {
         "item": "Klipsli veya yönlendirilebilir mini LED spot lamba (2 adet)",
         "is_mandatory": true,
-        "approx_cost": 680,
+        "approx_cost": 900,
         "note": "Ön ışık, yan ışık ve arka (kontür) ışık açılarını masada test etmek için."
       },
       {
         "item": "Kareli teknik çizim defteri ve renkli kalemler",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Işık yerleşim planı (light plot) ve sahne geçiş tablosu (cue sheet) çizmek için."
       },
       {
         "item": "Mini sahne kutusu için siyah karton (opsiyonel)",
         "is_mandatory": false,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Evdeki bir ayakkabı kutusunu ya da masa köşesini küçük bir deneme sahnesi olarak kullanabilirsin."
       }
     ],
@@ -46379,7 +46379,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 640,
+      "initial_setup_min": 950,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -46400,19 +46400,19 @@ export const HOBBIES = [
       {
         "item": "Ağız mekanizmalı başlangıç el kuklası",
         "is_mandatory": true,
-        "approx_cost": 480,
+        "approx_cost": 700,
         "note": "Kendi sesin durduğunda seyircinin gözünü kuklanın konuşan çenesine çekmek için."
       },
       {
         "item": "Masa üstü makyaj / çalışma aynası",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 250,
         "note": "Dudakların milim kıpırdayıp kıpırdamadığını çalışırken anlık görmek için."
       },
       {
         "item": "Diyalog ve harf ikame kartları (opsiyonel)",
         "is_mandatory": false,
-        "approx_cost": 60,
+        "approx_cost": 100,
         "note": "Zorlu dudak sessizlerini alternatif seslerle söyleme alıştırmaları yazmak için."
       }
     ],
@@ -46561,7 +46561,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 640,
+      "initial_setup_min": 900,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -46582,19 +46582,19 @@ export const HOBBIES = [
       {
         "item": "Yaka mikrofonu veya basit masa mikrofonu",
         "is_mandatory": true,
-        "approx_cost": 520,
+        "approx_cost": 700,
         "note": "Konuşma sesini ve foley ses efektlerini net biçimde yakalamak için."
       },
       {
         "item": "Senaryo çıktısı ve foley ses malzemeleri (defter, kalem, kâğıt)",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Sahne seslerini ve diyalog vurgularını işaretlemek için."
       },
       {
         "item": "Pop filtre ve kapalı kulaklık (opsiyonel)",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Başlangıçta kalın perde önünde veya gardırop kapağı arasında kayıt almak yankıyı doğalca azaltır."
       }
     ],
@@ -46743,7 +46743,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 2210,
+      "initial_setup_min": 2900,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -46764,25 +46764,25 @@ export const HOBBIES = [
       {
         "item": "Kapalı tip kulak üstü monitör kulaklık",
         "is_mandatory": true,
-        "approx_cost": 850,
+        "approx_cost": 1150,
         "note": "Kendi okumanı yaparken referans sesin mikrofona sızmasını önlemek için."
       },
       {
         "item": "Giriş seviyesi USB veya kondenser masa mikrofonu",
         "is_mandatory": true,
-        "approx_cost": 1250,
+        "approx_cost": 1600,
         "note": "Nefes, vurgu ve dudak senkronu detaylarını temiz yakalamak için."
       },
       {
         "item": "Diksiyon ve tekerleme çalışma defteri",
         "is_mandatory": true,
-        "approx_cost": 110,
+        "approx_cost": 150,
         "note": "Zorlu sessiz harf kümelerini ve duygu geçiş notlarını kaydetmek için."
       },
       {
         "item": "Mikrofon pop filtresi (opsiyonel)",
         "is_mandatory": false,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "P ve B seslerindeki hava patlamalarını keser; mikrofona hafif yandan konuşmak da başlangıçta çok işe yarar."
       }
     ],
@@ -46931,7 +46931,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 280,
+      "initial_setup_min": 400,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -46952,7 +46952,7 @@ export const HOBBIES = [
       {
         "item": "3’lü başlangıç jonglör topu seti (yumuşak beanbag)",
         "is_mandatory": true,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Yere düştüğünde uzağa yuvarlanmayan, ele rahat oturan yumuşak dolgulu toplar."
       },
       {
@@ -46964,7 +46964,7 @@ export const HOBBIES = [
       {
         "item": "Başlangıç jonglör eşarp seti (opsiyonel)",
         "is_mandatory": false,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Havada yavaş süzülen hafif tüller özellikle çocuklarla veya ilk el-göz alışkanlığında kolaylık sağlar."
       }
     ],
@@ -47113,8 +47113,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1120,
-      "monthly_recurring_min": 200,
+      "initial_setup_min": 1600,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -47134,25 +47134,25 @@ export const HOBBIES = [
       {
         "item": "5 mm fotoblok (maket kartonu) ve gri mukavva paketi",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Ölçekli sahne kutusu (black box) ve dekor duvarlarını inşa etmek için."
       },
       {
         "item": "Kesim matı (A3), metal cetvel ve maket bıçağı",
         "is_mandatory": true,
-        "approx_cost": 420,
+        "approx_cost": 600,
         "note": "Masaya zarar vermeden gönyeli duvarlar ve pencere boşlukları kesmek için."
       },
       {
         "item": "Hızlı maket tutkalı ve temel akrilik boya seti",
         "is_mandatory": true,
-        "approx_cost": 380,
+        "approx_cost": 550,
         "note": "Parçaları sağlam birleştirmek ve duvarlara eskitme ya da renk dokusu vermek için."
       },
       {
         "item": "1:25 ölçekli karton insan silüeti (opsiyonel)",
         "is_mandatory": false,
-        "approx_cost": 110,
+        "approx_cost": 150,
         "note": "Kendin de ince kartondan 7 cm boyunda bir insan figürü kesip ölçek referansı yapabilirsin."
       }
     ],
@@ -47300,9 +47300,9 @@ export const HOBBIES = [
       "social_connection": 0.95
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 970,
-      "monthly_recurring_min": 0,
+      "tier": "low",
+      "initial_setup_min": 1300,
+      "monthly_recurring_min": 400,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -47322,13 +47322,13 @@ export const HOBBIES = [
       {
         "item": "Esnek ve kaymaz tabanlı antrenman/folklor ayakkabısı",
         "is_mandatory": true,
-        "approx_cost": 900,
+        "approx_cost": 1200,
         "note": "Diz ve ayak bileği darbelerini emen, zeminde güvenli dönüş sağlayan rahat tabanlı ayakkabı."
       },
       {
         "item": "İnce pamuklu halay / oyun mendili",
         "is_mandatory": true,
-        "approx_cost": 70,
+        "approx_cost": 100,
         "note": "Halay başında veya kol figürlerinde ritmi ve el çizgisini belirginleştirmek için."
       },
       {
@@ -47483,8 +47483,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 450,
-      "monthly_recurring_min": 1600,
+      "initial_setup_min": 650,
+      "monthly_recurring_min": 1750,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -47504,7 +47504,7 @@ export const HOBBIES = [
       {
         "item": "Başlangıç seviyesi Arjantin tangosu deneme dersi",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "İlk derste eşli yürüyüşün temel mantığını eğitmenle güvenli biçimde kavrarsın."
       },
       {
@@ -47516,7 +47516,7 @@ export const HOBBIES = [
       {
         "item": "Süet tabanlı tango çalışma ayakkabısı",
         "is_mandatory": false,
-        "approx_cost": 2200,
+        "approx_cost": 2750,
         "note": "Düzenli milonga ve pratik gecelerine katılmaya karar verdiğinde düşünebilirsin."
       }
     ],
@@ -47665,8 +47665,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 400,
-      "monthly_recurring_min": 1400,
+      "initial_setup_min": 550,
+      "monthly_recurring_min": 1550,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -47686,7 +47686,7 @@ export const HOBBIES = [
       {
         "item": "Lindy Hop başlangıç deneme dersi veya sosyal dans girişi",
         "is_mandatory": true,
-        "approx_cost": 400,
+        "approx_cost": 550,
         "note": "Sosyal dans kültürünü ve temel 6'lı ritmi grup içinde hızla yakalamanı sağlar."
       },
       {
@@ -47874,13 +47874,13 @@ export const HOBBIES = [
       {
         "item": "Telefon sabitleyici mini tripod",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Kendini kayda alıp kol ve diz açılarını görmek gelişimini ciddi şekilde hızlandırır."
       },
       {
         "item": "Stüdyo başlangıç açık sınıf (drop-in) dersi",
         "is_mandatory": false,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Evdeki temeli oturttuktan sonra grup enerjisiyle koreografi denemek istersen tercih edebilirsin."
       }
     ],
@@ -48029,8 +48029,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 500,
-      "monthly_recurring_min": 1800,
+      "initial_setup_min": 700,
+      "monthly_recurring_min": 2000,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -48050,19 +48050,19 @@ export const HOBBIES = [
       {
         "item": "Başlangıç seviyesi flamenko grup veya deneme dersi",
         "is_mandatory": true,
-        "approx_cost": 500,
+        "approx_cost": 700,
         "note": "Ayak vuruş tekniğini ve compás ritmini eklem sağlığını koruyarak öğrenmek için gereklidir."
       },
       {
         "item": "Evde pratik için taşınabilir ahşap tahta veya koruyucu mat",
         "is_mandatory": false,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Parke zemini çizmeden ve komşuları rahatsız etmeden hafif vuruşlar çalışmanı sağlar."
       },
       {
         "item": "Kalın topuklu flamenko çalışma ayakkabısı",
         "is_mandatory": false,
-        "approx_cost": 2400,
+        "approx_cost": 3000,
         "note": "İlk haftalarda sağlam, alçak ve kalın topuklu günlük bir ayakkabıyla başlayabilirsin."
       }
     ],
@@ -48238,13 +48238,13 @@ export const HOBBIES = [
       {
         "item": "Yumuşak dans dizliği çifti",
         "is_mandatory": false,
-        "approx_cost": 380,
+        "approx_cost": 550,
         "note": "İleride zemine iniş ve kayma hareketlerini çoğalttığında dizlerini korumak için alabilirsin."
       },
       {
         "item": "Stüdyo açık çağdaş dans atölyesi katılımı",
         "is_mandatory": false,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Farklı koreografların yer çalışması ve doğaçlama yöntemlerini deneyimlemek istersen harikadır."
       }
     ],
@@ -48392,9 +48392,9 @@ export const HOBBIES = [
       "social_connection": 0.5
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 900,
-      "monthly_recurring_min": 1900,
+      "tier": "low",
+      "initial_setup_min": 1300,
+      "monthly_recurring_min": 2100,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -48414,19 +48414,19 @@ export const HOBBIES = [
       {
         "item": "Yetişkin başlangıç seviyesi bale deneme dersi",
         "is_mandatory": true,
-        "approx_cost": 480,
+        "approx_cost": 700,
         "note": "Eğitmenin diz ve kalça hizanı düzeltmesi başlangıçta sakatlığı önlemek için çok değerlidir."
       },
       {
         "item": "Yumuşak tabanlı kanvas bale patiği",
         "is_mandatory": true,
-        "approx_cost": 420,
+        "approx_cost": 600,
         "note": "Ayak parmaklarının zemini kavramasını ve kaymadan dönmeni sağlar."
       },
       {
         "item": "Esneme bandı (direnç lastiği)",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Ayak bileği kuvveti ve bacak esnekliği için evde ekstra destek olarak kullanabilirsin."
       }
     ],
@@ -48574,9 +48574,9 @@ export const HOBBIES = [
       "social_connection": 0.55
     },
     "budget": {
-      "tier": "high",
-      "initial_setup_min": 2700,
-      "monthly_recurring_min": 1600,
+      "tier": "medium",
+      "initial_setup_min": 3450,
+      "monthly_recurring_min": 1750,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -48596,19 +48596,19 @@ export const HOBBIES = [
       {
         "item": "Tap dansı başlangıç seviyesi deneme dersi",
         "is_mandatory": true,
-        "approx_cost": 500,
+        "approx_cost": 700,
         "note": "İlk derste genelde stüdyonun kiralık tap ayakkabılarını veya düz tabanını test etme şansı bulursun."
       },
       {
         "item": "Metal plakalı başlangıç tap dansı ayakkabısı",
         "is_mandatory": true,
-        "approx_cost": 2200,
+        "approx_cost": 2750,
         "note": "Net ses çıkarmak ve metal burun/topuk kontrolünü öğrenmek için temel ekipmandır."
       },
       {
         "item": "Evde çalışma için taşınabilir kontrplak tap tahtası",
         "is_mandatory": false,
-        "approx_cost": 750,
+        "approx_cost": 1000,
         "note": "Evdeki parkeyi metal vidalardan korumak için altına ince köpük konmuş küçük bir tahta çok işe yarar."
       }
     ],
@@ -48790,7 +48790,7 @@ export const HOBBIES = [
       {
         "item": "Çiftli başlangıç grup dersi",
         "is_mandatory": false,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Eşli tutuş ve salon içinde çarpışmadan dönüş kurallarını öğrenmek istersen katılabilirsin."
       }
     ],
@@ -48966,13 +48966,13 @@ export const HOBBIES = [
       {
         "item": "Pullu veya paralı kalça şalı (hip scarf)",
         "is_mandatory": false,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Kalçanın yaptığı vurgu ve titremeleri (shimmy) hem sesle hem görselle belirginleştirir; başlangıçta ince bir şal da bağlayabilirsin."
       },
       {
         "item": "Pirinç parmak zili (sagat) çifti",
         "is_mandatory": false,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "İlerleyen aşamalarda el ve parmak ritimlerini dansa katmak istersen deneyebilirsin."
       }
     ],
@@ -49148,13 +49148,13 @@ export const HOBBIES = [
       {
         "item": "Telefon tutuculu tripod",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Cover videosu çekmek veya kendi formunu izlemek istediğinde büyük kolaylık sağlar."
       },
       {
         "item": "Dans stüdyosu K-pop workshop katılımı",
         "is_mandatory": false,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Sevdiğin bir şarkının koreografisini kalabalık bir grupla birlikte çalışmak motivasyonunu katlar."
       }
     ],
@@ -49303,7 +49303,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 320,
+      "initial_setup_min": 450,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -49324,19 +49324,19 @@ export const HOBBIES = [
       {
         "item": "Yumuşak tabanlı dans patiği veya ince pamuklu çorap",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Yumuşak ayakkabı (ghillie) kategorisindeki temel sıçramalar için esnek bir patik çok rahattır."
       },
       {
         "item": "Kaymaz ince çalışma matı",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Sert zeminde küçük sıçramalarda eklemlerini korumak için ince esnek bir mat kullanabilirsin."
       },
       {
         "item": "Sert step (hard shoe) ayakkabısı",
         "is_mandatory": false,
-        "approx_cost": 2800,
+        "approx_cost": 3300,
         "note": "Yumuşak ayakkabı temelini oturttuktan sonraki ileri dönemler için düşünebilirsin."
       }
     ],
@@ -49518,7 +49518,7 @@ export const HOBBIES = [
       {
         "item": "Ritim kalıplarını yazmak için küçük defter",
         "is_mandatory": false,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Kendi bulduğun vuruş dizilerini çizgi notasyonuyla saklamak eğlenceli olur."
       }
     ],
@@ -49667,7 +49667,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 420,
+      "initial_setup_min": 600,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -49688,19 +49688,19 @@ export const HOBBIES = [
       {
         "item": "Yumuşak antrenman çorap poi (sock poi) çifti",
         "is_mandatory": true,
-        "approx_cost": 420,
+        "approx_cost": 600,
         "note": "Yumuşak yapısı sayesinde ilk haftalarda kendine çarpsan bile hiç acıtmaz."
       },
       {
         "item": "Ev yapımı alternatif: iki uzun çorap ve tenis topları",
         "is_mandatory": false,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Hobiye ısınıp ısınmayacağını test etmek için aynı gün beş dakikada kendi pratik poi'ni yapabilirsin."
       },
       {
         "item": "LED ışıklı gösteri poi çifti",
         "is_mandatory": false,
-        "approx_cost": 1350,
+        "approx_cost": 1700,
         "note": "Temel örgü (weave) hareketlerini çözdükten sonra akşam parkta büyüleyici izler çizmek istersen alabilirsin."
       }
     ],
@@ -49882,7 +49882,7 @@ export const HOBBIES = [
       {
         "item": "Topluluk line dance akşamı girişi",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Öğrendiğin klasik dansları kalabalık bir çizgi halinde yapmak için sonradan değerlendirebilirsin."
       }
     ],
@@ -50030,9 +50030,9 @@ export const HOBBIES = [
       "social_connection": 0.95
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 1100,
-      "monthly_recurring_min": 800,
+      "tier": "low",
+      "initial_setup_min": 1500,
+      "monthly_recurring_min": 950,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -50052,25 +50052,25 @@ export const HOBBIES = [
       {
         "item": "Yumuşak dokulu giriş seviyesi voleybol topu",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "İlk haftalarda kollarının acımaması için sert plastik yerine yumuşak sentetik deri bir top seçmelisin."
       },
       {
         "item": "Sünger dolgulu voleybol dizliği çifti",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Alçak toplara uzanırken dizlerini salon zemininden korumak için temel güvenlik parçasıdır."
       },
       {
         "item": "Açık voleybol grubu saha/salon katılım payı",
         "is_mandatory": false,
-        "approx_cost": 300,
+        "approx_cost": 450,
         "note": "Haftalık amatör karma maçlara katılmak için saha kirasına ortak olursun."
       },
       {
         "item": "Parmak koruyucu elastik spor bandı",
         "is_mandatory": false,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Parmak pası ve blok çalışmalarında parmak eklemlerini desteklemek için pratiktir."
       }
     ],
@@ -50219,7 +50219,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 650,
+      "initial_setup_min": 850,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -50240,19 +50240,19 @@ export const HOBBIES = [
       {
         "item": "7 numara dış mekan kauçuk/kompozit basketbol topu",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Asfalt ve beton sahalarda aşınmaya dayanıklı dış mekan modeli seç."
       },
       {
         "item": "Bilek destekli veya yastıklamalı spor ayakkabısı",
         "is_mandatory": false,
-        "approx_cost": 1800,
+        "approx_cost": 2250,
         "note": "Başlangıçta elindeki rahat bir koşu veya günlük spor ayakkabısı da iş görür."
       },
       {
         "item": "Su matarası ve küçük el havlusu",
         "is_mandatory": false,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Açık sahada terlediğinde ellerini kuru tutmak top hakimiyetini artırır."
       }
     ],
@@ -50401,8 +50401,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1650,
-      "monthly_recurring_min": 600,
+      "initial_setup_min": 2100,
+      "monthly_recurring_min": 700,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -50422,19 +50422,19 @@ export const HOBBIES = [
       {
         "item": "Halı saha veya çim zemine uygun krampon",
         "is_mandatory": true,
-        "approx_cost": 1400,
+        "approx_cost": 1750,
         "note": "Halı sahada oynayacaksan çok dişli taban (TF) seçmek diz ve bilek sağlığını korur."
       },
       {
         "item": "Hafif tekmelik ve uzun futbol çorabı",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "İkili mücadelelerde kaval kemiğini basit darbelerden korur."
       },
       {
         "item": "5 numara antrenman futbol topu",
         "is_mandatory": false,
-        "approx_cost": 550,
+        "approx_cost": 750,
         "note": "Maçlarda saha veya ekip arkadaşları top getirse de kendi topunla duvar pası çalışmak büyük avantaj sağlar."
       }
     ],
@@ -50583,8 +50583,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 2100,
-      "monthly_recurring_min": 500,
+      "initial_setup_min": 2700,
+      "monthly_recurring_min": 650,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -50604,19 +50604,19 @@ export const HOBBIES = [
       {
         "item": "2 veya 3 numara kavranabilir hentbol topu",
         "is_mandatory": true,
-        "approx_cost": 600,
+        "approx_cost": 800,
         "note": "Reçine kullanmayan salonlar için yüzeyi tırtıklı ve yumuşak kavranan modelleri tercih et."
       },
       {
         "item": "İz bırakmayan kauçuk tabanlı salon ayakkabısı",
         "is_mandatory": true,
-        "approx_cost": 1500,
+        "approx_cost": 1900,
         "note": "Yanal kaymalarda tabanı zemine tutunan voleybol veya hentbol ayakkabısı burkulmayı önler."
       },
       {
         "item": "El bileği desteği veya sporcu bandajı",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Üst üste sert pas ve şut çalışırken bileği destekler."
       }
     ],
@@ -50765,7 +50765,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 480,
+      "initial_setup_min": 700,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -50786,19 +50786,19 @@ export const HOBBIES = [
       {
         "item": "175 gram standart ultimate frizbi diski",
         "is_mandatory": true,
-        "approx_cost": 480,
+        "approx_cost": 700,
         "note": "Hafif plaj frizbileri rüzgarda sapar; 175 gramlık standart disk havada düz süzülür."
       },
       {
         "item": "Çim zemine uygun krampon veya dişli koşu ayakkabısı",
         "is_mandatory": false,
-        "approx_cost": 1300,
+        "approx_cost": 1800,
         "note": "Parkta antrenman için normal spor ayakkabı yeter, ıslak çim maçlarında dişli taban kaymayı önler."
       },
       {
         "item": "Açık ve koyu renk iki spor tişörtü",
         "is_mandatory": false,
-        "approx_cost": 200,
+        "approx_cost": 300,
         "note": "Pick-up maçlarda takımları hızlıca ayırmak için çantanda bir beyaz bir koyu tişört taşı."
       }
     ],
@@ -50947,8 +50947,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 2100,
-      "monthly_recurring_min": 200,
+      "initial_setup_min": 2700,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -50968,19 +50968,19 @@ export const HOBBIES = [
       {
         "item": "5 numara kavrama pütürlü kauçuk ragbi topu",
         "is_mandatory": true,
-        "approx_cost": 700,
+        "approx_cost": 950,
         "note": "Oval topun elden kaymaması için yüzeyi pütürlü kauçuk eğitim topu seç."
       },
       {
         "item": "Çim saha veya halı saha dişli ayakkabısı",
         "is_mandatory": true,
-        "approx_cost": 1400,
+        "approx_cost": 1750,
         "note": "Ani yan kaçışlarda çimde kaymamak için tutuşu iyi bir taban gerekir."
       },
       {
         "item": "4'lü esnek antrenman konisi",
         "is_mandatory": false,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Parkta saha çizgisi ve gol hattı belirlemek için pratiktir."
       }
     ],
@@ -51129,8 +51129,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 2150,
-      "monthly_recurring_min": 400,
+      "initial_setup_min": 2850,
+      "monthly_recurring_min": 500,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -51150,25 +51150,25 @@ export const HOBBIES = [
       {
         "item": "Başlangıç seviyesi ahşap veya kompozit çim hokeyi sopası",
         "is_mandatory": true,
-        "approx_cost": 1450,
+        "approx_cost": 1850,
         "note": "Ayaktayken kalça kemiği hizana kadar gelen boyu seç; solak olsan bile standart sağ el kavisli sopa kullanılır."
       },
       {
         "item": "Sert PVC dimple çim hokeyi topu",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Yüzeyi çukurlu toplar sentetik çimde sekmeden daha düz yuvarlanır."
       },
       {
         "item": "Hokey tekmeliği ve ağızlık (diş koruyucu)",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Sert top ve sopa temaslarına karşı ayak bileği ve diş güvenliği için temel donanımdır."
       },
       {
         "item": "Sentetik çim (astro-turf) spor ayakkabısı",
         "is_mandatory": false,
-        "approx_cost": 1600,
+        "approx_cost": 2000,
         "note": "İlk çalışmalarda normal halı saha veya koşu ayakkabısı kullanabilirsin."
       }
     ],
@@ -51317,8 +51317,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1530,
-      "monthly_recurring_min": 300,
+      "initial_setup_min": 2000,
+      "monthly_recurring_min": 400,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -51338,19 +51338,19 @@ export const HOBBIES = [
       {
         "item": "Başlangıç seviyesi sentetik deri beyzbol eldiveni",
         "is_mandatory": true,
-        "approx_cost": 1250,
+        "approx_cost": 1600,
         "note": "Sağ elle fırlatıyorsan eldiveni sol eline göre (LHT değil RHT) seçmeyi unutma."
       },
       {
         "item": "Yumuşak çekirdekli antrenman beyzbol topu",
         "is_mandatory": true,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Yeni başlarken yumuşatılmış eğitim topu eldiven alışma sürecini ağrısız geçirmeni sağlar."
       },
       {
         "item": "Alüminyum veya ahşap beyzbol sopası",
         "is_mandatory": false,
-        "approx_cost": 1100,
+        "approx_cost": 1500,
         "note": "İlk aşamada kulüplerin veya oyun arkadaşlarının sopasını paylaşarak başlayabilirsin."
       }
     ],
@@ -51499,8 +51499,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1590,
-      "monthly_recurring_min": 150,
+      "initial_setup_min": 2050,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -51520,19 +51520,19 @@ export const HOBBIES = [
       {
         "item": "Kaşmir söğüdü başlangıç kriket sopası",
         "is_mandatory": true,
-        "approx_cost": 1350,
+        "approx_cost": 1700,
         "note": "Yumuşak veya tenis topuyla oynanan hafif başlangıç sopaları bileği yormaz."
       },
       {
         "item": "Antrenman kriket topu veya basınçlı tenis topu",
         "is_mandatory": true,
-        "approx_cost": 240,
+        "approx_cost": 350,
         "note": "Başlangıçta deri top yerine tenis topu veya yumuşak plastik top hem güvenli hem de çok pratiktir."
       },
       {
         "item": "Taşınabilir plastik wicket (kale direği) seti",
         "is_mandatory": false,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Parkta bir sırt çantası ya da üç koni de kale direği yerine geçer."
       }
     ],
@@ -51681,8 +51681,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1150,
-      "monthly_recurring_min": 900,
+      "initial_setup_min": 1550,
+      "monthly_recurring_min": 1050,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -51702,19 +51702,19 @@ export const HOBBIES = [
       {
         "item": "Yüzme havuzu günlük girişi veya deneme seansı",
         "is_mandatory": true,
-        "approx_cost": 400,
+        "approx_cost": 550,
         "note": "Belediye ve üniversite havuzları özel tesislere göre çok daha ekonomik saatlik girişler sunar."
       },
       {
         "item": "Klora dayanıklı yüzücü mayosu ve kulak korumalı bone",
         "is_mandatory": true,
-        "approx_cost": 750,
+        "approx_cost": 1000,
         "note": "Dar kesim slip veya diz üstü mayo su içinde çekilmeyi ve sürtünmeyi önler; başlangıçta standart silikon bone de yeterli olur."
       },
       {
         "item": "Buğulanmaz yüzücü gözlüğü",
         "is_mandatory": false,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Maçlarda gözlüksüz oynansa da ısınma yüzüşleri için büyük rahatlık sağlar."
       }
     ],
@@ -51863,8 +51863,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1950,
-      "monthly_recurring_min": 350,
+      "initial_setup_min": 2500,
+      "monthly_recurring_min": 450,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -51884,19 +51884,19 @@ export const HOBBIES = [
       {
         "item": "5 numara korfbol veya hafif antrenman topu",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Korfbol topu futbol topu boyutundadır ve daha yumuşak kavranır."
       },
       {
         "item": "İz bırakmayan salon veya düz zemin spor ayakkabısı",
         "is_mandatory": true,
-        "approx_cost": 1300,
+        "approx_cost": 1650,
         "note": "Hızlı duruş ve pivot dönüşlerinde zemini iyi tutan taban önemlidir."
       },
       {
         "item": "Kulüp veya üniversite topluluğu deneme salon payı",
         "is_mandatory": false,
-        "approx_cost": 200,
+        "approx_cost": 300,
         "note": "Birçok üniversite ve şehir takımı ilk deneme antrenmanlarını ücretsiz açar."
       }
     ],
@@ -52045,8 +52045,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 750,
-      "monthly_recurring_min": 200,
+      "initial_setup_min": 1050,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -52066,19 +52066,19 @@ export const HOBBIES = [
       {
         "item": "Işık geçirmez goalball göz bandı (eyeshade)",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Herkesin eşit koşullarda yarışması için hiç ışık sızdırmayan yastıklı model seç."
       },
       {
         "item": "Kalın yastıklı dizlik ve dirseklik seti",
         "is_mandatory": true,
-        "approx_cost": 500,
+        "approx_cost": 700,
         "note": "Parke zemine yanlamasına uzanarak savunma yaparken eklemlerini darbelerden korur."
       },
       {
         "item": "İçi zilli 1.25 kg resmi goalball topu",
         "is_mandatory": false,
-        "approx_cost": 1800,
+        "approx_cost": 2250,
         "note": "Ağır ve özel bir top olduğu için kulüp veya belediye spor merkezlerinde ortak kullanılır."
       }
     ],
@@ -52227,8 +52227,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1500,
-      "monthly_recurring_min": 300,
+      "initial_setup_min": 2050,
+      "monthly_recurring_min": 400,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -52248,25 +52248,25 @@ export const HOBBIES = [
       {
         "item": "7 numara basketbol topu",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Salon içinde iyi tutuş sağlayan kompozit deri top sandalye kontrolünde avantaj sağlar."
       },
       {
         "item": "Kulüp spor sandalyesi deneme ve salon katılım payı",
         "is_mandatory": true,
-        "approx_cost": 400,
+        "approx_cost": 550,
         "note": "İlk aylarda tekerlekli sandalye basketbol kulüplerinin yedek spor sandalyelerini kullanabilirsin."
       },
       {
         "item": "Avuç korumalı parmaksız tekerlek eldiveni",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Hızlı itiş ve ani frenlerde avuç içini sürtünme yanıklarından korur."
       },
       {
         "item": "Kişiye özel açılı spor tekerlekli sandalyesi",
         "is_mandatory": false,
-        "approx_cost": 25000,
+        "approx_cost": 27550,
         "note": "Spora düzenli devam etmeye karar verdiğinde kulüp veya sponsorluk desteğiyle kendine göre ayarlanmış sandalye edinilir."
       }
     ],
@@ -52414,9 +52414,9 @@ export const HOBBIES = [
       "social_connection": 0.9
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 1000,
-      "monthly_recurring_min": 250,
+      "tier": "low",
+      "initial_setup_min": 1350,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -52436,19 +52436,19 @@ export const HOBBIES = [
       {
         "item": "Çıkarılabilir çift bayraklı bel kemeri (flag belt)",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Kemerinde kalçanın iki yanına yerleşen cırtlı veya soketli bayraklar hızlıca takılıp çıkar."
       },
       {
         "item": "Kompozit deri Amerikan futbolu topu",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Kavrama kolaylığı için yüzeyi pütürlü ve dikiş kabartması belirgin resmi/yarı resmi boyut seç."
       },
       {
         "item": "Çim saha veya halı saha spor ayakkabısı",
         "is_mandatory": false,
-        "approx_cost": 1400,
+        "approx_cost": 1750,
         "note": "Kısa keskin dönüşler (route running) için tabanı kaymayan bir spor ayakkabı yeterlidir."
       }
     ],
@@ -52597,8 +52597,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1380,
-      "monthly_recurring_min": 400,
+      "initial_setup_min": 1850,
+      "monthly_recurring_min": 500,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -52618,19 +52618,19 @@ export const HOBBIES = [
       {
         "item": "Kompozit başlangıç seviyesi floorball sopası",
         "is_mandatory": true,
-        "approx_cost": 1200,
+        "approx_cost": 1600,
         "note": "Sopa ucu sağa (Right) veya sola (Left) büküktür; sağ elin alttaysa 'Right', sol elin alttaysa 'Left' sopa seç."
       },
       {
         "item": "Delikli resmi floorball topu (2'li paket)",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "23 gramlık delikli plastik top hava direnci sayesinde salon içinde güvenli ve hızlı kayar."
       },
       {
         "item": "İz bırakmayan salon spor ayakkabısı",
         "is_mandatory": false,
-        "approx_cost": 1400,
+        "approx_cost": 1750,
         "note": "Elindeki temiz tabanlı herhangi bir kapalı salon spor ayakkabısıyla hemen başlayabilirsin."
       }
     ],
@@ -52779,8 +52779,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1910,
-      "monthly_recurring_min": 800,
+      "initial_setup_min": 2450,
+      "monthly_recurring_min": 950,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -52800,19 +52800,19 @@ export const HOBBIES = [
       {
         "item": "Başlangıç seviyesi yetişkin tenis raketi (265-285 g)",
         "is_mandatory": true,
-        "approx_cost": 1650,
+        "approx_cost": 2100,
         "note": "Kafa boyu geniş (100-105 sq in) ve hafif bir raket ilk aylarda topu temiz yakalamanı kolaylaştırır."
       },
       {
         "item": "3'lü antrenman veya basınçlı tenis topu kutusu",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "Başlangıçta biraz daha yavaş seken yeşil veya turuncu noktalı toplarla ralli yapmak da çok keyiflidir."
       },
       {
         "item": "Yedek sap bandı (overgrip) ve su matarası",
         "is_mandatory": false,
-        "approx_cost": 200,
+        "approx_cost": 300,
         "note": "Terlediğinde raketin elinden dönmesini engeller."
       }
     ],
@@ -52950,19 +52950,19 @@ export const HOBBIES = [
     "difficulty": "Orta",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.9,
       "creativity": 0.35,
       "physical_movement": 0.35,
       "discovery_curation": 0.15,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.55,
       "social_connection": 0.8
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 350,
-      "monthly_recurring_min": 1200,
+      "initial_setup_min": 500,
+      "monthly_recurring_min": 1400,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -52982,19 +52982,19 @@ export const HOBBIES = [
       {
         "item": "Saatlik bilardo masası ve ıstaka kiralama",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "İlk deneme için mahallendeki bir salonda 1 saatlik masa kiralaman yeterli."
       },
       {
         "item": "Kişisel mavi bilardo tebeşiri ve bez",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Salon tebeşirleri aşınmışsa kendi tebeşirinle vuruş kaymasını önlersin."
       },
       {
         "item": "Başlangıç seviyesi akçaağaç ıstaka",
         "is_mandatory": false,
-        "approx_cost": 2400,
+        "approx_cost": 3000,
         "note": "Düzenli oynamaya karar verdiğinde sabit ağırlık ve uç hissiyatı sağlar."
       }
     ],
@@ -53128,18 +53128,18 @@ export const HOBBIES = [
     "difficulty": "Kolay",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.75,
       "creativity": 0.3,
       "physical_movement": 0.55,
       "discovery_curation": 0.15,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.75,
       "social_connection": 0.9
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 650,
+      "initial_setup_min": 850,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -53160,19 +53160,19 @@ export const HOBBIES = [
       {
         "item": "Başlangıç bocce top seti (8 büyük top + 1 pallino)",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Reçine veya su/kum dolgulu başlangıç setleri park ve sahil zemini için idealdir."
       },
       {
         "item": "İpli ölçüm mezurası",
         "is_mandatory": false,
-        "approx_cost": 200,
+        "approx_cost": 300,
         "note": "Toplar pallinoya çok yaklaştığında santimetrik ölçüm tartışmalarını bitirir."
       },
       {
         "item": "Mikrofiber temizlik bezi",
         "is_mandatory": false,
-        "approx_cost": 50,
+        "approx_cost": 100,
         "note": "Oyun sonunda toplardaki toprak ve çim kalıntılarını hızlıca silmeni sağlar."
       }
     ],
@@ -53306,19 +53306,19 @@ export const HOBBIES = [
     "difficulty": "Kolay",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.65,
       "creativity": 0.4,
       "physical_movement": 0.9,
       "discovery_curation": 0.1,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.35,
       "social_connection": 0.95
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 600,
-      "monthly_recurring_min": 2000,
+      "initial_setup_min": 800,
+      "monthly_recurring_min": 2200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -53338,19 +53338,19 @@ export const HOBBIES = [
       {
         "item": "Kort paylaşım payı ve raket/top kiralama (1 seans)",
         "is_mandatory": true,
-        "approx_cost": 600,
+        "approx_cost": 800,
         "note": "Kort ücreti 4 kişiye bölündüğü için ilk denemede raket satın almadan kiralama en mantıklısıdır."
       },
       {
         "item": "Kaymaz overgrip sarım bandı",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Kiralık raketin sapını kendi el terine ve kavrama kalınlığına uygun hale getirir."
       },
       {
         "item": "Başlangıç seviyesi yuvarlak kafa padel raketi",
         "is_mandatory": false,
-        "approx_cost": 3500,
+        "approx_cost": 4100,
         "note": "Düzenli oynadığında geniş tatlı noktalı (sweet spot) yuvarlak bir raket hata payını azaltır."
       }
     ],
@@ -53483,19 +53483,19 @@ export const HOBBIES = [
     "difficulty": "Orta",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.8,
       "creativity": 0.35,
       "physical_movement": 0.95,
       "discovery_curation": 0.1,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.25,
       "social_connection": 0.75
     },
     "budget": {
-      "tier": "high",
-      "initial_setup_min": 2750,
-      "monthly_recurring_min": 1800,
+      "tier": "medium",
+      "initial_setup_min": 3500,
+      "monthly_recurring_min": 2000,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -53515,25 +53515,25 @@ export const HOBBIES = [
       {
         "item": "Squash kortu saatlik kiralama ve raket kiralama",
         "is_mandatory": true,
-        "approx_cost": 550,
+        "approx_cost": 750,
         "note": "İlk denemelerde raket kiralayarak hafif veya dengeli kafa tercihini anlayabilirsin."
       },
       {
         "item": "İz bırakmayan (non-marking) salon ayakkabısı",
         "is_mandatory": true,
-        "approx_cost": 2200,
+        "approx_cost": 2750,
         "note": "Squash kortlarının ahşap zemini siyah tabanlı ayakkabıya izin vermez; bilek desteği şarttır."
       },
       {
         "item": "Koruyucu spor gözlüğü",
         "is_mandatory": false,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Küçük ve hızlı topa karşı özellikle yeni başlayanlar için göz güvenliği sağlar."
       },
       {
         "item": "Mavi noktalı başlangıç squash topu",
         "is_mandatory": false,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Çift sarı noktalı topların aksine soğukken bile kolay zıplar ve ralliyi uzatır."
       }
     ],
@@ -53666,19 +53666,19 @@ export const HOBBIES = [
     "difficulty": "Kolay",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.65,
       "creativity": 0.35,
       "physical_movement": 0.85,
       "discovery_curation": 0.15,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.45,
       "social_connection": 0.95
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1350,
-      "monthly_recurring_min": 400,
+      "initial_setup_min": 1700,
+      "monthly_recurring_min": 500,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -53698,19 +53698,19 @@ export const HOBBIES = [
       {
         "item": "2 raket ve 4 delikli toptan oluşan başlangıç pickleball seti",
         "is_mandatory": true,
-        "approx_cost": 1350,
+        "approx_cost": 1700,
         "note": "Kompozit veya ahşap setle bir arkadaşınla düz bir zeminde hemen oynamaya başlayabilirsin."
       },
       {
         "item": "Kort paylaşım veya açık saha kullanım payı",
         "is_mandatory": false,
-        "approx_cost": 300,
+        "approx_cost": 450,
         "note": "Belediye parkları veya tebeşirle çizilmiş tenis/basketbol sahaları ücretsiz alternatif sunar."
       },
       {
         "item": "Ter bilekliği ve yedek overgrip bandı",
         "is_mandatory": false,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Açık havada raketin elden kaymasını önler."
       }
     ],
@@ -53844,19 +53844,19 @@ export const HOBBIES = [
     "difficulty": "Kolay",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.75,
       "creativity": 0.15,
       "physical_movement": 0.6,
       "discovery_curation": 0.1,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.55,
       "social_connection": 0.9
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 480,
-      "monthly_recurring_min": 1400,
+      "initial_setup_min": 700,
+      "monthly_recurring_min": 1550,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -53876,19 +53876,19 @@ export const HOBBIES = [
       {
         "item": "2 oyunluk bowling hat ve ayakkabı kiralama",
         "is_mandatory": true,
-        "approx_cost": 480,
+        "approx_cost": 700,
         "note": "İlk başlangıç için özel top veya ayakkabı almadan salon ekipmanıyla başlayabilirsin."
       },
       {
         "item": "Elastik bilek desteği bandı",
         "is_mandatory": false,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Atış sırasında bileğinin geriye bükülmesini önleyip daha tutarlı çıkış sağlar."
       },
       {
         "item": "Mikrofiber top kurulama havlusu",
         "is_mandatory": false,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Hattaki yağı topun üzerinden silerek parmak tutuşunu sabit tutar."
       }
     ],
@@ -54022,19 +54022,19 @@ export const HOBBIES = [
     "difficulty": "Kolay",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.95,
       "creativity": 0.15,
       "physical_movement": 0.35,
       "discovery_curation": 0.1,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.65,
       "social_connection": 0.6
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1650,
-      "monthly_recurring_min": 100,
+      "initial_setup_min": 2100,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -54054,19 +54054,19 @@ export const HOBBIES = [
       {
         "item": "Sisal lifli dart tahtası ve 6 adet çelik uçlu ok",
         "is_mandatory": true,
-        "approx_cost": 1650,
+        "approx_cost": 2100,
         "note": "Karton veya kağıt tahtalar çabuk dağılır; sisal lifli tahta ok izlerini kendi kendine kapatır."
       },
       {
         "item": "Duvar koruma halkası (surround)",
         "is_mandatory": false,
-        "approx_cost": 950,
+        "approx_cost": 1300,
         "note": "Tahta dışına kaçan atışların duvar boyasını zedelemesini engeller."
       },
       {
         "item": "Yedek kanat (flight) ve gövde (shaft) paketi",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Oklar birbirine çarptığında eğilen kanatları anında değiştirmeni sağlar."
       }
     ],
@@ -54200,18 +54200,18 @@ export const HOBBIES = [
     "difficulty": "Kolay",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.7,
       "creativity": 0.45,
       "physical_movement": 0.85,
       "discovery_curation": 0.45,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.8,
       "social_connection": 0.75
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1450,
+      "initial_setup_min": 1850,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -54232,19 +54232,19 @@ export const HOBBIES = [
       {
         "item": "3'lü başlangıç disk golf seti (putter, midrange, driver)",
         "is_mandatory": true,
-        "approx_cost": 1450,
+        "approx_cost": 1850,
         "note": "Standart plaj frizbisinden daha ağır ve aerodinamik olan bu diskler rüzgarda yönünü korur."
       },
       {
         "item": "Hafif sırt çantası ve su matarası",
         "is_mandatory": false,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Parkurda yürürken diskleri ve suyunu rahatça taşımanı sağlar."
       },
       {
         "item": "Küçük el ve disk kurulama havlusu",
         "is_mandatory": false,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Çiğ veya toprak bulaşan diski kurulayarak elden kaymasını önler."
       }
     ],
@@ -54378,19 +54378,19 @@ export const HOBBIES = [
     "difficulty": "Kolay",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.75,
       "creativity": 0.4,
       "physical_movement": 0.4,
       "discovery_curation": 0.25,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.8,
       "social_connection": 0.9
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 320,
-      "monthly_recurring_min": 640,
+      "initial_setup_min": 450,
+      "monthly_recurring_min": 750,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -54410,19 +54410,19 @@ export const HOBBIES = [
       {
         "item": "Mini golf parkuru giriş, putter sopa ve top kiralama",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Tüm parkurlarda sopa, top ve skor kağıdı giriş ücretine dahildir."
       },
       {
         "item": "Kişisel giriş seviyesi çift yönlü putter sopa",
         "is_mandatory": false,
-        "approx_cost": 1800,
+        "approx_cost": 2250,
         "note": "Boyuna uygun sabit bir putter düzenli oynamaya başladığında tutarlılık sağlar."
       },
       {
         "item": "Cep skor defteri ve kısa kalem",
         "is_mandatory": false,
-        "approx_cost": 60,
+        "approx_cost": 100,
         "note": "Parkurda kendi en iyi derecelerini takip etmek için kullanışlıdır."
       }
     ],
@@ -54555,18 +54555,18 @@ export const HOBBIES = [
     "difficulty": "Orta",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.8,
       "creativity": 0.45,
       "physical_movement": 0.55,
       "discovery_curation": 0.15,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.75,
       "social_connection": 0.9
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 2200,
+      "initial_setup_min": 2750,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -54587,19 +54587,19 @@ export const HOBBIES = [
       {
         "item": "Ahşap tokmak, toplar ve metal kapılardan oluşan 4 kişilik kroket seti",
         "is_mandatory": true,
-        "approx_cost": 2200,
+        "approx_cost": 2750,
         "note": "Tüm ekipmanı tek çantada sunan başlangıç setiyle herhangi bir çim alanda sahayı kurabilirsin."
       },
       {
         "item": "Saha köşe bayrakları ve ölçüm ipi",
         "is_mandatory": false,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Parkta kapı aralıklarını her seferinde eşit ve düzgün ölçmeni sağlar."
       },
       {
         "item": "Ahşap tokmak bakım yağı ve taşıma kılıfı",
         "is_mandatory": false,
-        "approx_cost": 300,
+        "approx_cost": 450,
         "note": "Nemli çimden sonra tokmağın ahşabını koruyarak çatlamasını önler."
       }
     ],
@@ -54733,19 +54733,19 @@ export const HOBBIES = [
     "difficulty": "Zor",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.9,
       "creativity": 0.35,
       "physical_movement": 0.7,
       "discovery_curation": 0.25,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.3,
       "social_connection": 0.95
     },
     "budget": {
-      "tier": "high",
-      "initial_setup_min": 2600,
-      "monthly_recurring_min": 1500,
+      "tier": "medium",
+      "initial_setup_min": 3350,
+      "monthly_recurring_min": 1650,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -54765,19 +54765,19 @@ export const HOBBIES = [
       {
         "item": "Buz pisti curling deneme seansı (taş, süpürge ve kaydırıcı kiralama dahil)",
         "is_mandatory": true,
-        "approx_cost": 750,
+        "approx_cost": 1000,
         "note": "Granit taşlar ve süpürgeler pist tarafından sağlanır; tek başına almak gerekmez."
       },
       {
         "item": "Esnek termal alt-üst kıyafet ve düz tabanlı temiz spor ayakkabı",
         "is_mandatory": true,
-        "approx_cost": 1850,
+        "approx_cost": 2350,
         "note": "Buz pisti soğuk ama hareketli olduğu için terletmeyen esnek katmanlar ve teflon kaydırıcı takılabilen temiz ayakkabı şarttır."
       },
       {
         "item": "Kaymaz curling eldiveni",
         "is_mandatory": false,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Buzda elini sıcak tutarken süpürge ve taş sapını sıkı kavramana yardımcı olur."
       }
     ],
@@ -54911,19 +54911,19 @@ export const HOBBIES = [
     "difficulty": "Kolay",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.75,
       "creativity": 0.3,
       "physical_movement": 0.55,
       "discovery_curation": 0.05,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.4,
       "social_connection": 0.95
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 200,
-      "monthly_recurring_min": 600,
+      "initial_setup_min": 300,
+      "monthly_recurring_min": 700,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -54943,19 +54943,19 @@ export const HOBBIES = [
       {
         "item": "Oyun salonu veya kafe langırt masası jeton/saatlik kullanım ücreti",
         "is_mandatory": true,
-        "approx_cost": 200,
+        "approx_cost": 300,
         "note": "Kendi masanı almadan mahalle kafelerinde veya oyun salonlarında düşük maliyetle pratik yapabilirsin."
       },
       {
         "item": "Kaymaz tenis tipi grip bandı",
         "is_mandatory": false,
-        "approx_cost": 160,
+        "approx_cost": 250,
         "note": "Ellerin terlediğinde plastik kolları çok daha sıkı kavramanı sağlar."
       },
       {
         "item": "Kişisel mantar veya yüksek tutuşlu langırt topu",
         "is_mandatory": false,
-        "approx_cost": 240,
+        "approx_cost": 350,
         "note": "Kaygan ucuz toplar yerine topu ayağın altında durdurabileceğin (pin) bir top oyun kalitesini katlar."
       }
     ],
@@ -55089,19 +55089,19 @@ export const HOBBIES = [
     "difficulty": "Orta",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.85,
       "creativity": 0.35,
       "physical_movement": 0.3,
       "discovery_curation": 0.2,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.7,
       "social_connection": 0.85
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 2130,
-      "monthly_recurring_min": 100,
+      "initial_setup_min": 2700,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -55121,19 +55121,19 @@ export const HOBBIES = [
       {
         "item": "Ahşap carrom tahtası, pullar ve striker diski",
         "is_mandatory": true,
-        "approx_cost": 1950,
+        "approx_cost": 2450,
         "note": "En az 8 mm kalınlığında düz kontrplak yüzeye sahip bir tahta striker'ın sekmeden kaymasını sağlar."
       },
       {
         "item": "Carrom kaydırıcı pudrası",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Tahtaya ince bir tutam serpildiğinde pullar buz gibi kayar; un veya talk pudrası kullanma."
       },
       {
         "item": "Katlanır carrom sehpası",
         "is_mandatory": false,
-        "approx_cost": 1400,
+        "approx_cost": 1750,
         "note": "Yemek masası yerine bağımsız bir oyun köşesi kurmak istersen ergonomik yükseklik sunar."
       }
     ],
@@ -55267,18 +55267,18 @@ export const HOBBIES = [
     "difficulty": "Kolay",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.65,
       "creativity": 0.2,
       "physical_movement": 0.55,
       "discovery_curation": 0.1,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.8,
       "social_connection": 0.95
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 2100,
+      "initial_setup_min": 2650,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -55299,19 +55299,19 @@ export const HOBBIES = [
       {
         "item": "Eğimli cornhole hedef tahtası ve 8 adet atış torbası",
         "is_mandatory": true,
-        "approx_cost": 2100,
+        "approx_cost": 2650,
         "note": "Reçine dolgulu torbalar ıslandığında bile küflenmez ve ağırlığını korur."
       },
       {
         "item": "Katlanır taşıma çantası",
         "is_mandatory": false,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Tahtaları ve torbaları pikniğe veya kampa taşırken çizilmekten korur."
       },
       {
         "item": "Manyetik veya ayaklı skor tahtası",
         "is_mandatory": false,
-        "approx_cost": 300,
+        "approx_cost": 450,
         "note": "İptal puanlama sisteminde tur skorlarını unutmadan takip etmeyi kolaylaştırır."
       }
     ],
@@ -55445,18 +55445,18 @@ export const HOBBIES = [
     "difficulty": "Orta",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.75,
       "creativity": 0.1,
-      "physical_movement": 1.0,
+      "physical_movement": 1,
       "discovery_curation": 0.5,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.75,
       "social_connection": 0.4
     },
     "budget": {
-      "tier": "high",
-      "initial_setup_min": 3200,
+      "tier": "medium",
+      "initial_setup_min": 3750,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -55477,19 +55477,19 @@ export const HOBBIES = [
       {
         "item": "Yastıklamalı yol koşu ayakkabısı",
         "is_mandatory": true,
-        "approx_cost": 3200,
+        "approx_cost": 3750,
         "note": "Asfalt sert olduğu için diz ve kaval kemiğini koruyan koşu tabanlı bir ayakkabı en kritik yatırımdır."
       },
       {
         "item": "Nefes alan koşu tişörtü ve şortu",
         "is_mandatory": false,
-        "approx_cost": 850,
+        "approx_cost": 1150,
         "note": "Pamuklu kumaş teri tutar ve sürtünme yapar; sentetik kumaş konfor sağlar."
       },
       {
         "item": "Koşu bel çantası",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Anahtar ve telefonun koşarken sallanmadan belde sabit kalmasını sağlar."
       }
     ],
@@ -55623,19 +55623,19 @@ export const HOBBIES = [
     "difficulty": "Orta",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.7,
       "creativity": 0.45,
       "physical_movement": 0.95,
       "discovery_curation": 0.1,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.4,
       "social_connection": 0.55
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 400,
-      "monthly_recurring_min": 1600,
+      "initial_setup_min": 550,
+      "monthly_recurring_min": 1750,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -55655,19 +55655,19 @@ export const HOBBIES = [
       {
         "item": "Buz pisti seans giriş ve paten kiralama bileti",
         "is_mandatory": true,
-        "approx_cost": 400,
+        "approx_cost": 550,
         "note": "İlk denemede ekipman satın almadan pistin kendi kiralık patenleriyle başlayabilirsin."
       },
       {
         "item": "Uzun termal çorap ve su geçirmez eldiven",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Bilek sürtünmesini azaltır ve düştüğünde ellerini soğuk buzdan korur."
       },
       {
         "item": "Başlangıç seviyesi kişisel buz pateni",
         "is_mandatory": false,
-        "approx_cost": 3800,
+        "approx_cost": 4450,
         "note": "Düzenli gitmeye karar verdiğinde ayağına tam oturan kendi pateninle kontrolün artar."
       }
     ],
@@ -55804,15 +55804,15 @@ export const HOBBIES = [
       "tangible_making": 0.1,
       "mental_focus": 0.75,
       "creativity": 0.15,
-      "physical_movement": 1.0,
+      "physical_movement": 1,
       "discovery_curation": 0.25,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.35,
       "social_connection": 0.25
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1400,
+      "initial_setup_min": 1750,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -55833,19 +55833,19 @@ export const HOBBIES = [
       {
         "item": "Ayarlanabilir vinil veya döküm dambıl seti (2x10 kg)",
         "is_mandatory": true,
-        "approx_cost": 1400,
+        "approx_cost": 1750,
         "note": "Plaka ekleyip çıkarabildiğin için farklı kas gruplarına göre ağırlığı kolayca ayarlarsın."
       },
       {
         "item": "Kaymaz egzersiz matı",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Zemin hareketlerinde sırtını korur ve ağırlıkların parkeyi çizmesini önler."
       },
       {
         "item": "Bilek destekli antrenman eldiveni",
         "is_mandatory": false,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Avuç içinde nasır oluşumunu azaltıp kavrama tutuşunu rahatlatır."
       }
     ],
@@ -55979,19 +55979,19 @@ export const HOBBIES = [
     "difficulty": "Orta",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.8,
       "creativity": 0.3,
       "physical_movement": 0.95,
       "discovery_curation": 0.15,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.25,
       "social_connection": 0.8
     },
     "budget": {
-      "tier": "high",
-      "initial_setup_min": 3000,
-      "monthly_recurring_min": 1800,
+      "tier": "medium",
+      "initial_setup_min": 3850,
+      "monthly_recurring_min": 2000,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -56011,19 +56011,19 @@ export const HOBBIES = [
       {
         "item": "Judo kulübü aylık başlangıç üyeliği",
         "is_mandatory": true,
-        "approx_cost": 1800,
+        "approx_cost": 2250,
         "note": "İlk deneme dersinden sonra düzenli mindere çıkmak için kulüp veya belediye salonu kaydı gerekir."
       },
       {
         "item": "Pamuklu başlangıç judogi kıyafeti ve beyaz kuşak",
         "is_mandatory": true,
-        "approx_cost": 1200,
+        "approx_cost": 1600,
         "note": "Çekme ve tutuşlara dayanıklı kalın dokuma ceket ve pantolon setidir."
       },
       {
         "item": "Tatami dışı kullanım için dojo terliği",
         "is_mandatory": false,
-        "approx_cost": 300,
+        "approx_cost": 450,
         "note": "Soyunma odasından mindere hijyenik biçimde yürümeni sağlar."
       }
     ],
@@ -56157,19 +56157,19 @@ export const HOBBIES = [
     "difficulty": "Orta",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.85,
       "creativity": 0.25,
       "physical_movement": 0.95,
       "discovery_curation": 0.15,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.35,
       "social_connection": 0.65
     },
     "budget": {
-      "tier": "high",
-      "initial_setup_min": 2550,
-      "monthly_recurring_min": 1600,
+      "tier": "medium",
+      "initial_setup_min": 3300,
+      "monthly_recurring_min": 1750,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -56189,19 +56189,19 @@ export const HOBBIES = [
       {
         "item": "Karate dojo aylık başlangıç üyeliği",
         "is_mandatory": true,
-        "approx_cost": 1600,
+        "approx_cost": 2000,
         "note": "Temel duruş ve blok açılarını doğru öğrenmek için hoca gözetiminde çalışman gerekir."
       },
       {
         "item": "Pamuklu hafif karategi ve beyaz kuşak",
         "is_mandatory": true,
-        "approx_cost": 950,
+        "approx_cost": 1300,
         "note": "Hareket özgürlüğü sunan hafif kumaşlı başlangıç karate kıyafetidir."
       },
       {
         "item": "Köpük el koruyucu ve dişlik",
         "is_mandatory": false,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "İlerleyen aylarda eşli kumite çalışmalarına geçtiğinde gerekli olur."
       }
     ],
@@ -56335,19 +56335,19 @@ export const HOBBIES = [
     "difficulty": "Orta",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.75,
       "creativity": 0.3,
-      "physical_movement": 1.0,
+      "physical_movement": 1,
       "discovery_curation": 0.15,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.25,
       "social_connection": 0.7
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 2400,
-      "monthly_recurring_min": 1500,
+      "initial_setup_min": 3100,
+      "monthly_recurring_min": 1650,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -56367,19 +56367,19 @@ export const HOBBIES = [
       {
         "item": "Tekvando salonu aylık başlangıç üyeliği",
         "is_mandatory": true,
-        "approx_cost": 1500,
+        "approx_cost": 1900,
         "note": "Ellik ve minder eşliğinde esneme ile temel tekme mekaniğini öğrenmeni sağlar."
       },
       {
         "item": "V-yaka dobok kıyafeti ve beyaz kuşak",
         "is_mandatory": true,
-        "approx_cost": 900,
+        "approx_cost": 1200,
         "note": "Tekme atarken kalça açılımını kısıtlamayan hafif ve nefes alan tekvando üniformasıdır."
       },
       {
         "item": "Tekme raketi (çift taraflı ellik)",
         "is_mandatory": false,
-        "approx_cost": 400,
+        "approx_cost": 550,
         "note": "Evde bir arkadaşınla veya duvar yanında isabet ve hız çalışmak için kullanışlıdır."
       }
     ],
@@ -56513,19 +56513,19 @@ export const HOBBIES = [
     "difficulty": "Zor",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.8,
       "creativity": 0.3,
-      "physical_movement": 1.0,
+      "physical_movement": 1,
       "discovery_curation": 0.1,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.15,
       "social_connection": 0.8
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1500,
-      "monthly_recurring_min": 1500,
+      "initial_setup_min": 1900,
+      "monthly_recurring_min": 1650,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -56545,19 +56545,19 @@ export const HOBBIES = [
       {
         "item": "Güreş kulübü aylık yetişkin antrenman aidatı",
         "is_mandatory": true,
-        "approx_cost": 1500,
+        "approx_cost": 1900,
         "note": "Mindere çıkış, eşli teknik öğrenme ve güvenli koçluk için kulüp kaydı şarttır."
       },
       {
         "item": "Kaymaz ince tabanlı güreş ayakkabısı",
         "is_mandatory": false,
-        "approx_cost": 1900,
+        "approx_cost": 2400,
         "note": "İlk derslere çorapsız veya temiz bez ayakkabıyla başlayabilir, devam edince güreş ayakkabısı alabilirsin."
       },
       {
         "item": "Dizlik ve kulak koruyucu",
         "is_mandatory": false,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Dalış (shoot) çalışmalarında diz kapağını ve sürtünmeye karşı kulaklarını korur."
       }
     ],
@@ -56691,19 +56691,19 @@ export const HOBBIES = [
     "difficulty": "Orta",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.65,
       "creativity": 0.8,
       "physical_movement": 0.95,
       "discovery_curation": 0.35,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.4,
       "social_connection": 0.9
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1700,
-      "monthly_recurring_min": 1700,
+      "initial_setup_min": 2150,
+      "monthly_recurring_min": 1850,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -56723,19 +56723,19 @@ export const HOBBIES = [
       {
         "item": "Capoeira grup dersi ilk ay katılım ücreti",
         "is_mandatory": true,
-        "approx_cost": 1700,
+        "approx_cost": 2150,
         "note": "Roda çemberinde müzikle birlikte hareket ve savunma diyaloglarını öğrenmeni sağlar."
       },
       {
         "item": "Rahat beyaz abada pantolon ve spor tişört",
         "is_mandatory": false,
-        "approx_cost": 750,
+        "approx_cost": 1000,
         "note": "İlk derslere esnek bir eşofmanla katılıp devam ettiğinde geleneksel pantolona geçebilirsin."
       },
       {
         "item": "Başlangıç için pandeiro veya berimbau enstrümanı",
         "is_mandatory": false,
-        "approx_cost": 1100,
+        "approx_cost": 1500,
         "note": "Derslerin müzik ve şarkı kısmında ritim tutmaya başladığında kendi enstrümanını edinebilirsin."
       }
     ],
@@ -56869,19 +56869,19 @@ export const HOBBIES = [
     "difficulty": "Orta",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.85,
       "creativity": 0.3,
       "physical_movement": 0.85,
       "discovery_curation": 0.2,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.6,
       "social_connection": 0.75
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1650,
-      "monthly_recurring_min": 1650,
+      "initial_setup_min": 2100,
+      "monthly_recurring_min": 1800,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -56901,19 +56901,19 @@ export const HOBBIES = [
       {
         "item": "Aikido dojo aylık temel eğitim ücreti",
         "is_mandatory": true,
-        "approx_cost": 1650,
+        "approx_cost": 2100,
         "note": "Eşli dairesel yönlendirme ve güvenli yuvarlanma dersleri için dojoya katılım gerekir."
       },
       {
         "item": "Pamuklu keikogi antrenman kıyafeti",
         "is_mandatory": false,
-        "approx_cost": 1100,
+        "approx_cost": 1500,
         "note": "İlk birkaç derse eşofmanla çıkıp devam ettiğinde beyaz keikogi alabilirsin."
       },
       {
         "item": "Ahşap bokken ve jo talim sopası",
         "is_mandatory": false,
-        "approx_cost": 850,
+        "approx_cost": 1150,
         "note": "Silahlı temel kesiş (suburi) çalışmalarına geçtiğinde hizalamayı kavramana yardım eder."
       }
     ],
@@ -57047,19 +57047,19 @@ export const HOBBIES = [
     "difficulty": "Zor",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.9,
       "creativity": 0.2,
       "physical_movement": 0.9,
       "discovery_curation": 0.25,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.2,
       "social_connection": 0.75
     },
     "budget": {
-      "tier": "high",
-      "initial_setup_min": 3150,
-      "monthly_recurring_min": 1800,
+      "tier": "medium",
+      "initial_setup_min": 3950,
+      "monthly_recurring_min": 2000,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -57079,19 +57079,19 @@ export const HOBBIES = [
       {
         "item": "Kendo kulübü başlangıç dönemi aylık üyeliği",
         "is_mandatory": true,
-        "approx_cost": 1800,
+        "approx_cost": 2250,
         "note": "İlk aylarda zırhsız (bogu olmadan) temel ayak ve kesme mekaniği grup içinde öğretilir."
       },
       {
         "item": "39 numara bambu shinai ve koruyucu kılıf",
         "is_mandatory": true,
-        "approx_cost": 1350,
+        "approx_cost": 1700,
         "note": "Yetişkinler için standart boy bambu talim kılıcıdır; kulüp başlangıçta ödünç de verebilir."
       },
       {
         "item": "Kendo gi ve hakama kıyafet seti",
         "is_mandatory": false,
-        "approx_cost": 2800,
+        "approx_cost": 3300,
         "note": "İlk 1-2 ay eşofmanla çalışabilir, ardından geleneksel lacivert kıyafete geçebilirsin."
       }
     ],
@@ -57225,18 +57225,18 @@ export const HOBBIES = [
     "difficulty": "Orta",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.85,
       "creativity": 0.35,
       "physical_movement": 0.85,
       "discovery_curation": 0.1,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.35,
       "social_connection": 0.2
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1450,
+      "initial_setup_min": 1850,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -57257,19 +57257,19 @@ export const HOBBIES = [
       {
         "item": "Ahşap denge tahtası ve sert silindir rulo seti",
         "is_mandatory": true,
-        "approx_cost": 1450,
+        "approx_cost": 1850,
         "note": "Altında kayma durdurucu stoperleri olan başlangıç dostu setler en güvenli tercihtir."
       },
       {
         "item": "İnce dokuma halı veya kauçuk zemin matı",
         "is_mandatory": false,
-        "approx_cost": 380,
+        "approx_cost": 550,
         "note": "Silindirin parkede çok hızlı kaymasını yavaşlatır ve alt kata giden sesi azaltır."
       },
       {
         "item": "Bilek ve diz koruyucu set",
         "is_mandatory": false,
-        "approx_cost": 420,
+        "approx_cost": 600,
         "note": "Tahtayı serbest alanda sürerken düşüş güvenini artırır."
       }
     ],
@@ -57403,18 +57403,18 @@ export const HOBBIES = [
     "difficulty": "Zor",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.9,
       "creativity": 0.45,
       "physical_movement": 0.95,
       "discovery_curation": 0.2,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.25,
       "social_connection": 0.4
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 5450,
+      "initial_setup_min": 6600,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -57435,19 +57435,19 @@ export const HOBBIES = [
       {
         "item": "20 inç başlangıç tek tekerlekli bisikleti",
         "is_mandatory": true,
-        "approx_cost": 4500,
+        "approx_cost": 5300,
         "note": "20 inç jant boyu manevra ve düşüş kontrolü için en ideal öğrenme ölçüsüdür."
       },
       {
         "item": "Kask, bilek koruyucu ve dizlik seti",
         "is_mandatory": true,
-        "approx_cost": 950,
+        "approx_cost": 1300,
         "note": "Özellikle bilek koruyucular ilk hafta öne düşmelerde ellerini korur."
       },
       {
         "item": "Bisiklet pompası ve alyan takımı",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Sele yüksekliğini ve lastik basıncını ayarlamak için gerekir."
       }
     ],
@@ -57581,18 +57581,18 @@ export const HOBBIES = [
     "difficulty": "Kolay",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.85,
       "creativity": 0.15,
       "physical_movement": 0.65,
       "discovery_curation": 0.1,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.3,
       "social_connection": 0.45
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 550,
+      "initial_setup_min": 750,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -57613,13 +57613,13 @@ export const HOBBIES = [
       {
         "item": "12'li sportif hız bardağı (speed stacks) seti",
         "is_mandatory": true,
-        "approx_cost": 550,
+        "approx_cost": 750,
         "note": "Altındaki hava tahliye delikleri sayesinde bardaklar birbirine vakumlanmaz ve hızla ayrılır."
       },
       {
         "item": "Zamanlayıcı mat ve dokunmatik kronometre",
         "is_mandatory": false,
-        "approx_cost": 950,
+        "approx_cost": 1300,
         "note": "İlk başta telefon kronometresi yeterli olsa da ilerledikçe resmi süre tutmak için mat kullanabilirsin."
       }
     ],
@@ -57753,18 +57753,18 @@ export const HOBBIES = [
     "difficulty": "Kolay",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.8,
       "creativity": 0.65,
       "physical_movement": 0.55,
       "discovery_curation": 0.2,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.6,
       "social_connection": 0.3
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 600,
+      "initial_setup_min": 900,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -57785,19 +57785,19 @@ export const HOBBIES = [
       {
         "item": "Rulmanlı başlangıç yo-yosu (responsive)",
         "is_mandatory": true,
-        "approx_cost": 480,
+        "approx_cost": 700,
         "note": "Çektiğinde eline geri dönen (responsive) rulmanlı model temel numaralar için en doğrusudur."
       },
       {
         "item": "10'lu yedek polyester yo-yo ipi paketi",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "İpler sürtünmeden aşınıp düğümlenebildiği için yedek ip seti mutlaka yanında olmalıdır."
       },
       {
         "item": "İleri seviye metal unresponsive yo-yo ve rulman yağı",
         "is_mandatory": false,
-        "approx_cost": 1100,
+        "approx_cost": 1500,
         "note": "Bind hareketini öğrendikten sonra uzun ip numaraları için geçiş yapabilirsin."
       }
     ],
@@ -57931,18 +57931,18 @@ export const HOBBIES = [
     "difficulty": "Kolay",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.85,
       "creativity": 0.6,
       "physical_movement": 0.6,
       "discovery_curation": 0.15,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.55,
       "social_connection": 0.4
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 650,
+      "initial_setup_min": 850,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -57963,13 +57963,13 @@ export const HOBBIES = [
       {
         "item": "Kayın ağacından tutuş kaplamalı başlangıç kendaması",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Mat veya kauçuk tutuşlu (sticky paint) tama topuna sahip modeller ilk dengeleri kolaylaştırır."
       },
       {
         "item": "Yedek kendama ipi ve rulman/boncuk seti",
         "is_mandatory": false,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "İp yıprandığında kolayca değiştirip oynamaya devam etmeni sağlar."
       }
     ],
@@ -58108,14 +58108,14 @@ export const HOBBIES = [
       "creativity": 0.35,
       "physical_movement": 0.75,
       "discovery_curation": 0.85,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.9,
       "social_connection": 0.7
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 4400,
-      "monthly_recurring_min": 600,
+      "initial_setup_min": 5300,
+      "monthly_recurring_min": 700,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -58135,25 +58135,25 @@ export const HOBBIES = [
       {
         "item": "2 kişilik 3 mevsim kubbe çadır",
         "is_mandatory": true,
-        "approx_cost": 2600,
+        "approx_cost": 3050,
         "note": "Tek başına konaklarken eşyalarını da içine koyabileceğin ferah ve kurulumu kolay bir boyut sunar."
       },
       {
         "item": "Isı yalıtımlı köpük mat ve sentetik uyku tulumu",
         "is_mandatory": true,
-        "approx_cost": 1800,
+        "approx_cost": 2250,
         "note": "Gece soğuğu yukarıdan değil yerden gelir; mat olmadan tulum tek başına ısıtmaz."
       },
       {
         "item": "Kafa feneri ve taşınabilir kamp ocağı seti",
         "is_mandatory": false,
-        "approx_cost": 950,
+        "approx_cost": 1300,
         "note": "Karanlıkta iki elin serbest kalır ve ateş yakmanın yasak olduğu alanlarda sıcak içecek hazırlarsın."
       },
       {
         "item": "Katlanır kamp sandalyesi",
         "is_mandatory": false,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Uzun doğa akşamlarında belini yormadan manzara izlemek için büyük konfor sağlar."
       }
     ],
@@ -58292,14 +58292,14 @@ export const HOBBIES = [
       "creativity": 0.25,
       "physical_movement": 0.9,
       "discovery_curation": 0.75,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.4,
       "social_connection": 0.65
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 560,
-      "monthly_recurring_min": 200,
+      "initial_setup_min": 800,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -58319,19 +58319,19 @@ export const HOBBIES = [
       {
         "item": "Şeffaf tabanlı plaka pusula",
         "is_mandatory": true,
-        "approx_cost": 420,
+        "approx_cost": 600,
         "note": "Harita üzerine koyup kuzeyi sabitlemek için şeffaf cetvelli model seç."
       },
       {
         "item": "Güvenlik düdüğü ve şeffaf harita kılıfı",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Yağmurda ve terde haritanın ıslanmasını önler, acil durumda ses duyurur."
       },
       {
         "item": "Bilek destekli arazi koşu ayakkabısı",
         "is_mandatory": false,
-        "approx_cost": 2600,
+        "approx_cost": 3050,
         "note": "Toprak ve nemli patikalarda kaymayı azaltır; başlangıçta mevcut spor ayakkabın yeter."
       }
     ],
@@ -58511,7 +58511,7 @@ export const HOBBIES = [
       {
         "item": "Kutulara bırakmak için minik takas objeleri ve yedek kütük kağıdı",
         "is_mandatory": false,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Orta boy kutulardan bir hatıra alırsan yerine aynı değerde küçük bir şey bırakırsın."
       }
     ],
@@ -58652,14 +58652,14 @@ export const HOBBIES = [
       "creativity": 0.3,
       "physical_movement": 0.8,
       "discovery_curation": 0.65,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.6,
       "social_connection": 0.8
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 7900,
-      "monthly_recurring_min": 2500,
+      "initial_setup_min": 8900,
+      "monthly_recurring_min": 2750,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -58679,19 +58679,19 @@ export const HOBBIES = [
       {
         "item": "Temel başlangıç yelken eğitimi (tekne ve can yeleği dahil)",
         "is_mandatory": true,
-        "approx_cost": 6500,
+        "approx_cost": 7150,
         "note": "İlk aşamada tekne satın almak yerine kulüp veya okul teknesiyle güvenli başlangıç yap."
       },
       {
         "item": "Kaymaz tabanlı deniz ayakkabısı ve parmaksız yelken eldiveni",
         "is_mandatory": true,
-        "approx_cost": 1400,
+        "approx_cost": 1750,
         "note": "Islak güvertede tutunmayı sağlar ve halat çekişlerinde avuç içini korur."
       },
       {
         "item": "Rüzgâr geçirmez ince denizci yağmurluğu",
         "is_mandatory": false,
-        "approx_cost": 2200,
+        "approx_cost": 2750,
         "note": "Deniz üzerindeki rüzgâr serinliğine ve sıçrayan dalgalara karşı korur."
       }
     ],
@@ -58832,14 +58832,14 @@ export const HOBBIES = [
       "creativity": 0.25,
       "physical_movement": 0.95,
       "discovery_curation": 0.45,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.45,
       "social_connection": 0.55
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 5500,
-      "monthly_recurring_min": 1800,
+      "initial_setup_min": 6600,
+      "monthly_recurring_min": 2000,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -58859,19 +58859,19 @@ export const HOBBIES = [
       {
         "item": "Başlangıç rüzgâr sörfü dersi ve geniş tahta ekipman kirası",
         "is_mandatory": true,
-        "approx_cost": 4200,
+        "approx_cost": 4950,
         "note": "İlk hafta 180–220 litre hacimli geniş okul tahtaları ve hafif eğitim yelkeni kiralamak şarttır."
       },
       {
         "item": "Neopren deniz patiği ve UV korumalı likra tişört",
         "is_mandatory": true,
-        "approx_cost": 1300,
+        "approx_cost": 1650,
         "note": "Tahta üzerinde kaymayı ve güneş-rüzgâr yanıklarını önler."
       },
       {
         "item": "Bel trapezi (harness)",
         "is_mandatory": false,
-        "approx_cost": 3200,
+        "approx_cost": 3750,
         "note": "İlk birkaç kursu kol gücünle atlatıp planya aşamasına geçtiğinde alınır."
       }
     ],
@@ -59012,14 +59012,14 @@ export const HOBBIES = [
       "creativity": 0.35,
       "physical_movement": 0.95,
       "discovery_curation": 0.45,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.55,
       "social_connection": 0.6
     },
     "budget": {
-      "tier": "high",
-      "initial_setup_min": 4000,
-      "monthly_recurring_min": 1500,
+      "tier": "medium",
+      "initial_setup_min": 4850,
+      "monthly_recurring_min": 1650,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -59039,19 +59039,19 @@ export const HOBBIES = [
       {
         "item": "Başlangıç dalga sörfü dersi ve köpük sörf tahtası (soft-top) kirası",
         "is_mandatory": true,
-        "approx_cost": 3200,
+        "approx_cost": 3750,
         "note": "İlk aşamada kalın ve yumuşak yüzeyli 8–9 feet köpük tahtalar düşme darbesini azaltır."
       },
       {
         "item": "Likra sörf tişörtü ve ayak tasması (leash) kirası/uyumu",
         "is_mandatory": true,
-        "approx_cost": 800,
+        "approx_cost": 1100,
         "note": "Göğüs sürtünmesini önler ve tahtanın senden uzaklaşmamasını sağlar."
       },
       {
         "item": "Serin sular için 3/2 mm neopren wetsuit",
         "is_mandatory": false,
-        "approx_cost": 4500,
+        "approx_cost": 5300,
         "note": "Karadeniz gibi dalga sezonunun serin olduğu kıyılarda su içinde konfor sağlar."
       }
     ],
@@ -59187,19 +59187,19 @@ export const HOBBIES = [
     "difficulty": "Orta",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.85,
       "creativity": 0.15,
       "physical_movement": 0.7,
       "discovery_curation": 0.95,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.8,
       "social_connection": 0.75
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 10100,
-      "monthly_recurring_min": 2000,
+      "initial_setup_min": 11350,
+      "monthly_recurring_min": 2200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -59219,19 +59219,19 @@ export const HOBBIES = [
       {
         "item": "Deneme dalışı veya 1 yıldız temel dalış kursu paketi (tüm ağır ekipman dahil)",
         "is_mandatory": true,
-        "approx_cost": 8500,
+        "approx_cost": 9350,
         "note": "Tüp, regülatör, BCD yelek ve elbise dalış merkezince sağlanır; önce sertifika eğitimi al."
       },
       {
         "item": "Yüz yapına uygun kişisel silikon dalış maskesi ve şnorkel",
         "is_mandatory": true,
-        "approx_cost": 1600,
+        "approx_cost": 2000,
         "note": "Su sızdırmayan kişisel maske dalış konforunun yarısıdır; kayışsız vakum testiyle seç."
       },
       {
         "item": "Dalış bilgisayarı (saat)",
         "is_mandatory": false,
-        "approx_cost": 7500,
+        "approx_cost": 8250,
         "note": "Başlangıç kursunda eğitmen veya kiralık bilgisayar yeter; sertifika sonrası alınır."
       }
     ],
@@ -59367,19 +59367,19 @@ export const HOBBIES = [
     "difficulty": "Kolay",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.55,
       "creativity": 0.15,
       "physical_movement": 0.7,
       "discovery_curation": 0.9,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.85,
       "social_connection": 0.45
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 2200,
-      "monthly_recurring_min": 150,
+      "initial_setup_min": 2900,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -59399,19 +59399,19 @@ export const HOBBIES = [
       {
         "item": "Silikon etekli temperli cam maske ve kuru valfli şnorkel",
         "is_mandatory": true,
-        "approx_cost": 1250,
+        "approx_cost": 1600,
         "note": "Ucuz plastik yerine yumuşak silikon maske ve su girişini kesen kuru valfli şnorkel seç."
       },
       {
         "item": "Kısa esnek şnorkel paleti",
         "is_mandatory": true,
-        "approx_cost": 950,
+        "approx_cost": 1300,
         "note": "Akıntıya karşı yorulmadan dengede kalmanı ve sessizce ilerlemeni sağlar."
       },
       {
         "item": "Uzun kollu UV korumalı yüzme tişörtü (rashguard)",
         "is_mandatory": false,
-        "approx_cost": 750,
+        "approx_cost": 1000,
         "note": "Su yüzeyinde sırtın güneş yanığından korunmasını sağlar; krem denizi kirletmez."
       }
     ],
@@ -59547,19 +59547,19 @@ export const HOBBIES = [
     "difficulty": "Orta",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.8,
       "creativity": 0.15,
       "physical_movement": 0.85,
       "discovery_curation": 0.45,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.7,
       "social_connection": 0.75
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 8500,
-      "monthly_recurring_min": 3000,
+      "initial_setup_min": 10300,
+      "monthly_recurring_min": 3300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -59579,25 +59579,25 @@ export const HOBBIES = [
       {
         "item": "Başlangıç manej binicilik ders paketi (4–5 ders)",
         "is_mandatory": true,
-        "approx_cost": 4800,
+        "approx_cost": 5650,
         "note": "Eğitmen ve lonj ipi gözetiminde temel dengeyi kurmadan tek başına araziye çıkma."
       },
       {
         "item": "Kişisel güvenlik kaskı (tog)",
         "is_mandatory": true,
-        "approx_cost": 1900,
+        "approx_cost": 2400,
         "note": "Baş ölçüne tam oturan kask ilk derslerde ödünç alınsa da hijyen ve güvenlik için kişisel olması idealdir."
       },
       {
         "item": "Topuklu bilekli binici botu veya çizmesi",
         "is_mandatory": true,
-        "approx_cost": 1800,
+        "approx_cost": 2250,
         "note": "Hafif topuk, ayağının üzenginin içinden tamamen kayıp sıkışmasını engeller."
       },
       {
         "item": "Diz içi destekli binici pantolonu (külot) ve eldiven",
         "is_mandatory": false,
-        "approx_cost": 1500,
+        "approx_cost": 1900,
         "note": "İlk aşamada esnek dikişsiz tayt/eşofmanla da idare edilebilir; sürtünmeyi azaltır."
       }
     ],
@@ -59733,19 +59733,19 @@ export const HOBBIES = [
     "difficulty": "Orta",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.8,
       "creativity": 0.2,
       "physical_movement": 0.95,
       "discovery_curation": 0.45,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.45,
       "social_connection": 0.7
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 5900,
-      "monthly_recurring_min": 3500,
+      "initial_setup_min": 7400,
+      "monthly_recurring_min": 3850,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -59765,25 +59765,25 @@ export const HOBBIES = [
       {
         "item": "Başlangıç seviye kayak dersi (1–2 saat birebir veya küçük grup)",
         "is_mandatory": true,
-        "approx_cost": 2500,
+        "approx_cost": 3150,
         "note": "İlk gün profesyonel eğitimle kar sapanı ve frenlemeyi öğrenmek sakatlanma riskini önler."
       },
       {
         "item": "Kayak takımı, baton ve bot günlük kirası",
         "is_mandatory": true,
-        "approx_cost": 1800,
+        "approx_cost": 2250,
         "note": "İlk birkaç sezonda kendi takımını taşımak yerine pist başında boyuna göre kiralamak çok daha pratiktir."
       },
       {
         "item": "Su geçirmez kayak eldiveni ve kar gözlüğü (goggle)",
         "is_mandatory": true,
-        "approx_cost": 1600,
+        "approx_cost": 2000,
         "note": "Kiralanmayan kişisel ekipmanlardır; rüzgâr ve UV yansımasına karşı gözlerini korur."
       },
       {
         "item": "Kayak kaskı ve termal içlik katmanı",
         "is_mandatory": false,
-        "approx_cost": 2100,
+        "approx_cost": 2650,
         "note": "Kaskı kayak kiralama yerinden ekleyebilir, terletmeyen termal içlikle soğuğu kesersin."
       }
     ],
@@ -59919,19 +59919,19 @@ export const HOBBIES = [
     "difficulty": "Zor",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.8,
       "creativity": 0.3,
       "physical_movement": 0.95,
       "discovery_curation": 0.4,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.4,
       "social_connection": 0.7
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 6200,
-      "monthly_recurring_min": 3500,
+      "initial_setup_min": 7600,
+      "monthly_recurring_min": 3850,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -59951,25 +59951,25 @@ export const HOBBIES = [
       {
         "item": "Temel snowboard dersi (2 saatlik başlangıç eğitimi)",
         "is_mandatory": true,
-        "approx_cost": 2600,
+        "approx_cost": 3050,
         "note": "Kenar takılmasını (catch an edge) önlemenin mantığını bir eğitmenle öğrenmek ilk günü kurtarır."
       },
       {
         "item": "Snowboard tahtası, bağlama ve bot kirası",
         "is_mandatory": true,
-        "approx_cost": 1900,
+        "approx_cost": 2400,
         "note": "Boyuna (çene-burun arası) ve baskın ayağına (Regular/Goofy) göre ayarlanır."
       },
       {
         "item": "Bilek koruyucu, kask kirası ve kar gözlüğü (goggle)",
         "is_mandatory": true,
-        "approx_cost": 1700,
+        "approx_cost": 2150,
         "note": "Düşüşlerde bilek incinmesini önlemek için bileklik başlangıçta çok kritiktir."
       },
       {
         "item": "Dolgulu koruma şortu (impact shorts)",
         "is_mandatory": false,
-        "approx_cost": 1400,
+        "approx_cost": 1750,
         "note": "İlk günlerde topuk kenarı düşüşlerinde kuyruk sokumu ağrısını ciddi ölçüde azaltır."
       }
     ],
@@ -60110,14 +60110,14 @@ export const HOBBIES = [
       "creativity": 0.15,
       "physical_movement": 0.85,
       "discovery_curation": 0.95,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.3,
       "social_connection": 0.85
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 4400,
-      "monthly_recurring_min": 800,
+      "initial_setup_min": 5600,
+      "monthly_recurring_min": 950,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -60137,25 +60137,25 @@ export const HOBBIES = [
       {
         "item": "Dayanıklı dağcılık/mağara kaskı ve su geçirmez kafa feneri",
         "is_mandatory": true,
-        "approx_cost": 2100,
+        "approx_cost": 2650,
         "note": "Karanlıkta kafa darbesini önler; yanında mutlaka ikinci bir yedek fener ve pil taşı."
       },
       {
         "item": "Çamur tutmayan dayanıklı tulum/iş pantolonu ve tırtıklı taban bot",
         "is_mandatory": true,
-        "approx_cost": 1400,
+        "approx_cost": 1750,
         "note": "Islak ve çamurlu kayalarda kaymaz tutuş ve sürtünmeye karşı koruma sağlar."
       },
       {
         "item": "Yerel mağaracılık kulübü başlangıç etkinliği/eğitimi katılım payı",
         "is_mandatory": true,
-        "approx_cost": 900,
+        "approx_cost": 1200,
         "note": "İpsiz yatay mağaralara dahi daima yetkili kulüp ekibiyle ve eğitimle girilmelidir."
       },
       {
         "item": "Tek ip tekniği (SRT) emniyet kemeri ve jumar seti",
         "is_mandatory": false,
-        "approx_cost": 7500,
+        "approx_cost": 8250,
         "note": "Dikey inişli mağaralara geçmeden önce kulüp eğitiminde ekipmanla tanıştıktan sonra alınır."
       }
     ],
@@ -60291,19 +60291,19 @@ export const HOBBIES = [
     "difficulty": "Zor",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.85,
       "creativity": 0.2,
       "physical_movement": 0.95,
       "discovery_curation": 0.85,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.3,
       "social_connection": 0.85
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 5000,
-      "monthly_recurring_min": 1500,
+      "initial_setup_min": 6000,
+      "monthly_recurring_min": 1650,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -60323,19 +60323,19 @@ export const HOBBIES = [
       {
         "item": "Rehberli başlangıç kanyon geçişi ve neopren/kask/emniyet kirası",
         "is_mandatory": true,
-        "approx_cost": 3400,
+        "approx_cost": 4000,
         "note": "İlk kanyon geçişleri mutlaka lisanslı rehber ve ortak teknik ekipmanla yapılır."
       },
       {
         "item": "Su tahliyeli yüksek tutuşlu kanyon/outdoor ayakkabısı",
         "is_mandatory": true,
-        "approx_cost": 1600,
+        "approx_cost": 2000,
         "note": "Islak ve yosunlu kayada kaymayan taban kanyon geçişinin en önemli güvenliğidir."
       },
       {
         "item": "Su geçirmez kanyon çantası (dry bag)",
         "is_mandatory": false,
-        "approx_cost": 1100,
+        "approx_cost": 1500,
         "note": "Yedek atıştırmalık, düdük ve ilk yardım kitini kuru tutmak için ilerleyen turlarda alınır."
       }
     ],
@@ -60471,19 +60471,19 @@ export const HOBBIES = [
     "difficulty": "Zor",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.95,
       "creativity": 0.2,
       "physical_movement": 0.75,
       "discovery_curation": 0.65,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.65,
       "social_connection": 0.75
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 17700,
-      "monthly_recurring_min": 2000,
+      "initial_setup_min": 19750,
+      "monthly_recurring_min": 2200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -60503,19 +60503,19 @@ export const HOBBIES = [
       {
         "item": "THK/FAI onaylı P2 başlangıç yer eğitimi ve ilk uçuşlar kursu (kanat dahil)",
         "is_mandatory": true,
-        "approx_cost": 14500,
+        "approx_cost": 16000,
         "note": "Eğitimin ilk aylarında okulun güvenli başlangıç (EN-A) kanatlarıyla uçulur; asla eğitimsiz kanat alma."
       },
       {
         "item": "Bilek destekli yüksek boğazlı yürüyüş botu",
         "is_mandatory": true,
-        "approx_cost": 3200,
+        "approx_cost": 3750,
         "note": "İniş ve kalkış koşularında ayak bileğini burkulmalara karşı korur."
       },
       {
         "item": "İnce uçuş eldiveni ve rüzgâr kesen ceket",
         "is_mandatory": false,
-        "approx_cost": 1600,
+        "approx_cost": 2000,
         "note": "Havada yüksek rüzgâr soğuğuna ve iplerin el kesmesine karşı konfor sağlar."
       }
     ],
@@ -60656,14 +60656,14 @@ export const HOBBIES = [
       "creativity": 0.45,
       "physical_movement": 0.35,
       "discovery_curation": 0.65,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.9,
       "social_connection": 0.25
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 700,
-      "monthly_recurring_min": 120,
+      "initial_setup_min": 950,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -60683,25 +60683,25 @@ export const HOBBIES = [
       {
         "item": "Drenaj delikli 3 adet orta boy saksı ve altlık (en az 5–10 L)",
         "is_mandatory": true,
-        "approx_cost": 360,
+        "approx_cost": 500,
         "note": "Altında su tahliye deliği olmayan saksılar kök çürümesine yol açar."
       },
       {
         "item": "Torf, kokopit ve perlit karışımlı sebze toprağı (20 L)",
         "is_mandatory": true,
-        "approx_cost": 190,
+        "approx_cost": 250,
         "note": "Bahçe toprağı saksıda betonlaşır; mutlaka hafif ve hava alan saksı harcı seç."
       },
       {
         "item": "Çeri domates fidesi, fesleğen ve kıvırcık marul tohumu",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Yeni başlayanlar için en hızlı ve keyifli sonuç veren başlangıç üçlüsüdür."
       },
       {
         "item": "Solucan gübresi (1 kg) ve ince uçlu sulama kabı",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Toprağı besler ve yaprakları ıslatmadan doğrudan köke su vermeni sağlar."
       }
     ],
@@ -60842,13 +60842,13 @@ export const HOBBIES = [
       "creativity": 0.25,
       "physical_movement": 0.6,
       "discovery_curation": 0.95,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.85,
       "social_connection": 0.35
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1920,
+      "initial_setup_min": 2400,
       "monthly_recurring_min": 50,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -60869,19 +60869,19 @@ export const HOBBIES = [
       {
         "item": "Yakın odaklı hafif el dürbünü (ör. 8x25 veya 8x32, yakın odak < 2 m)",
         "is_mandatory": true,
-        "approx_cost": 1800,
+        "approx_cost": 2200,
         "note": "Kelebekleri ürkütmeden 2–3 metre öteden kanat beneklerini net görmek için yakın odak mesafeli dürbün seç."
       },
       {
         "item": "Cep arazi not defteri ve kurşun kalem",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Kanat rengi, konduğu bitki ve uçuş davranışını anında kaydetmeni sağlar."
       },
       {
         "item": "Türkiye Kelebekleri saha rehberi kitabı",
         "is_mandatory": false,
-        "approx_cost": 550,
+        "approx_cost": 700,
         "note": "Çevrimdışı tür teşhisinde ve benzer türleri ayırmada çok yardımcı olur."
       }
     ],
@@ -61022,14 +61022,14 @@ export const HOBBIES = [
       "creativity": 0.3,
       "physical_movement": 0.15,
       "discovery_curation": 0.75,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.85,
       "social_connection": 0.2
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 670,
-      "monthly_recurring_min": 80,
+      "initial_setup_min": 950,
+      "monthly_recurring_min": 100,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -61049,25 +61049,25 @@ export const HOBBIES = [
       {
         "item": "Phalaenopsis (güve orkidesi) başlangıç bitkisi",
         "is_mandatory": true,
-        "approx_cost": 420,
+        "approx_cost": 600,
         "note": "Kökleri şeffaf saksıdan yeşil veya gümüş gri görünebilen sağlıklı bir birey seç."
       },
       {
         "item": "Çam kabuğu ağırlıklı orkide harcı (3 litre)",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Normal çiçek toprağı kökleri çürütür; mutlaka hava alan iri kabuk karışımı kullan."
       },
       {
         "item": "Şeffaf hava delikli orkide saksısı ve sıvı orkide besini",
         "is_mandatory": true,
-        "approx_cost": 110,
+        "approx_cost": 150,
         "note": "Köklerin fotosentez yapması ve nem takibi için şeffaf saksı şarttır."
       },
       {
         "item": "İnce uçlu budama makası ve tarçın",
         "is_mandatory": false,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Çürük kök kesiminde dezenfekte makas ve yara yerine toz tarçın işe yarar."
       }
     ],
@@ -61207,14 +61207,14 @@ export const HOBBIES = [
       "creativity": 0.25,
       "physical_movement": 0.35,
       "discovery_curation": 0.5,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.6,
       "social_connection": 0.2
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 310,
-      "monthly_recurring_min": 40,
+      "initial_setup_min": 450,
+      "monthly_recurring_min": 50,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -61234,19 +61234,19 @@ export const HOBBIES = [
       {
         "item": "Hava delikli 30-50 litre kapaklı kompost kovası veya balkona uygun plastik kutu",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Alt ve yan duvarlarında hava sirkülasyonu ve sıvı tahliyesi için küçük delikler açılabilir."
       },
       {
         "item": "Kurutulmuş talaş, kokopit veya kuru yaprak başlangıç paketi",
         "is_mandatory": true,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Mutfak atıklarının kokmaması için karbon kaynağı (kahverengi malzeme) bulundurmalısın."
       },
       {
         "item": "El küreği ve bahçe eldiveni",
         "is_mandatory": false,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Haftalık havalandırma ve karıştırma işlemlerini temiz yapmanı sağlar."
       }
     ],
@@ -61387,14 +61387,14 @@ export const HOBBIES = [
       "creativity": 0.3,
       "physical_movement": 0.2,
       "discovery_curation": 0.9,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.65,
       "social_connection": 0.75
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 210,
-      "monthly_recurring_min": 30,
+      "initial_setup_min": 350,
+      "monthly_recurring_min": 50,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -61414,19 +61414,19 @@ export const HOBBIES = [
       {
         "item": "Küçük kraft kağıt tohum zarfları (50'li paket)",
         "is_mandatory": true,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Plastik poşet nem hapsedip küf yapar; nefes alan kağıt zarf tercih et."
       },
       {
         "item": "Hava geçirmez cam kavanoz ve silika jel paketleri",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Kağıt zarfları serin ve kuru saklamak için dış koruma sağlar."
       },
       {
         "item": "Suya dayanıklı kalem ve ince tel süzgeç",
         "is_mandatory": false,
-        "approx_cost": 85,
+        "approx_cost": 150,
         "note": "Domates veya salatalık tohumlarını yıkayıp ayırmak ve etiketleri silinmez yazmak için."
       }
     ],
@@ -61566,14 +61566,14 @@ export const HOBBIES = [
       "creativity": 0.4,
       "physical_movement": 0.15,
       "discovery_curation": 0.65,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.55,
       "social_connection": 0.2
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 890,
-      "monthly_recurring_min": 150,
+      "tier": "low",
+      "initial_setup_min": 1200,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -61593,25 +61593,25 @@ export const HOBBIES = [
       {
         "item": "A+B sıvı hidroponik besin çözeltisi seti (2x500 ml)",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Normal toprak gübresi suda çökelir; mutlaka topraksız tarıma özel A+B besin kullan."
       },
       {
         "item": "File saksılar (5 cm) ve kil bilyesi veya taş yünü küpleri",
         "is_mandatory": true,
-        "approx_cost": 190,
+        "approx_cost": 250,
         "note": "Kökleri dik tutarken suya ve havaya serbestçe ulaşmalarını sağlar."
       },
       {
         "item": "Dijital pH / EC ölçüm kalemi ve ışık geçirmeyen kap",
         "is_mandatory": true,
-        "approx_cost": 380,
+        "approx_cost": 500,
         "note": "Suyun pH'ı 5.5–6.5 aralığında olmazsa bitki besini ememez; koyu kap yosunlaşmayı önler."
       },
       {
         "item": "Tam spektrumlu bitki büyütme LED lambası (15-20W)",
         "is_mandatory": false,
-        "approx_cost": 450,
+        "approx_cost": 600,
         "note": "Güneşsiz mutfak köşesinde veya kış aylarında yapraklı yeşillikler için gerekir."
       }
     ],
@@ -61752,14 +61752,14 @@ export const HOBBIES = [
       "creativity": 0.9,
       "physical_movement": 0.15,
       "discovery_curation": 0.7,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.8,
       "social_connection": 0.25
     },
     "budget": {
-      "tier": "high",
-      "initial_setup_min": 3150,
-      "monthly_recurring_min": 250,
+      "tier": "medium",
+      "initial_setup_min": 3950,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -61779,25 +61779,25 @@ export const HOBBIES = [
       {
         "item": "30-40 litre ekstra berrak cam nano akvaryum ve şelale filtre",
         "is_mandatory": true,
-        "approx_cost": 1650,
+        "approx_cost": 2000,
         "note": "Kayıtsız şartsız düz şeffaf cam derinlik algısını katlar; düşük debili şelale filtre sessiz çalışır."
       },
       {
         "item": "Bitkili akvaryum LED aydınlatması",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Yosun patlamasını önlemek için zamanlayıcı prizle günde 6-7 saat sabit çalıştır."
       },
       {
         "item": "Aktif bitki kumu (3 kg) + doğal kaya ve kök (hardscape)",
         "is_mandatory": true,
-        "approx_cost": 620,
+        "approx_cost": 800,
         "note": "Dragon stone veya lav kayası ile mangrov kökü üçgen ya da ada kompozisyonu kurmanı sağlar."
       },
       {
         "item": "Uzun paslanmaz cımbız ve kolay başlangıç bitkileri (Anubias, Java Fern, Moss)",
         "is_mandatory": true,
-        "approx_cost": 230,
+        "approx_cost": 300,
         "note": "CO2 tüpü gerektirmeyen düşük gereksinimli bitkilerle başlamak başarı şansını artırır."
       }
     ],
@@ -61937,14 +61937,14 @@ export const HOBBIES = [
       "creativity": 0.45,
       "physical_movement": 0.15,
       "discovery_curation": 0.8,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.9,
       "social_connection": 0.25
     },
     "budget": {
-      "tier": "high",
-      "initial_setup_min": 2720,
-      "monthly_recurring_min": 220,
+      "tier": "medium",
+      "initial_setup_min": 3400,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -61964,25 +61964,25 @@ export const HOBBIES = [
       {
         "item": "50-60 litre akvaryum, filtre ve termostatlı ısıtıcı seti",
         "is_mandatory": true,
-        "approx_cost": 2200,
+        "approx_cost": 2700,
         "note": "Küçük fanuslar balıklar için işkencedir; su değerlerinin sabit kalması için en az 40-50 litre seç."
       },
       {
         "item": "Doğal dere kumu, su düzenleyici (klorsuzlaştırıcı) ve bakteri kültürü",
         "is_mandatory": true,
-        "approx_cost": 360,
+        "approx_cost": 500,
         "note": "Renkli boyalı taşlar suya salınım yapar; daima doğal kum kullan."
       },
       {
         "item": "Dip çekim sifonu, cam termometre ve kaliteli pul/granül yem",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 200,
         "note": "Isıyı sürekli görebilmek ve haftalık su değişimini kolaylaştırmak için temeldir."
       },
       {
         "item": "Basit su testi kiti (nitrit/nitrat şeritleri)",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Balıkları eklemeden önce azot döngüsünün tamamlandığını görmeni sağlar."
       }
     ],
@@ -62123,14 +62123,14 @@ export const HOBBIES = [
       "creativity": 0.25,
       "physical_movement": 0.55,
       "discovery_curation": 0.85,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.4,
       "social_connection": 0.5
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 4650,
-      "monthly_recurring_min": 300,
+      "initial_setup_min": 5600,
+      "monthly_recurring_min": 400,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -62150,19 +62150,19 @@ export const HOBBIES = [
       {
         "item": "Tam boy arıcı maskeli tulumu ve deri arıcı eldiveni",
         "is_mandatory": true,
-        "approx_cost": 1150,
+        "approx_cost": 1500,
         "note": "İlk kovan ziyaretinden itibaren güvenlik için kendi bedenine tam uyan kalın pamuklu tulum edin."
       },
       {
         "item": "Paslanmaz körük ve el demiri",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Körük arıları sakinleştirir, el demiri propolisli çıtaları sarsmadan ayırmanı sağlar."
       },
       {
         "item": "Langstroth ahşap kovan ve çerçeve başlangıç seti (arı kolonisi hariç/temel donanım)",
         "is_mandatory": true,
-        "approx_cost": 2850,
+        "approx_cost": 3250,
         "note": "Başlangıçta tek veya iki kovanlık standart ahşap kovanla başlamak en güvenlisidir."
       },
       {
@@ -62308,14 +62308,14 @@ export const HOBBIES = [
       "creativity": 0.4,
       "physical_movement": 0.9,
       "discovery_curation": 0.3,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.3,
       "social_connection": 0.85
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 1080,
-      "monthly_recurring_min": 250,
+      "tier": "low",
+      "initial_setup_min": 1450,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -62335,25 +62335,25 @@ export const HOBBIES = [
       {
         "item": "Bel ödül çantası ve yüksek motivasyonlu eğitim ödülleri / çekiştirme oyuncağı",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Parkurda doğru hamleyi anında ödüllendirmek için tek elle kolay erişilen ödül gerekir."
       },
       {
         "item": "Taşınabilir PVC başlangıç engel ve slalom koni seti",
         "is_mandatory": true,
-        "approx_cost": 760,
+        "approx_cost": 1000,
         "note": "Çarptığında devrilen hafif PVC barlar köpeğin eklem güvenliği için şarttır."
       },
       {
         "item": "5-10 metre uzunlukta eğitim kayışı",
         "is_mandatory": false,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Çevresi çitli olmayan açık parklarda güvenli mesafe çalışması yaparken gerekir."
       },
       {
         "item": "Katlanabilir kumaş oyun tüneli",
         "is_mandatory": false,
-        "approx_cost": 680,
+        "approx_cost": 900,
         "note": "Temel yönlendirme oturduktan sonra parkura heyecan katar."
       }
     ],
@@ -62493,14 +62493,14 @@ export const HOBBIES = [
       "creativity": 0.25,
       "physical_movement": 0.7,
       "discovery_curation": 0.4,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.4,
       "social_connection": 0.95
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 240,
-      "monthly_recurring_min": 150,
+      "initial_setup_min": 400,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -62526,13 +62526,13 @@ export const HOBBIES = [
       {
         "item": "Kalın nitril iş eldiveni ve el dezenfektanı",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Bölme temizliği ve mama dağıtımında hijyen koruması sağlar."
       },
       {
         "item": "Yedek göğüs tasması veya sağlam yürüyüş kayışı",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Barınaklarda ekipman az olabilir; kendi temiz yürüyüş kayışın çok işe yarar."
       }
     ],
@@ -62672,7 +62672,7 @@ export const HOBBIES = [
       "creativity": 0.25,
       "physical_movement": 0.65,
       "discovery_curation": 0.95,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.85,
       "social_connection": 0.3
     },
@@ -62705,7 +62705,7 @@ export const HOBBIES = [
       {
         "item": "10x cep büyüteci (lup) ve Türkiye ağaçları cep rehberi kitabı",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "İğne yaprak demetlerini ve tomurcuk pullarını yakından görmek için harikadır."
       }
     ],
@@ -62845,13 +62845,13 @@ export const HOBBIES = [
       "creativity": 0.3,
       "physical_movement": 0.75,
       "discovery_curation": 0.95,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.65,
       "social_connection": 0.25
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 80,
+      "initial_setup_min": 100,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -62872,13 +62872,13 @@ export const HOBBIES = [
       {
         "item": "Küçük şeffaf cetvel ve saha not defteri",
         "is_mandatory": true,
-        "approx_cost": 80,
+        "approx_cost": 100,
         "note": "Her izin yanına cetvel koyarak boyutunu fotoğraflamak tür tespitinin altın kuralıdır."
       },
       {
         "item": "Kartonpiyer alçısı (iz kalıbı çıkarmak istersen)",
         "is_mandatory": false,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Çamurda net bulduğun bir tilki veya kirpi izinin 3D alçı kalıbını almak için."
       },
       {
@@ -63024,7 +63024,7 @@ export const HOBBIES = [
       "creativity": 0.55,
       "physical_movement": 0.4,
       "discovery_curation": 0.95,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.85,
       "social_connection": 0.25
     },
@@ -63057,7 +63057,7 @@ export const HOBBIES = [
       {
         "item": "Sulu boya cep seti veya renkli kuru kalemler",
         "is_mandatory": false,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Gördüğün çiçek veya yaprak renklerini çark şeklinde sayfanın kenarına işlemek istersen harikadır."
       }
     ],
@@ -63197,14 +63197,14 @@ export const HOBBIES = [
       "creativity": 0.6,
       "physical_movement": 0.3,
       "discovery_curation": 0.35,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.75,
       "social_connection": 0.65
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 280,
-      "monthly_recurring_min": 250,
+      "initial_setup_min": 400,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -63224,19 +63224,19 @@ export const HOBBIES = [
       {
         "item": "İnce irmik unu (Semolina) veya Tip 00 un + taze yumurta",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "İlk denemede klasik 100 gr un başına 1 orta boy yumurta oranıyla başla."
       },
       {
         "item": "Ahşap merdane veya oklava + hamur kesme kartı",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Başlangıç için makarna makinesi gerekmez; ince bir oklava ve geniş bir masa yeter."
       },
       {
         "item": "Kollu manuel makarna açma makinesi",
         "is_mandatory": false,
-        "approx_cost": 1350,
+        "approx_cost": 1700,
         "note": "Hamuru kağıt inceliğinde eşit açmayı çok hızlandırır; hobiye alıştıktan sonra alabilirsin."
       }
     ],
@@ -63377,14 +63377,14 @@ export const HOBBIES = [
       "creativity": 0.9,
       "physical_movement": 0.2,
       "discovery_curation": 0.35,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.65,
       "social_connection": 0.75
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 580,
-      "monthly_recurring_min": 350,
+      "initial_setup_min": 800,
+      "monthly_recurring_min": 450,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -63404,25 +63404,25 @@ export const HOBBIES = [
       {
         "item": "Döner pasta standı ve açılı palet spatula",
         "is_mandatory": true,
-        "approx_cost": 290,
+        "approx_cost": 400,
         "note": "Kremayı tek seferde düz sıvamak için dönen tabla el hareketini sabit tutmanı sağlar."
       },
       {
         "item": "Temel paslanmaz duy seti (1M yıldız, yuvarlak, yaprak) ve sıkma torbaları",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "1M yıldız duy ile hem rozet hem de klasik kenar süslemeleri kolayca yapılır."
       },
       {
         "item": "Pasta sıyırıcı (kazıyıcı) tarak veya düz scraper",
         "is_mandatory": true,
-        "approx_cost": 110,
+        "approx_cost": 150,
         "note": "Pastanın yan duvarlarını pürüzsüz dikey düzleme getirir."
       },
       {
         "item": "Jel gıda boyası başlangıç seti (kırmızı, sarı, mavi)",
         "is_mandatory": false,
-        "approx_cost": 210,
+        "approx_cost": 300,
         "note": "Sıvı boya kremayı cıvıklaştırır; bu yüzden daima yoğun jel boya tercih et."
       }
     ],
@@ -63562,14 +63562,14 @@ export const HOBBIES = [
       "creativity": 0.7,
       "physical_movement": 0.3,
       "discovery_curation": 0.45,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.6,
       "social_connection": 0.85
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 520,
-      "monthly_recurring_min": 350,
+      "initial_setup_min": 850,
+      "monthly_recurring_min": 450,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -63589,25 +63589,25 @@ export const HOBBIES = [
       {
         "item": "Yüksek proteinli pizza unu (Tip 00 veya güçlü ekmek unu) + instant maya",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 250,
         "note": "Yüksek protein oranı hamurun yırtılmadan incecik açılmasını ve kenarların kabarmasını sağlar."
       },
       {
         "item": "Dijital mutfak terazisi",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 450,
         "note": "Pizza yapımında bardak ölçüsü değil gram ve su oranı (%60-65 hidrasyon) tutarlı sonuç verir."
       },
       {
         "item": "Mayalanma kabı ve ince irmik/mısır unu (açma ve kaydırma için)",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Altını yakmadan fırına veya tavaya kaydırmak için ince irmik harikadır."
       },
       {
         "item": "Pişirme çeliği (Baking Steel) veya pizza taşı",
         "is_mandatory": false,
-        "approx_cost": 1450,
+        "approx_cost": 1850,
         "note": "Ev fırınında tabanı saniyeler içinde çıtırlaştırmak için ileride harika bir yatırımdır."
       }
     ],
@@ -63748,14 +63748,14 @@ export const HOBBIES = [
       "creativity": 0.65,
       "physical_movement": 0.35,
       "discovery_curation": 0.55,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.7,
       "social_connection": 0.7
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 600,
-      "monthly_recurring_min": 450,
+      "initial_setup_min": 850,
+      "monthly_recurring_min": 600,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -63775,25 +63775,25 @@ export const HOBBIES = [
       {
         "item": "İnce kayın veya gürgen oklava",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Orta kalınlıkta düz bir oklava hamuru eşit inceltmeni kolaylaştırır."
       },
       {
         "item": "Hamur kesme ruleti veya pasta kesici",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Kareleri hızlı ve düzgün ölçülerde bölmek için pratiktir."
       },
       {
         "item": "Başlangıç malzemeleri (baklavalık/börelik un, yumurta, kıyma ve soğan)",
         "is_mandatory": true,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Yüksek proteinli un hamurun yırtılmadan açılmasını sağlar."
       },
       {
         "item": "Silikon hamur açma matı",
         "is_mandatory": false,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Tezgâha yapışmayı azaltır ve temizliği hızlandırır."
       }
     ],
@@ -63934,14 +63934,14 @@ export const HOBBIES = [
       "creativity": 0.75,
       "physical_movement": 0.2,
       "discovery_curation": 0.7,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.65,
       "social_connection": 0.75
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1050,
-      "monthly_recurring_min": 650,
+      "initial_setup_min": 1550,
+      "monthly_recurring_min": 750,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -63961,25 +63961,25 @@ export const HOBBIES = [
       {
         "item": "Bambu suşi sarma hasırı (makisu)",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Hasırı streç filmle kaplarsan pirinç aralarına girmez ve temizlemesi kolaylaşır."
       },
       {
         "item": "Suşi pirinci (500 g), pirinç sirkesi ve nori yosun paketi",
         "is_mandatory": true,
-        "approx_cost": 480,
+        "approx_cost": 700,
         "note": "Kısa taneli pirinç ve gerçek pirinç sirkesi tutuculuk için şarttır."
       },
       {
         "item": "İnce ve keskin dilimleme bıçağı",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Ruloyu ezmeden tek hamlede kesebilmek için keskin bir şef bıçağı gerekir."
       },
       {
         "item": "Soya sosu, turşu zencefil ve wasabi başlangıç seti",
         "is_mandatory": false,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "Tadım dengesini tamamlamak için küçük şişelerle başlayabilirsin."
       }
     ],
@@ -64120,14 +64120,14 @@ export const HOBBIES = [
       "creativity": 0.8,
       "physical_movement": 0.25,
       "discovery_curation": 0.7,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.6,
       "social_connection": 0.7
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 850,
-      "monthly_recurring_min": 400,
+      "tier": "low",
+      "initial_setup_min": 1250,
+      "monthly_recurring_min": 500,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -64147,25 +64147,25 @@ export const HOBBIES = [
       {
         "item": "Dijital gıda prob termometresi",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Yumurtalı krema bazını kesmeden tam 82°C'de durdurmak için çok işe yarar."
       },
       {
         "item": "Başlangıç baz paketi (tam yağlı süt, krema, şeker, doğal salep/vanilya)",
         "is_mandatory": true,
-        "approx_cost": 300,
+        "approx_cost": 450,
         "note": "Yağ ve şeker oranı donma noktasını ve yumuşaklığı doğrudan belirler."
       },
       {
         "item": "Kapaklı metal/cam dondurucu kabı ve silikon spatula",
         "is_mandatory": true,
-        "approx_cost": 230,
+        "approx_cost": 350,
         "note": "Metal kap karışımı daha hızlı soğutarak buz kristallerini küçültür."
       },
       {
         "item": "Hazneli ev tipi dondurma makinesi",
         "is_mandatory": false,
-        "approx_cost": 2200,
+        "approx_cost": 2750,
         "note": "El çırpma zahmeti olmadan profesyonel hava hacmi kazandırır."
       }
     ],
@@ -64306,14 +64306,14 @@ export const HOBBIES = [
       "creativity": 0.65,
       "physical_movement": 0.25,
       "discovery_curation": 0.65,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.8,
       "social_connection": 0.6
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 650,
-      "monthly_recurring_min": 300,
+      "initial_setup_min": 950,
+      "monthly_recurring_min": 400,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -64333,25 +64333,25 @@ export const HOBBIES = [
       {
         "item": "Cam kavanoz ve sıfır metal kapak seti (6 adet)",
         "is_mandatory": true,
-        "approx_cost": 240,
+        "approx_cost": 350,
         "note": "Vakumun tutması için eski kapaklar yerine mutlaka yeni kapak kullan."
       },
       {
         "item": "Mevsim meyvesi (2 kg), toz şeker ve taze limon",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "Sert ve tam olgunlaşmış ama ezilmemiş meyveler parlak sonuç verir."
       },
       {
         "item": "Geniş ağızlı reçel hunisi ve tahta karıştırma kaşığı",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 250,
         "note": "Kavanoz ağızlarını kirletmeden sıcak dolum yapmanı sağlar."
       },
       {
         "item": "Şeker termometresi ve doğal elma pektini",
         "is_mandatory": false,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Az şekerli tariflerde jelleşmeyi kolaylaştırır."
       }
     ],
@@ -64492,14 +64492,14 @@ export const HOBBIES = [
       "creativity": 0.55,
       "physical_movement": 0.2,
       "discovery_curation": 0.8,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.6,
       "social_connection": 0.45
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1100,
-      "monthly_recurring_min": 500,
+      "initial_setup_min": 1550,
+      "monthly_recurring_min": 650,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -64519,25 +64519,25 @@ export const HOBBIES = [
       {
         "item": "Sıvı peynir mayası (şirden/mikrobiyal) ve başlangıç kültürü",
         "is_mandatory": true,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Buzdolabında saklanan taze maya pıhtı tutma başarısını garantiler."
       },
       {
         "item": "Hassas sıvı/süt termometresi",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Peynircilikte 2 derecelik fark bile pıhtı yapısını değiştirir."
       },
       {
         "item": "Peynir süzme tülbenti ve delikli baskı kalıbı",
         "is_mandatory": true,
-        "approx_cost": 240,
+        "approx_cost": 350,
         "note": "Sık dokulu tülbent telemenin taşmadan süzülmesini sağlar."
       },
       {
         "item": "Günlük pastörize veya çiğ tam yağlı süt (5 litre)",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "UHT kutu sütlerle pıhtı oluşmaz; mutlaka günlük veya çiğ süt kullan."
       }
     ],
@@ -64678,14 +64678,14 @@ export const HOBBIES = [
       "creativity": 0.65,
       "physical_movement": 0.35,
       "discovery_curation": 0.55,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.55,
       "social_connection": 0.65
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 770,
-      "monthly_recurring_min": 280,
+      "initial_setup_min": 1100,
+      "monthly_recurring_min": 350,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -64705,25 +64705,25 @@ export const HOBBIES = [
       {
         "item": "Şeker termometresi (yüksek ısı probu)",
         "is_mandatory": true,
-        "approx_cost": 340,
+        "approx_cost": 500,
         "note": "Şurubu tam 115–118°C aralığında yakalamak lokumun kıvam sırrıdır."
       },
       {
         "item": "Mısır nişastası, toz şeker, krem tartar ve gül/limon aroması",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Krem tartar veya limon tuzu şekerin kristalleşmesini önler."
       },
       {
         "item": "Kare cam veya yapışmaz döküm tepsisi (20x20 cm)",
         "is_mandatory": true,
-        "approx_cost": 210,
+        "approx_cost": 300,
         "note": "Tepsi tabanını incecik yağlamak ve nişasta serpmek çıkarmayı kolaylaştırır."
       },
       {
         "item": "Kavrulmuş Antep fıstığı, gül yaprağı ve Hindistan cevizi",
         "is_mandatory": false,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Klasik lokumları çeşitlendirmek ve kaplamak için harikadır."
       }
     ],
@@ -64864,14 +64864,14 @@ export const HOBBIES = [
       "creativity": 0.6,
       "physical_movement": 0.5,
       "discovery_curation": 0.45,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.6,
       "social_connection": 0.75
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1440,
-      "monthly_recurring_min": 600,
+      "initial_setup_min": 1950,
+      "monthly_recurring_min": 700,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -64891,25 +64891,25 @@ export const HOBBIES = [
       {
         "item": "Uzun ve ince baklava oklavası (80–90 cm)",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "Kısa oklavayla büyük yufka açmak zordur; ince çap kontrolü artırır."
       },
       {
         "item": "Baklavalık yüksek proteinli un ve mısır/buğday nişastası",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Açma aşamasında un değil nişasta kullanmak yufkayı şeffaflaştırır."
       },
       {
         "item": "Sade yağ (veya tereyağı) ve ceviz/Antep fıstığı",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Tereyağının suyunu ve köpüğünü ayırarak sade yağ yapmak hamurlaşmayı önler."
       },
       {
         "item": "Alüminyum veya kalın tabanlı baklava tepsisi",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Isıyı eşit ileten alüminyum tepsi alt katların da çıtır pişmesini sağlar."
       }
     ],
@@ -65050,14 +65050,14 @@ export const HOBBIES = [
       "creativity": 0.95,
       "physical_movement": 0.15,
       "discovery_curation": 0.45,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.75,
       "social_connection": 0.65
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 920,
-      "monthly_recurring_min": 350,
+      "tier": "low",
+      "initial_setup_min": 1300,
+      "monthly_recurring_min": 450,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -65077,25 +65077,25 @@ export const HOBBIES = [
       {
         "item": "Pudra şekeri, yumurta akı tozu (meringue powder) ve jel gıda boyaları",
         "is_mandatory": true,
-        "approx_cost": 380,
+        "approx_cost": 550,
         "note": "Sıvı yerine jel boya kullanmak icing kıvamının sulanmasını engeller."
       },
       {
         "item": "Tek kullanımlık sıkma torbaları ve ince metal duylar (No. 1–2)",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Duy olmadan torba ucunu çok küçük keserek de başlayabilirsin."
       },
       {
         "item": "Paslanmaz kurabiye kalıpları ve kurabiye hamuru malzemeleri",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Düz şekilli büyük kalıplar boyama alanı sağlar."
       },
       {
         "item": "Döner kurabiye tablası ve scriber (hava kabarcığı) iğnesi",
         "is_mandatory": false,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Kürdan da scriber iğnesi yerine aynı işi görür."
       }
     ],
@@ -65236,14 +65236,14 @@ export const HOBBIES = [
       "creativity": 0.9,
       "physical_movement": 0.25,
       "discovery_curation": 0.85,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.7,
       "social_connection": 0.9
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 950,
-      "monthly_recurring_min": 450,
+      "tier": "low",
+      "initial_setup_min": 1400,
+      "monthly_recurring_min": 600,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -65263,25 +65263,25 @@ export const HOBBIES = [
       {
         "item": "Paslanmaz kokteyl çalkalayıcı (shaker) ve ölçü kabı (jigger)",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 650,
         "note": "Ölçü kabı tutarlı tat dengesi yakalamanın en hızlı yoludur."
       },
       {
         "item": "Ahşap ezme tokmağı (muddler) ve uzun bar kaşığı",
         "is_mandatory": true,
-        "approx_cost": 200,
+        "approx_cost": 300,
         "note": "Nane, fesleğen ve meyvelerin aromasını ezmeden çıkarmak için gerekir."
       },
       {
         "item": "Taze lime, limon, nane, zencefil, maden suyu ve şeker",
         "is_mandatory": true,
-        "approx_cost": 300,
+        "approx_cost": 450,
         "note": "Asidik, tatlı ve aromatik temel paleti kurar."
       },
       {
         "item": "Büyük küp buz kalıbı ve ince tel süzgeç (fine strainer)",
         "is_mandatory": false,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Büyük buz daha yavaş eriyerek içeceği sulandırmaz."
       }
     ],
@@ -65422,14 +65422,14 @@ export const HOBBIES = [
       "creativity": 0.8,
       "physical_movement": 0.25,
       "discovery_curation": 0.55,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.6,
       "social_connection": 0.65
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 6300,
-      "monthly_recurring_min": 750,
+      "initial_setup_min": 7200,
+      "monthly_recurring_min": 900,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -65449,25 +65449,25 @@ export const HOBBIES = [
       {
         "item": "Ev tipi buhar çubuklu espresso makinesi",
         "is_mandatory": true,
-        "approx_cost": 5500,
+        "approx_cost": 6050,
         "note": "Gerçek ipeksi mikro köpük için basınçlı buhar çubuğu gerekir."
       },
       {
         "item": "Dar ağızlı paslanmaz süt potu (350 ml pitcher)",
         "is_mandatory": true,
-        "approx_cost": 420,
+        "approx_cost": 600,
         "note": "Tek kişilik fincanlarda 350 ml pot akışı çok daha rahat kontrol ettirir."
       },
       {
         "item": "Geniş ağızlı yuvarlak tabanlı porselen latte fincanları (2 adet)",
         "is_mandatory": true,
-        "approx_cost": 380,
+        "approx_cost": 550,
         "note": "Kavisli dip sütü dökerken akımın yüzeye düzgün çıkmasını sağlar."
       },
       {
         "item": "Taze kavrulmuş espresso çekirdeği ve süt termometresi",
         "is_mandatory": false,
-        "approx_cost": 550,
+        "approx_cost": 750,
         "note": "Taze çekirdek bol krema verir, bu da desenin kontrastını belirginleştirir."
       }
     ],
@@ -65608,14 +65608,14 @@ export const HOBBIES = [
       "creativity": 0.85,
       "physical_movement": 0.25,
       "discovery_curation": 0.9,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.75,
       "social_connection": 0.45
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 790,
-      "monthly_recurring_min": 250,
+      "initial_setup_min": 1150,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -65635,25 +65635,25 @@ export const HOBBIES = [
       {
         "item": "Ağır taş veya döküm havan",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Ezme işlemi ısıtmadan uçucu yağları ortaya çıkarır; mermer veya granit havan kaymaz."
       },
       {
         "item": "Tane baharat paketi (kimyon, kişniş, karabiber, sumak, kakule)",
         "is_mandatory": true,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Öğütülmüş yerine tane baharat almak aromayı aylarca korur."
       },
       {
         "item": "Hava sızdırmaz küçük cam baharat kavanozları (4 adet)",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 250,
         "note": "Işık ve nemden korumak için kapalı dolapta sakla."
       },
       {
         "item": "Elektrikli baharat öğütücü ve 0.1 g hassas terazi",
         "is_mandatory": false,
-        "approx_cost": 750,
+        "approx_cost": 1000,
         "note": "Büyük partilerde homojen toz elde etmek için kullanışlıdır."
       }
     ],
@@ -65794,14 +65794,14 @@ export const HOBBIES = [
       "creativity": 0.95,
       "physical_movement": 0.15,
       "discovery_curation": 0.6,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.65,
       "social_connection": 0.75
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 780,
-      "monthly_recurring_min": 200,
+      "initial_setup_min": 1100,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -65821,25 +65821,25 @@ export const HOBBIES = [
       {
         "item": "İnce uçlu paslanmaz şef sunum cımbızı",
         "is_mandatory": true,
-        "approx_cost": 240,
+        "approx_cost": 350,
         "note": "Mikro yeşillikleri ve hassas parçaları el değmeden yerleştirmeyi sağlar."
       },
       {
         "item": "İnce uçlu sos sıkma şişesi ve tabak çizme kaşığı",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Temiz sos noktaları ve kaşık çekmesi (swoosh) için idealdir."
       },
       {
         "item": "Geniş ve sade mat seramik sunum tabağı (2 adet)",
         "is_mandatory": true,
-        "approx_cost": 360,
+        "approx_cost": 500,
         "note": "Desensiz mat tabaklar yemeğin renklerini ön plana çıkarır."
       },
       {
         "item": "Paslanmaz porsiyon şekillendirme çemberi (ring mold)",
         "is_mandatory": false,
-        "approx_cost": 190,
+        "approx_cost": 250,
         "note": "Pilav, salata veya püreyi düzgün silindir formda dik tutar."
       }
     ],
@@ -65975,18 +65975,18 @@ export const HOBBIES = [
     "difficulty": "Orta",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.9,
       "creativity": 0.45,
       "physical_movement": 0.05,
       "discovery_curation": 0.4,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.5,
       "social_connection": 0.9
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 650,
+      "initial_setup_min": 850,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -66007,19 +66007,19 @@ export const HOBBIES = [
       {
         "item": "Ahşap standart tavla takımı (30 pul ve 2 zar dahil)",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Mıknatıslı kilit ve pürüzsüz oyun zemini oyun konforunu artırır."
       },
       {
         "item": "Vido (katlama) küpü ve deri zar fincanı",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 450,
         "note": "Turnuva kuralları ve adil zar atışı için ileride ekleyebilirsin."
       },
       {
         "item": "Açılış hamleleri ve pip sayma cep defteri",
         "is_mandatory": false,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Klasik açılışları ve kritik zar pozisyonlarını not etmek için yararlıdır."
       }
     ],
@@ -66155,18 +66155,18 @@ export const HOBBIES = [
     "difficulty": "Kolay",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.9,
       "creativity": 0.5,
       "physical_movement": 0.05,
       "discovery_curation": 0.45,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.55,
       "social_connection": 0.85
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 380,
+      "initial_setup_min": 500,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -66187,13 +66187,13 @@ export const HOBBIES = [
       {
         "item": "Ahşap Türk mangalası tahtası (12 kuyu + 2 hazine) ve 48 taş",
         "is_mandatory": true,
-        "approx_cost": 380,
+        "approx_cost": 500,
         "note": "Taşların ele oturan cam, ahşap veya doğal taş olması oyun hissini güzelleştirir."
       },
       {
         "item": "Açılış ve oyun sonu kombinasyon not defteri",
         "is_mandatory": false,
-        "approx_cost": 70,
+        "approx_cost": 100,
         "note": "Kuyu numaralarıyla (1–6) zincir hamleleri kaydetmek için kullanışlıdır."
       }
     ],
@@ -66334,14 +66334,14 @@ export const HOBBIES = [
       "creativity": 0.45,
       "physical_movement": 0.05,
       "discovery_curation": 0.35,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.4,
       "social_connection": 0.8
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 250,
-      "monthly_recurring_min": 100,
+      "initial_setup_min": 350,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -66361,19 +66361,19 @@ export const HOBBIES = [
       {
         "item": "2 adet standart 52'lik briç iskambil destesi",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 200,
         "note": "Elde tutması kolay ince kesimli desteler eli sırayla dağıtırken hız kazandırır."
       },
       {
         "item": "Kurallar ve skor takibi için cep defteri ile kalem",
         "is_mandatory": true,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Onör puanlarını ve löve hesaplarını başlangıçta yazarak pratik yapabilirsin."
       },
       {
         "item": "4'lü plastik briç bordu ve bidding box seti",
         "is_mandatory": false,
-        "approx_cost": 550,
+        "approx_cost": 700,
         "note": "Turnuva düzeninde elleri tekrar oynayıp karşılaştırmak istediğinde edinebilirsin."
       }
     ],
@@ -66514,13 +66514,13 @@ export const HOBBIES = [
       "creativity": 0.5,
       "physical_movement": 0.05,
       "discovery_curation": 0.25,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.5,
       "social_connection": 0.7
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 280,
+      "initial_setup_min": 400,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -66541,13 +66541,13 @@ export const HOBBIES = [
       {
         "item": "Ahşap veya katlanır Türk daması takımı (8x8 tahta ve 32 taş)",
         "is_mandatory": true,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Taşların 2. ve 3. yatay sıralara rahatça oturduğu net kontrastlı bir tahta seç."
       },
       {
         "item": "Hamle notasyonu için küçük kareli defter",
         "is_mandatory": false,
-        "approx_cost": 60,
+        "approx_cost": 100,
         "note": "Klasik dama açmazlarını ve oyun sonu konumlarını kaydetmek istersen faydalı olur."
       }
     ],
@@ -66688,13 +66688,13 @@ export const HOBBIES = [
       "creativity": 0.45,
       "physical_movement": 0.05,
       "discovery_curation": 0.45,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.55,
       "social_connection": 0.75
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1950,
+      "initial_setup_min": 2350,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -66715,19 +66715,19 @@ export const HOBBIES = [
       {
         "item": "Taşıma çantalı 144 taşlık akrilik Mahjong seti",
         "is_mandatory": true,
-        "approx_cost": 1600,
+        "approx_cost": 1900,
         "note": "Üzerinde Latin rakamları ve harfleri (index) bulunan setler yeni başlayanlar için okumayı çok hızlandırır."
       },
       {
         "item": "Ses emici keçe veya neopren masa örtüsü",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 450,
         "note": "Akrilik taşları masada karıştırırken hem yüzeyi korur hem sesi yumuşatır."
       },
       {
         "item": "Ahşap taş ıstakası (4'lü set)",
         "is_mandatory": false,
-        "approx_cost": 450,
+        "approx_cost": 600,
         "note": "Çin usulü taşlar genellikle tek başına dik durur ama ıstaka taş devrilmelerini önler."
       }
     ],
@@ -66868,13 +66868,13 @@ export const HOBBIES = [
       "creativity": 0.3,
       "physical_movement": 0.05,
       "discovery_curation": 0.25,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.7,
       "social_connection": 0.9
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 750,
+      "initial_setup_min": 950,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -66895,7 +66895,7 @@ export const HOBBIES = [
       {
         "item": "4 ahşap ıstakalı ve 106 taşlı standart okey takımı",
         "is_mandatory": true,
-        "approx_cost": 750,
+        "approx_cost": 950,
         "note": "Büyük ve silinmez baskılı melamin taşlar uzun ömürlü olur."
       },
       {
@@ -67042,13 +67042,13 @@ export const HOBBIES = [
       "creativity": 0.35,
       "physical_movement": 0.05,
       "discovery_curation": 0.25,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.65,
       "social_connection": 0.8
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 260,
+      "initial_setup_min": 350,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -67069,13 +67069,13 @@ export const HOBBIES = [
       {
         "item": "Çift altılı (Double-6) 28 taşlı domino seti",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "Ortasında pirinç pim (spinner) bulunan setler taşların kolay dönmesini sağlar ve yüzleri çizilmez."
       },
       {
         "item": "Puan hesaplama kağıdı ve kalem",
         "is_mandatory": false,
-        "approx_cost": 40,
+        "approx_cost": 50,
         "note": "Beşin katları (All Fives) veya 100 puanlık blok domino oynarken skor takibi için kullanışlıdır."
       }
     ],
@@ -67211,18 +67211,18 @@ export const HOBBIES = [
     "difficulty": "Kolay",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.7,
       "creativity": 0.2,
       "physical_movement": 0.05,
       "discovery_curation": 0.2,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.65,
       "social_connection": 0.85
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 150,
+      "initial_setup_min": 200,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -67243,13 +67243,13 @@ export const HOBBIES = [
       {
         "item": "2 adet standart 52'lik plastik kaplı iskambil destesi",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Yıpranmaya dayanıklı plastik kaplı kartlar sık karıştırmada çok daha uzun ömürlü olur."
       },
       {
         "item": "Skor takibi için küçük not kağıdı ve kalem",
         "is_mandatory": false,
-        "approx_cost": 30,
+        "approx_cost": 50,
         "note": "101 veya 151 sayılık turlarda elde toplanan kart ve pişti puanlarını yazmak için."
       }
     ],
@@ -67390,14 +67390,14 @@ export const HOBBIES = [
       "creativity": 0.95,
       "physical_movement": 0.05,
       "discovery_curation": 0.5,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.55,
       "social_connection": 0.95
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 570,
-      "monthly_recurring_min": 150,
+      "initial_setup_min": 800,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -67417,25 +67417,25 @@ export const HOBBIES = [
       {
         "item": "7'li çok yüzlü TTRPG zar seti (d4, d6, d8, d10, d%, d12, d20)",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Kontrastlı rakamlara sahip okunaklı bir reçine veya akrilik set seç."
       },
       {
         "item": "Karakter kağıtları, kurşun kalem ve silgi dosyası",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Can puanı ve envanter sürekli değiştiği için silinebilir kurşun kalem şart."
       },
       {
         "item": "Başlangıç seviyesi basılı kural kitapçığı veya çıktı seti",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Ücretsiz SRD / Basic Rules PDF'lerinden çıktı alarak da başlayabilirsin."
       },
       {
         "item": "Silinebilir kareli harita (battle mat) ve tahta kalemi",
         "is_mandatory": false,
-        "approx_cost": 480,
+        "approx_cost": 650,
         "note": "Taktiksel konumlanma gerektiren karşılaşmaları görselleştirmek istediğinde çok işe yarar."
       }
     ],
@@ -67576,14 +67576,14 @@ export const HOBBIES = [
       "creativity": 0.8,
       "physical_movement": 0.1,
       "discovery_curation": 0.55,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.55,
       "social_connection": 0.75
     },
     "budget": {
-      "tier": "high",
-      "initial_setup_min": 2900,
-      "monthly_recurring_min": 400,
+      "tier": "medium",
+      "initial_setup_min": 3600,
+      "monthly_recurring_min": 500,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -67603,25 +67603,25 @@ export const HOBBIES = [
       {
         "item": "Küçük ölçekli başlangıç skirmish minyatür kutusu (5–10 figür)",
         "is_mandatory": true,
-        "approx_cost": 1800,
+        "approx_cost": 2150,
         "note": "Dev ordular yerine az figürle oynanan skirmish kutuları bütçe ve zaman açısından idealdir."
       },
       {
         "item": "Yan keski (sprue cutter) ve plastik maket yapıştırıcısı",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 600,
         "note": "Parçaları çerçeveden iz bırakmadan ayırmak ve sağlam birleştirmek için gereklidir."
       },
       {
         "item": "Başlangıç seviyesi akrilik maket boya seti, astar ve 2 adet ince fırça",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Su bazlı akrilik boyalar kokusuzdur ve suyla temizlenir."
       },
       {
         "item": "İnç/santimetre işaretli şerit mezura ve birkaç d6 zar",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Masa üstünde hareket ve menzil ölçümü için standart şerit mezura yeterlidir."
       }
     ],
@@ -67762,14 +67762,14 @@ export const HOBBIES = [
       "creativity": 0.75,
       "physical_movement": 0.05,
       "discovery_curation": 0.7,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.45,
       "social_connection": 0.8
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 870,
-      "monthly_recurring_min": 350,
+      "tier": "low",
+      "initial_setup_min": 1150,
+      "monthly_recurring_min": 450,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -67789,19 +67789,19 @@ export const HOBBIES = [
       {
         "item": "Oynamaya hazır başlangıç destesi (Starter / Structure Deck)",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Rastgele paket (booster) almak yerine dengeli kurulmuş bir başlangıç destesiyle başlamak çok daha ekonomiktir."
       },
       {
         "item": "100'lü mat kart koruyucu kılıf (Sleeve)",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Kartların kenar aşınmasını önler ve desteyi çok daha akıcı karıştırmanı sağlar."
       },
       {
         "item": "Plastik deste kutusu ve can sayacı zarı",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Kılıflı desteni çantada bükülmeden taşımak için kullanışlıdır."
       }
     ],
@@ -67942,14 +67942,14 @@ export const HOBBIES = [
       "creativity": 0.25,
       "physical_movement": 0.05,
       "discovery_curation": 0.4,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.9,
       "social_connection": 0.35
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 520,
-      "monthly_recurring_min": 250,
+      "initial_setup_min": 700,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -67969,19 +67969,19 @@ export const HOBBIES = [
       {
         "item": "500 veya 1000 parçalık mat dokulu karton yapboz",
         "is_mandatory": true,
-        "approx_cost": 380,
+        "approx_cost": 500,
         "note": "İlk deneme için çok renkli, belirgin nesneler içeren 500 parçalık bir görsel işini çok kolaylaştırır."
       },
       {
         "item": "Parça ayırma tepsileri veya büyük mukavva altlık",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Parçaları renklere göre ayırmak ve masayı yemek için boşaltmak gerektiğinde yapbozu kaydırmak için çok pratiktir."
       },
       {
         "item": "Rulo keçe yapboz matı",
         "is_mandatory": false,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Sabit bir masan yoksa yarım kalan yapbozu dağılmadan sarıp kaldırmanı sağlar."
       }
     ],
@@ -68122,14 +68122,14 @@ export const HOBBIES = [
       "creativity": 0.75,
       "physical_movement": 0.25,
       "discovery_curation": 0.75,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.3,
       "social_connection": 0.9
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 760,
-      "monthly_recurring_min": 500,
+      "initial_setup_min": 950,
+      "monthly_recurring_min": 650,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -68149,19 +68149,19 @@ export const HOBBIES = [
       {
         "item": "Ev tipi kaçış odası kutu oyunu (ör. Exit veya Unlock serisi)",
         "is_mandatory": true,
-        "approx_cost": 680,
+        "approx_cost": 850,
         "note": "İlk deneyim için düşük veya orta zorluk (1–2 yıldız) etiketli bir senaryo kutusu seç."
       },
       {
         "item": "Not defteri ve yumuşak uçlu kurşun kalem",
         "is_mandatory": true,
-        "approx_cost": 80,
+        "approx_cost": 100,
         "note": "Bulunan ipuçlarını, alfabe kaydırmalarını ve sayı kombinasyonlarını temize çekmek için gereklidir."
       },
       {
         "item": "Geri sayım için masa zamanlayıcısı veya kronometre",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "60 dakikalık tatlı zaman baskısını telefon ekranına dalmadan hissetmeni sağlar."
       }
     ],
@@ -68300,15 +68300,15 @@ export const HOBBIES = [
       "tangible_making": 0.05,
       "mental_focus": 0.85,
       "creativity": 0.7,
-      "physical_movement": 0.0,
+      "physical_movement": 0,
       "discovery_curation": 0.45,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.65,
       "social_connection": 0.75
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 530,
+      "initial_setup_min": 700,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -68329,19 +68329,19 @@ export const HOBBIES = [
       {
         "item": "Türkçe alfabe taşlı kelime tahta oyunu (Scrabble / Kelimelik fiziksel seti)",
         "is_mandatory": true,
-        "approx_cost": 420,
+        "approx_cost": 550,
         "note": "Türkçe özel karakterlerin (Ç, Ğ, İ, Ö, Ş, Ü) tam olduğu bir set tercih et."
       },
       {
         "item": "Cep Türkçe sözlük ve skor defteri",
         "is_mandatory": true,
-        "approx_cost": 110,
+        "approx_cost": 150,
         "note": "Anlaşmazlıklarda hakemlik yapması ve iki harfli kelimeleri doğrulaması için basılı sözlük çok keyiflidir."
       },
       {
         "item": "Döner oyun altlığı (Lazy Susan)",
         "is_mandatory": false,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Tahtayı her oyuncunun kendine doğru rahatça çevirmesi için pratik bir eklentidir."
       }
     ],
@@ -68480,16 +68480,16 @@ export const HOBBIES = [
       "tangible_making": 0.05,
       "mental_focus": 0.9,
       "creativity": 0.65,
-      "physical_movement": 0.0,
+      "physical_movement": 0,
       "discovery_curation": 0.85,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.45,
       "social_connection": 0.8
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 780,
-      "monthly_recurring_min": 450,
+      "initial_setup_min": 1050,
+      "monthly_recurring_min": 600,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -68509,19 +68509,19 @@ export const HOBBIES = [
       {
         "item": "Basılı soğuk vaka / cinayet dosyası kutu oyunu",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Gerçekçi gazete kupürü, otopsi raporu ve harita içeren Türkçe bir vaka dosyası ile başla."
       },
       {
         "item": "Dedektif not defteri ve renkli işaretleme kalemleri",
         "is_mandatory": true,
-        "approx_cost": 130,
+        "approx_cost": 200,
         "note": "Her şüpheliyi farklı renkle işaretlemek zaman çizelgesindeki yalanları anında gösterir."
       },
       {
         "item": "Küçük büyüteç ve yapışkan not kağıtları (Post-it)",
         "is_mandatory": false,
-        "approx_cost": 95,
+        "approx_cost": 150,
         "note": "Olay yeri fotoğraflarındaki ufak tarih veya saat detaylarını incelemek için hem işlevsel hem atmosferiktir."
       }
     ],
@@ -68668,8 +68668,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 530,
-      "monthly_recurring_min": 150,
+      "initial_setup_min": 700,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -68689,25 +68689,25 @@ export const HOBBIES = [
       {
         "item": "200 adet boş indeks kartı ve kalın maket kartonu",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 200,
         "note": "İlk prototipte çizim yaptırmaya gerek yok; hızlıca yazıp değiştirebileceğin boş kartlar kullan."
       },
       {
         "item": "Ahşap piyonlar, renkli küpler ve çoklu d6 zar seti",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Mevcut eski oyunlardan kalan parçalarla da destekleyebileceğin temel prototip bileşenleridir."
       },
       {
         "item": "Makas, metal cetvel ve siyah asetat/keçeli kalem seti",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Kartları okunaklı yazmak ve oyun tahtası ızgaralarını çizmek için yeterlidir."
       },
       {
         "item": "Şeffaf kart koruyucu kılıflar (eski kartların içine kağıt koymak için)",
         "is_mandatory": false,
-        "approx_cost": 160,
+        "approx_cost": 200,
         "note": "Kılıfın içine normal kağıt ve eski bir kart koyarak anında sert prototip kartlar elde edersin."
       }
     ],
@@ -68843,10 +68843,10 @@ export const HOBBIES = [
     "difficulty": "Kolay",
     "requires_screen": true,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.85,
       "creativity": 0.25,
-      "physical_movement": 0.0,
+      "physical_movement": 0,
       "discovery_curation": 0.95,
       "digital_making": 0.1,
       "relaxation": 0.55,
@@ -68887,7 +68887,7 @@ export const HOBBIES = [
       {
         "item": "GeoGuessr Pro aboneliği (isteğe bağlı)",
         "is_mandatory": false,
-        "approx_cost": 160,
+        "approx_cost": 200,
         "note": "Sınırsız tur, özel haritalar ve arkadaşlarınla düello yapmak istersen aylık tercih edebilirsin."
       }
     ],
@@ -69023,7 +69023,7 @@ export const HOBBIES = [
     "difficulty": "Orta",
     "requires_screen": true,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.9,
       "creativity": 0.2,
       "physical_movement": 0.3,
@@ -69034,7 +69034,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "high",
-      "initial_setup_min": 10850,
+      "initial_setup_min": 11500,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -69055,19 +69055,19 @@ export const HOBBIES = [
       {
         "item": "Giriş seviyesi force-feedback direksiyon ve pedal seti",
         "is_mandatory": true,
-        "approx_cost": 10500,
+        "approx_cost": 11050,
         "note": "Yol tutuşunu ve kaymayı hissetmek için titreşim yerine güç geri bildirimli (FFB) model seç."
       },
       {
         "item": "Temel yarış simülasyonu oyunu (Assetto Corsa veya indirimli sürüm)",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 450,
         "note": "Ücretsiz başlangıç için RaceRoom Racing Experience'in temel içeriğini de deneyebilirsin."
       },
       {
         "item": "Tekerlekli sandalye stoperi veya kaymaz pedal matı",
         "is_mandatory": false,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Sert fren yaparken sandalyenin geriye kaymasını engeller."
       }
     ],
@@ -69203,7 +69203,7 @@ export const HOBBIES = [
     "difficulty": "Zor",
     "requires_screen": true,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.95,
       "creativity": 0.15,
       "physical_movement": 0.15,
@@ -69214,8 +69214,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 2200,
-      "monthly_recurring_min": 250,
+      "initial_setup_min": 2650,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -69235,7 +69235,7 @@ export const HOBBIES = [
       {
         "item": "Giriş seviyesi uçuş kontrol kolu (Flight Joystick)",
         "is_mandatory": true,
-        "approx_cost": 2200,
+        "approx_cost": 2650,
         "note": "Üzerinde gaz kolu (throttle) ve dümen ekseni (twist rudder) bulunan bir model başlangıç için yeterlidir."
       },
       {
@@ -69247,7 +69247,7 @@ export const HOBBIES = [
       {
         "item": "Mikrofonlu kulaklık (ATC iletişim pratiği için)",
         "is_mandatory": false,
-        "approx_cost": 850,
+        "approx_cost": 1100,
         "note": "İleride çevrimiçi hava trafik kontrol ağlarına katılmak istediğinde gerekir."
       }
     ],
@@ -69383,7 +69383,7 @@ export const HOBBIES = [
     "difficulty": "Zor",
     "requires_screen": true,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.95,
       "creativity": 0.45,
       "physical_movement": 0.1,
@@ -69427,7 +69427,7 @@ export const HOBBIES = [
       {
         "item": "Hassas tepkili oyun kolu veya mekanik klavye",
         "is_mandatory": false,
-        "approx_cost": 1600,
+        "approx_cost": 1900,
         "note": "Elindeki mevcut klavye veya kol başlangıç için yeterlidir; zamanla tutarlı tuş tepkisi önem kazanır."
       }
     ],
@@ -69563,7 +69563,7 @@ export const HOBBIES = [
     "difficulty": "Orta",
     "requires_screen": true,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.85,
       "creativity": 0.35,
       "physical_movement": 0.1,
@@ -69574,7 +69574,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1450,
+      "initial_setup_min": 1850,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -69595,13 +69595,13 @@ export const HOBBIES = [
       {
         "item": "Net mikrofonlu kapalı tip oyuncu kulaklığı",
         "is_mandatory": true,
-        "approx_cost": 1100,
+        "approx_cost": 1400,
         "note": "Adım seslerini duymak ve takımına temiz, yankısız bilgi (callout) vermek için şarttır."
       },
       {
         "item": "Geniş kumaş mouse pad",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 450,
         "note": "Düşük fare hassasiyetinde kolunla tutarlı dönüşler yapmana imkân tanır."
       },
       {
@@ -69613,7 +69613,7 @@ export const HOBBIES = [
       {
         "item": "Hafif sensörlü oyuncu faresi (isteğe bağlı)",
         "is_mandatory": false,
-        "approx_cost": 1450,
+        "approx_cost": 1750,
         "note": "Mevcut faren hızlı dönüşlerde takılıyorsa ileride yükseltme düşünebilirsin."
       }
     ],
@@ -69752,7 +69752,7 @@ export const HOBBIES = [
       "tangible_making": 0.15,
       "mental_focus": 0.65,
       "creativity": 0.95,
-      "physical_movement": 0.0,
+      "physical_movement": 0,
       "discovery_curation": 0.8,
       "digital_making": 0.85,
       "relaxation": 0.8,
@@ -69760,7 +69760,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 450,
+      "initial_setup_min": 600,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -69781,7 +69781,7 @@ export const HOBBIES = [
       {
         "item": "Fotoğraf modu (Photo Mode) içeren bir PC veya konsol oyunu",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 600,
         "note": "Elinde hâlihazırda açık dünya veya yarış oyunu varsa sıfır maliyetle de başlayabilirsin."
       },
       {
@@ -69932,7 +69932,7 @@ export const HOBBIES = [
       "tangible_making": 0.1,
       "mental_focus": 0.8,
       "creativity": 0.95,
-      "physical_movement": 0.0,
+      "physical_movement": 0,
       "discovery_curation": 0.4,
       "digital_making": 0.85,
       "relaxation": 0.6,
@@ -69973,7 +69973,7 @@ export const HOBBIES = [
       {
         "item": "Noktalı tasarım defteri (isteğe bağlı)",
         "is_mandatory": false,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Bilgisayar başında kalmadan diyalog dallarını eskizlemek istersen çok pratiktir."
       }
     ],
@@ -70112,7 +70112,7 @@ export const HOBBIES = [
       "tangible_making": 0.1,
       "mental_focus": 0.85,
       "creativity": 0.9,
-      "physical_movement": 0.0,
+      "physical_movement": 0,
       "discovery_curation": 0.45,
       "digital_making": 0.95,
       "relaxation": 0.4,
@@ -70120,7 +70120,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 120,
+      "initial_setup_min": 200,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -70147,7 +70147,7 @@ export const HOBBIES = [
       {
         "item": "Kareli büyük boy eskiz defteri ve kurşun kalem",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "3B editöre geçmeden önce kağıtta kuşbakışı (top-down) harita çıkarmak zaman kazandırır."
       },
       {
@@ -70294,13 +70294,13 @@ export const HOBBIES = [
       "creativity": 0.9,
       "physical_movement": 0.25,
       "discovery_curation": 0.5,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.35,
       "social_connection": 0.85
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 420,
+      "initial_setup_min": 550,
       "monthly_recurring_min": 50,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -70321,19 +70321,19 @@ export const HOBBIES = [
       {
         "item": "3 veya 4 haneli şifreli asma kilit ve küçük kilitlenebilir kutu",
         "is_mandatory": true,
-        "approx_cost": 240,
+        "approx_cost": 300,
         "note": "Kilit açma anındaki fiziksel tatmin oyuncuları oyuna hemen bağlar."
       },
       {
         "item": "Kalın karton, renkli zarflar ve keçeli kalem seti",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "İpucu kartları, harita parçaları ve kesilebilir şablonlar için temel malzemedir."
       },
       {
         "item": "UV (morötesi) mini fener ve görünmez mürekkepli kalem",
         "is_mandatory": false,
-        "approx_cost": 190,
+        "approx_cost": 250,
         "note": "Gizli mesajları ortaya çıkarmada klasik ama çok sevilen bir sürpriz ekler."
       }
     ],
@@ -70471,16 +70471,16 @@ export const HOBBIES = [
     "motivation": {
       "tangible_making": 0.4,
       "mental_focus": 0.75,
-      "creativity": 1.0,
-      "physical_movement": 0.0,
+      "creativity": 1,
+      "physical_movement": 0,
       "discovery_curation": 0.7,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.75,
       "social_connection": 0.35
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 280,
+      "initial_setup_min": 400,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -70501,19 +70501,19 @@ export const HOBBIES = [
       {
         "item": "Noktalı veya çizgisiz kalın dünya tasarım defteri",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Hem metin notları hem de kıta eskizleri için noktalı sayfalar büyük kolaylık sağlar."
       },
       {
         "item": "İnce uçlu siyah çizim kalemleri (0.1 mm ve 0.5 mm)",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Dağ, nehir ve kıyı şeridi çizimlerine temiz gravür havası katar."
       },
       {
         "item": "İndeks kartları veya ayraçlı klasör",
         "is_mandatory": false,
-        "approx_cost": 85,
+        "approx_cost": 100,
         "note": "Şehirleri, fraksiyonları ve karakterleri sonradan kolayca yeniden düzenlemeni sağlar."
       }
     ],
@@ -70654,14 +70654,14 @@ export const HOBBIES = [
       "creativity": 0.9,
       "physical_movement": 0.75,
       "discovery_curation": 0.45,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.35,
       "social_connection": 0.95
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1150,
-      "monthly_recurring_min": 200,
+      "initial_setup_min": 1550,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -70681,19 +70681,19 @@ export const HOBBIES = [
       {
         "item": "Temel karakter kostümü (keten gömlek, pelerin veya kemer-kese seti)",
         "is_mandatory": true,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "İlk oyunda dolabındaki düz renk kıyafetleri deri görünümlü bir kemer ve keseyle kolayca dönüştürebilirsin."
       },
       {
         "item": "Güvenli sünger kaplı oyun silahı (boffer) veya karakter aksesuarı",
         "is_mandatory": true,
-        "approx_cost": 500,
+        "approx_cost": 700,
         "note": "Aksiyon odaklı oyunlarda yumuşak köpük ve banttan yapılan güvenli ekipman kullanılır; salon oyunlarında ise bir şapka veya baston yeterlidir."
       },
       {
         "item": "Küçük deri görünümlü oyun içi not defteri ve mühürlü kâğıtlar",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Diğer oyuncularla oyun içi mektup ve sözleşme paylaşmak için harika bir araçtır."
       }
     ],
@@ -70829,10 +70829,10 @@ export const HOBBIES = [
     "difficulty": "Orta",
     "requires_screen": true,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.9,
       "creativity": 0.5,
-      "physical_movement": 0.0,
+      "physical_movement": 0,
       "discovery_curation": 0.85,
       "digital_making": 0.1,
       "relaxation": 0.45,
@@ -70840,7 +70840,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 450,
+      "initial_setup_min": 600,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -70861,7 +70861,7 @@ export const HOBBIES = [
       {
         "item": "Spor menajerlik oyunu lisansı veya abonelik erişimi (Football Manager vb.)",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 600,
         "note": "İlk deneme için oyunun ücretsiz demosu veya oyun aboneliği kütüphaneleri maliyeti çok düşük tutar."
       },
       {
@@ -70873,7 +70873,7 @@ export const HOBBIES = [
       {
         "item": "Masa başı taktik karalama defteri",
         "is_mandatory": false,
-        "approx_cost": 110,
+        "approx_cost": 150,
         "note": "Diziliş ve oyuncu rolleri arasındaki boşlukları çizmek ekran içi karmaşayı azaltır."
       }
     ],
@@ -71012,7 +71012,7 @@ export const HOBBIES = [
       "tangible_making": 0.15,
       "mental_focus": 0.8,
       "creativity": 0.85,
-      "physical_movement": 0.0,
+      "physical_movement": 0,
       "discovery_curation": 0.75,
       "digital_making": 0.8,
       "relaxation": 0.5,
@@ -71053,7 +71053,7 @@ export const HOBBIES = [
       {
         "item": "Cep boyutunda hızlı oyun notu defteri",
         "is_mandatory": false,
-        "approx_cost": 95,
+        "approx_cost": 150,
         "note": "Alt-Tab yapıp oyundan kopmadan masanın kenarına kısa gözlem çiziktirmek için idealdir."
       }
     ],
@@ -71194,13 +71194,13 @@ export const HOBBIES = [
       "creativity": 0.25,
       "physical_movement": 0.3,
       "discovery_curation": 0.95,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.85,
       "social_connection": 0.25
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 550,
+      "initial_setup_min": 750,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -71221,25 +71221,25 @@ export const HOBBIES = [
       {
         "item": "Dış ortam uyumlu dijital veya analog termometre-higrometre",
         "is_mandatory": true,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Gölge bir balkon veya pencere dışında gerçek sıcaklık ve nem değişimini ölçmeni sağlar."
       },
       {
         "item": "Ölçekli bahçe/balkon yağış ölçer (plüviyometre)",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Düşen yağmurun milimetre cinsinden gerçek miktarını kaydetmek için kullanılır."
       },
       {
         "item": "Hava durumu gözlem günlüğü ve bulut kartları",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 150,
         "note": "Her gün aynı saatte yapılan kısa kayıtlar mevsimlik desenleri ortaya çıkarır."
       },
       {
         "item": "Basınç ölçerli (barometreli) ev tipi hava istasyonu",
         "is_mandatory": false,
-        "approx_cost": 2200,
+        "approx_cost": 2650,
         "note": "Hobiye ısınıp rüzgâr hızı ve barometrik eğilimi otomatik kaydetmek istersen sonradan ekleyebilirsin."
       }
     ],
@@ -71419,7 +71419,7 @@ export const HOBBIES = [
       {
         "item": "10x cep büyüteci (lup)",
         "is_mandatory": false,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Böcek, liken ve bitki dokularını yakından incelemek istediğinde büyük kolaylık sağlar."
       }
     ],
@@ -71559,14 +71559,14 @@ export const HOBBIES = [
       "mental_focus": 0.85,
       "creativity": 0.4,
       "physical_movement": 0.1,
-      "discovery_curation": 1.0,
+      "discovery_curation": 1,
       "digital_making": 0.15,
       "relaxation": 0.55,
       "social_connection": 0.85
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 240,
+      "initial_setup_min": 300,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -71587,19 +71587,19 @@ export const HOBBIES = [
       {
         "item": "A3 veya büyük boy kareli çizim kâğıdı ve ince uçlu kalem",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 150,
         "note": "Kuşaklar arası bağlantıları görsel bir şema üzerinde rahatça kurmanı sağlar."
       },
       {
         "item": "Arşiv klasörü ve şeffaf dosya föyleri",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 150,
         "note": "Eski belge kopyalarını, röportaj notlarını ve fotoğraf baskılarını düzenlemek için idealdir."
       },
       {
         "item": "Renkli post-it ve ayraç seti",
         "is_mandatory": false,
-        "approx_cost": 75,
+        "approx_cost": 100,
         "note": "Anne ve baba tarafını farklı renklerle ayırarak karışıklığı önler."
       }
     ],
@@ -71739,15 +71739,15 @@ export const HOBBIES = [
       "mental_focus": 0.9,
       "creativity": 0.35,
       "physical_movement": 0.1,
-      "discovery_curation": 1.0,
+      "discovery_curation": 1,
       "digital_making": 0.05,
       "relaxation": 0.65,
       "social_connection": 0.2
     },
     "budget": {
-      "tier": "high",
-      "initial_setup_min": 2850,
-      "monthly_recurring_min": 80,
+      "tier": "medium",
+      "initial_setup_min": 3500,
+      "monthly_recurring_min": 100,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -71767,25 +71767,25 @@ export const HOBBIES = [
       {
         "item": "Başlangıç seviyesi optik mikroskop (40x–1000x)",
         "is_mandatory": true,
-        "approx_cost": 2450,
+        "approx_cost": 2950,
         "note": "Metal gövdeli ve kaba-ince ayar düğmeli bir model net odaklamayı çok kolaylaştırır."
       },
       {
         "item": "Cam lam ve lamel seti (50'li paket)",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Kendi taze örneklerini hazırlayıp incelemek için temel sarf malzemesidir."
       },
       {
         "item": "Plastik damlalık, ince cımbız ve örnek kapları",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Örnekleri ezmeden lama taşımak ve su damlası eklemek için kullanılır."
       },
       {
         "item": "Metilen mavisi veya iyot çözeltisi",
         "is_mandatory": false,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Şeffaf hücre çekirdeklerini ve zarlarını belirgin hale getirir."
       }
     ],
@@ -71925,15 +71925,15 @@ export const HOBBIES = [
       "mental_focus": 0.8,
       "creativity": 0.2,
       "physical_movement": 0.85,
-      "discovery_curation": 1.0,
-      "digital_making": 0.0,
+      "discovery_curation": 1,
+      "digital_making": 0,
       "relaxation": 0.7,
       "social_connection": 0.5
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 690,
-      "monthly_recurring_min": 100,
+      "initial_setup_min": 950,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -71953,25 +71953,25 @@ export const HOBBIES = [
       {
         "item": "10x jeolog el büyüteci (lup)",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Kayaç içindeki mineral tanelerini ve fosil izlerini seçmek için vazgeçilmezdir."
       },
       {
         "item": "Arazi not defteri ve kilitli numune poşetleri",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Taşı nereden bulduğunu yazmadan eve getirirsen bilimsel bağlamı kaybolur."
       },
       {
         "item": "Koruyucu şeffaf iş gözlüğü",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Kayaç yüzeylerini incelerken veya taşları birbirine sürterken göz güvenliğini sağlar."
       },
       {
         "item": "Jeolog çekici",
         "is_mandatory": false,
-        "approx_cost": 950,
+        "approx_cost": 1200,
         "note": "İlerleyen aylarda taze kırılma yüzeyi görmek istediğinde edinebilirsin; başlangıçta yerdeki taşlar yeterlidir."
       }
     ],
@@ -72118,8 +72118,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 490,
-      "monthly_recurring_min": 60,
+      "initial_setup_min": 700,
+      "monthly_recurring_min": 100,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -72139,19 +72139,19 @@ export const HOBBIES = [
       {
         "item": "Plaka pusulası ve şeffaf ölçekli cetvel",
         "is_mandatory": true,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Kuzey yönünü ve nesneler arası açıları (kerteriz) hatasız ölçmek için temel araçtır."
       },
       {
         "item": "Milimetrik veya kareli eskiz defteri ve ince uçlu teknik kalem (0.3 mm)",
         "is_mandatory": true,
-        "approx_cost": 210,
+        "approx_cost": 300,
         "note": "Kareler ölçek kurmanı ve düzgün hatlar çizmeni çok kolaylaştırır."
       },
       {
         "item": "İnce uçlu renkli harita işaretleme kalemleri",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Yolları, yeşil alanları ve su öğelerini standart sembollerle ayırmanı sağlar."
       }
     ],
@@ -72298,7 +72298,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 2350,
+      "initial_setup_min": 2850,
       "monthly_recurring_min": 50,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -72319,25 +72319,25 @@ export const HOBBIES = [
       {
         "item": "Çift bantlı (VHF/UHF) amatör el telsizi",
         "is_mandatory": true,
-        "approx_cost": 1850,
+        "approx_cost": 2200,
         "note": "Resmi sınavını geçip belge alana kadar cihazı yalnızca dinleme (RX) amacıyla kullanabilirsin."
       },
       {
         "item": "Yedek esnek kazanç anteni",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 450,
         "note": "Standart kısa antene kıyasla uzak röle istasyonlarını çok daha net duymanı sağlar."
       },
       {
         "item": "QSO kayıt defteri ve NATO fonetik alfabe kartı",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Duyduğun çağrı işaretlerini, sinyal raporlarını ve frekansları kaydetmek için kullanılır."
       },
       {
         "item": "Harici el mikrofonu",
         "is_mandatory": false,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Telsizi belde veya sırt çantasında taşırken dinleme ve konuşma konforu sunar."
       }
     ],
@@ -72477,15 +72477,15 @@ export const HOBBIES = [
       "mental_focus": 0.85,
       "creativity": 0.2,
       "physical_movement": 0.45,
-      "discovery_curation": 1.0,
+      "discovery_curation": 1,
       "digital_making": 0.05,
       "relaxation": 0.75,
       "social_connection": 0.55
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1650,
-      "monthly_recurring_min": 100,
+      "initial_setup_min": 2000,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -72505,19 +72505,19 @@ export const HOBBIES = [
       {
         "item": "8x42 kompakt saha dürbünü",
         "is_mandatory": true,
-        "approx_cost": 1500,
+        "approx_cost": 1800,
         "note": "Yüksek irtifadaki kuyruk logolarını ve kanat ucu detaylarını titremeden seçmeni sağlar."
       },
       {
         "item": "Kuyruk numarası ve model kayıt defteri",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Gördüğün uçak tiplerini, havayollarını ve tescil kodlarını listelemek için gereklidir."
       },
       {
         "item": "Güneş şapkası ve polarize güneş gözlüğü",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 450,
         "note": "Parlak gökyüzüne bakarken göz yorgunluğunu azaltır."
       }
     ],
@@ -72658,14 +72658,14 @@ export const HOBBIES = [
       "creativity": 0.15,
       "physical_movement": 0.5,
       "discovery_curation": 0.95,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.75,
       "social_connection": 0.5
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 510,
-      "monthly_recurring_min": 120,
+      "initial_setup_min": 650,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -72685,19 +72685,19 @@ export const HOBBIES = [
       {
         "item": "Suya dayanıklı saha kayıt defteri ve kalem",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 200,
         "note": "Lokomotif seri numaralarını, vagon sayılarını ve geçiş saatlerini kaydetmek için kullanılır."
       },
       {
         "item": "Katlanır hafif kamp taburesi",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 450,
         "note": "Yaya üst geçitlerinde veya istasyon dışı güvenli seyir noktalarında rahat beklemeni sağlar."
       },
       {
         "item": "8x21 cep dürbünü",
         "is_mandatory": false,
-        "approx_cost": 650,
+        "approx_cost": 1500,
         "note": "Uzak makas bölgelerindeki sinyal lambalarını ve lokomotif yan numaralarını okumayı kolaylaştırır."
       }
     ],
@@ -72838,14 +72838,14 @@ export const HOBBIES = [
       "creativity": 0.15,
       "physical_movement": 0.4,
       "discovery_curation": 0.95,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.9,
       "social_connection": 0.4
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1850,
-      "monthly_recurring_min": 80,
+      "initial_setup_min": 2250,
+      "monthly_recurring_min": 100,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -72865,19 +72865,19 @@ export const HOBBIES = [
       {
         "item": "10x42 su sıçramasına dayanıklı dürbün",
         "is_mandatory": true,
-        "approx_cost": 1690,
+        "approx_cost": 2050,
         "note": "Açık denizdeki gemi adlarını, IMO numaralarını ve baca amblemlerini okumak için gereklidir."
       },
       {
         "item": "Denizcilik gözlem defteri ve kalem",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 200,
         "note": "Gemi adını, tipini, bayrağını ve yük durumunu (yüklü/boş) kaydetmeni sağlar."
       },
       {
         "item": "Rüzgâr geçirmez defter kılıfı",
         "is_mandatory": false,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Kıyıdaki rüzgârda sayfaların uçuşmasını ve nemlenmesini önler."
       }
     ],
@@ -73018,13 +73018,13 @@ export const HOBBIES = [
       "creativity": 0.6,
       "physical_movement": 0.25,
       "discovery_curation": 0.7,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.65,
       "social_connection": 0.2
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 460,
+      "initial_setup_min": 600,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -73045,25 +73045,25 @@ export const HOBBIES = [
       {
         "item": "Açıölçer, pergel ve cetvel seti",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Enlem açısına uygun gnomon (gölge çubuğu) ve saat çizgilerini çizmek için şarttır."
       },
       {
         "item": "Kalın mukavva veya ince ahşap plaka",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 200,
         "note": "Saat kadranını ve üçgen gölge çubuğunu kesip monte etmek için kullanılır."
       },
       {
         "item": "Basit manyetik pusula",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 150,
         "note": "Güneş saatini gerçek kuzey doğrultusuna hizalamak için gereklidir."
       },
       {
         "item": "Pirinç çubuk ve su bazlı vernik",
         "is_mandatory": false,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "İkinci projende dış mekâna dayanıklı kalıcı bir bahçe saati yapmak istersen kullanabilirsin."
       }
     ],
@@ -73204,14 +73204,14 @@ export const HOBBIES = [
       "creativity": 0.75,
       "physical_movement": 0.1,
       "discovery_curation": 0.55,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.8,
       "social_connection": 0.15
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 490,
-      "monthly_recurring_min": 90,
+      "initial_setup_min": 700,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -73231,25 +73231,25 @@ export const HOBBIES = [
       {
         "item": "200 gr renkli fon kartonu paketi (25 yaprak)",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Normal fotokopi kâğıdından kalın olduğu için kenarlar eğilmeden keskin çokgen yüzeyler verir."
       },
       {
         "item": "A4 kesim matı, maket bıçağı ve çelik cetvel",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "Düzgün açılı kesimler ve katlama çizgilerini bastırarak izlemek (kırım) için kullanılır."
       },
       {
         "item": "Hızlı tutan beyaz kâğıt tutkalı ve pergel",
         "is_mandatory": true,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Klasik öklid çizimleriyle kendi açınımlarını çizmek ve kulakçıkları temiz yapıştırmak için idealdir."
       },
       {
         "item": "Renkli modüler origami kâğıdı (15×15 cm)",
         "is_mandatory": false,
-        "approx_cost": 120,
+        "approx_cost": 150,
         "note": "Tutkal kullanmadan birbirine geçen Sonobe küpleri ve yıldız çokyüzlüler yapmak istediğinde harika çalışır."
       }
     ],
@@ -73388,15 +73388,15 @@ export const HOBBIES = [
       "tangible_making": 0.15,
       "mental_focus": 0.9,
       "creativity": 0.55,
-      "physical_movement": 0.0,
-      "discovery_curation": 1.0,
+      "physical_movement": 0,
+      "discovery_curation": 1,
       "digital_making": 0.05,
       "relaxation": 0.75,
       "social_connection": 0.35
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 580,
+      "initial_setup_min": 750,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -73417,19 +73417,19 @@ export const HOBBIES = [
       {
         "item": "Kapsamlı Türkçe köken bilimi (etimoloji) sözlüğü",
         "is_mandatory": true,
-        "approx_cost": 420,
+        "approx_cost": 550,
         "note": "Güvenilir kaynaklarla kelimelerin tarihsel kayıtlarını ve köklerini incelemeni sağlar."
       },
       {
         "item": "Alfabetik fihristli not defteri ve renkli işaretleme kalemleri",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 200,
         "note": "Aynı kökten türeyen kelime ailelerini ve ses değişim kurallarını gruplaman için çok kullanışlıdır."
       },
       {
         "item": "Türkçe deyimler veya yerel ağızlar sözlüğü",
         "is_mandatory": false,
-        "approx_cost": 290,
+        "approx_cost": 400,
         "note": "Anadolu ağızlarındaki unutulmuş kökleri ve anlam kaymalarını keşfetmeni derinleştirir."
       }
     ],
@@ -73565,19 +73565,19 @@ export const HOBBIES = [
     "difficulty": "Zor",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 1.0,
+      "tangible_making": 1,
       "mental_focus": 0.85,
       "creativity": 0.65,
       "physical_movement": 0.6,
       "discovery_curation": 0.9,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.5,
       "social_connection": 0.35
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 570,
-      "monthly_recurring_min": 120,
+      "initial_setup_min": 750,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -73597,25 +73597,25 @@ export const HOBBIES = [
       {
         "item": "Doğal kırmızı veya gri çömlekçi kili (1 kg)",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "İlk çağlardaki sucuk (coiling) ve çimdik yöntemiyle çanak yapımını deneyimlemeni sağlar."
       },
       {
         "item": "Kemik veya sert ahşap şekillendirme çubukları ve düz nehir taşı",
         "is_mandatory": true,
-        "approx_cost": 190,
+        "approx_cost": 250,
         "note": "Kil yüzeyi perdahlamak ve antik dönem bezeme izlerini açmak için kullanılır."
       },
       {
         "item": "Kalın deri iş eldiveni ve koruyucu gözlük",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 200,
         "note": "Doğal lif bükme, ahşap kazıma veya taş sürtme denemelerinde ellerini ve gözlerini korur."
       },
       {
         "item": "İşlenmemiş keten veya kenevir lifi demeti",
         "is_mandatory": false,
-        "approx_cost": 130,
+        "approx_cost": 200,
         "note": "İki katlı ters büküm (reverse-wrap) yöntemiyle dayanıklı doğal ip üretmek için birebirdir."
       }
     ],
@@ -73756,14 +73756,14 @@ export const HOBBIES = [
       "creativity": 0.45,
       "physical_movement": 0.1,
       "discovery_curation": 0.8,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.7,
-      "social_connection": 1.0
+      "social_connection": 1
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 380,
-      "monthly_recurring_min": 250,
+      "initial_setup_min": 550,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -73783,19 +73783,19 @@ export const HOBBIES = [
       {
         "item": "İlk ortak okuma kitabı",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Kütüphaneden ödünç alabilir veya grubun seçtiği kısa bir roman/öykü kitabıyla başlayabilirsin."
       },
       {
         "item": "Yapışkanlı sayfa ayraçları ve küçük okuma defteri",
         "is_mandatory": true,
-        "approx_cost": 130,
+        "approx_cost": 200,
         "note": "Buluşmada paylaşmak istediğin alıntıları ve soruları anında işaretlemeni sağlar."
       },
       {
         "item": "Kişisel okuma ışığı veya kitap tutucu",
         "is_mandatory": false,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Akşamları gözünü yormadan günlük bölüm hedefine ulaşmanı kolaylaştırır."
       }
     ],
@@ -73931,19 +73931,19 @@ export const HOBBIES = [
     "difficulty": "Kolay",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.85,
       "creativity": 0.55,
       "physical_movement": 0.05,
       "discovery_curation": 0.9,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.6,
       "social_connection": 0.9
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 150,
-      "monthly_recurring_min": 300,
+      "initial_setup_min": 200,
+      "monthly_recurring_min": 400,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -73963,19 +73963,19 @@ export const HOBBIES = [
       {
         "item": "Sinema not defteri ve kalem",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Gösterim sonrasında aklında kalan sahneleri ve teknik detayları hemen not almanı sağlar."
       },
       {
         "item": "Bağımsız sinema veya kültür merkezi gösterim bileti",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 450,
         "note": "Toplu izleme deneyimi ve moderatörlü söyleşiler için harika bir başlangıçtır."
       },
       {
         "item": "Film okuma giriş kitabı",
         "is_mandatory": false,
-        "approx_cost": 280,
+        "approx_cost": 400,
         "note": "Plan ölçekleri, kamera açıları ve renk paleti kavramlarını hızla pekiştirir."
       }
     ],
@@ -74111,19 +74111,19 @@ export const HOBBIES = [
     "difficulty": "Kolay",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.75,
       "creativity": 0.4,
       "physical_movement": 0.1,
       "discovery_curation": 0.7,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.45,
       "social_connection": 0.95
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 160,
-      "monthly_recurring_min": 400,
+      "initial_setup_min": 200,
+      "monthly_recurring_min": 500,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -74143,19 +74143,19 @@ export const HOBBIES = [
       {
         "item": "Cep tipi kelime ve kalıp defteri",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 150,
         "note": "Sohbet sırasında duyduğun doğal günlük ifadeleri hemen kaydetmek için idealdir."
       },
       {
         "item": "İnce uçlu tükenmez kalem",
         "is_mandatory": true,
-        "approx_cost": 40,
+        "approx_cost": 50,
         "note": "Defterinle birlikte her buluşmada yanında taşıyacağın temel araç."
       },
       {
         "item": "Kafe veya topluluk mekânı içecek payı",
         "is_mandatory": false,
-        "approx_cost": 400,
+        "approx_cost": 550,
         "note": "Haftalık buluşmaların yapıldığı kafelerde aylık ortalama çay-kahve bütçesi."
       }
     ],
@@ -74291,19 +74291,19 @@ export const HOBBIES = [
     "difficulty": "Orta",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.95,
       "creativity": 0.7,
       "physical_movement": 0.1,
       "discovery_curation": 0.65,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.2,
       "social_connection": 0.9
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 230,
-      "monthly_recurring_min": 150,
+      "initial_setup_min": 350,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -74323,19 +74323,19 @@ export const HOBBIES = [
       {
         "item": "Argüman akış defteri (A5)",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Hükümet ve muhalefet argümanlarını iki sütunda paralel takip etmek için kullanılır."
       },
       {
         "item": "İki renkli işaretleme kalemi",
         "is_mandatory": true,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Kendi ana iddialarını ve çürütmen gereken noktaları anında ayırt etmeni sağlar."
       },
       {
         "item": "Mekanik kronometre",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 450,
         "note": "Konuşma sürelerini saniyesi saniyesine yönetmek için pratik bir yardımcıdır."
       }
     ],
@@ -74471,19 +74471,19 @@ export const HOBBIES = [
     "difficulty": "Kolay",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.85,
       "creativity": 0.45,
       "physical_movement": 0.05,
       "discovery_curation": 0.9,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.5,
       "social_connection": 0.95
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 190,
-      "monthly_recurring_min": 500,
+      "initial_setup_min": 250,
+      "monthly_recurring_min": 650,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -74503,19 +74503,19 @@ export const HOBBIES = [
       {
         "item": "Kategori ve bilgi fişi destesi",
         "is_mandatory": true,
-        "approx_cost": 110,
+        "approx_cost": 150,
         "note": "Yeni öğrendiğin ilginç bilgileri ve ülke başkentlerini kısaca özetlemek için idealdir."
       },
       {
         "item": "Tükenmez kalem seti",
         "is_mandatory": true,
-        "approx_cost": 80,
+        "approx_cost": 100,
         "note": "Yarışma kâğıtlarını hızlı ve okunaklı doldurmak için yedekli bulundurulur."
       },
       {
         "item": "Haftalık bilgi yarışması mekânı katılım payı",
         "is_mandatory": false,
-        "approx_cost": 450,
+        "approx_cost": 600,
         "note": "Genellikle kafe veya sosyal mekânlarda düzenlenen gecelerdeki aylık yeme-içme harcamasıdır."
       }
     ],
@@ -74656,14 +74656,14 @@ export const HOBBIES = [
       "creativity": 0.55,
       "physical_movement": 0.2,
       "discovery_curation": 0.95,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.4,
       "social_connection": 0.9
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 1100,
-      "monthly_recurring_min": 100,
+      "tier": "low",
+      "initial_setup_min": 1400,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -74683,19 +74683,19 @@ export const HOBBIES = [
       {
         "item": "Taşınabilir ses kayıt cihazı veya yaka mikrofonu",
         "is_mandatory": true,
-        "approx_cost": 950,
+        "approx_cost": 1200,
         "note": "Sohbetin doğal akışını bozmadan temiz ve anlaşılır ses kaydı almanı sağlar."
       },
       {
         "item": "Soru rehberi ve saha defteri",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Görüşme öncesi kronolojiyi ve görüşme sırasındaki isim/tarih notlarını yazmak için gereklidir."
       },
       {
         "item": "Yedek pil ve mikrofon rüzgar süngeri",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Uzun görüşmelerde kayıt kesintisini ve nefes/rüzgar patlamalarını önler."
       }
     ],
@@ -74836,14 +74836,14 @@ export const HOBBIES = [
       "creativity": 0.45,
       "physical_movement": 0.55,
       "discovery_curation": 0.95,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.55,
       "social_connection": 0.7
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 290,
-      "monthly_recurring_min": 150,
+      "initial_setup_min": 400,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -74863,25 +74863,25 @@ export const HOBBIES = [
       {
         "item": "Cep tipi saha defteri ve kalem",
         "is_mandatory": true,
-        "approx_cost": 130,
+        "approx_cost": 200,
         "note": "Sokak adlarını, bina kitabelerini ve esnaftan duyduğun ipuçlarını anında not almanı sağlar."
       },
       {
         "item": "Şeffaf poşet dosyalı arşiv klasörü",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 200,
         "note": "Eski harita çıktıları, kartpostal kopyaları ve mahalle broşürlerini düzenlemek için gereklidir."
       },
       {
         "item": "El büyüteci",
         "is_mandatory": false,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Eski bina alınlıklarındaki yapım yıllarını ve harita baskı detaylarını incelemeyi kolaylaştırır."
       },
       {
         "item": "Şehir içi ulaşım ve müze/kütüphane kartı",
         "is_mandatory": false,
-        "approx_cost": 300,
+        "approx_cost": 400,
         "note": "Kent arşivlerine ve çevre semtlere rahatça ulaşmanı sağlar."
       }
     ],
@@ -75017,19 +75017,19 @@ export const HOBBIES = [
     "difficulty": "Kolay",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.65,
       "creativity": 0.55,
       "physical_movement": 0.5,
       "discovery_curation": 0.95,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.75,
       "social_connection": 0.45
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 290,
-      "monthly_recurring_min": 250,
+      "initial_setup_min": 400,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -75049,13 +75049,13 @@ export const HOBBIES = [
       {
         "item": "MüzeKart veya yerel müze yıllık geçiş kartı",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Tek seferde her şeyi görme baskısı olmadan aynı müzeye defalarca kısa ziyaret yapmanı sağlar."
       },
       {
         "item": "Cep boyu müze not ve eskiz defteri",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Sevdiğin eserlerin adını, dönemini ve sende uyandırdığı fikri kaydetmen içindir."
       },
       {
@@ -75067,7 +75067,7 @@ export const HOBBIES = [
       {
         "item": "Kablolu kulaklık",
         "is_mandatory": false,
-        "approx_cost": 300,
+        "approx_cost": 400,
         "note": "Müze sesli rehber cihazlarına veya telefon rehberlerine takarak rahatça dinlemeni sağlar."
       }
     ],
@@ -75208,14 +75208,14 @@ export const HOBBIES = [
       "creativity": 0.7,
       "physical_movement": 0.1,
       "discovery_curation": 0.65,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.85,
       "social_connection": 0.9
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 650,
-      "monthly_recurring_min": 200,
+      "initial_setup_min": 950,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -75235,25 +75235,25 @@ export const HOBBIES = [
       {
         "item": "Mektup kâğıdı ve uyumlu zarf seti",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Mürekkebi dağıtmayan, dokulu ve katlaması keyifli 20–30 sayfalık bir set yeterlidir."
       },
       {
         "item": "Akıcı yazan jel kalem veya başlangıç dolma kalemi",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 350,
         "note": "Elini yormadan uzun paragraflar yazmanı sağlayan konforlu bir kalem."
       },
       {
         "item": "Yurt içi ve yurt dışı posta pulu",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "PTT şubelerinden temin edebileceğin hatıra ve standart posta pulları."
       },
       {
         "item": "Mühür mumu ve damga seti",
         "is_mandatory": false,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Zarf kapaklarına nostaljik ve kişisel bir dokunuş katmak için isteğe bağlıdır."
       }
     ],
@@ -75394,14 +75394,14 @@ export const HOBBIES = [
       "creativity": 0.95,
       "physical_movement": 0.1,
       "discovery_curation": 0.75,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.5,
       "social_connection": 0.8
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 870,
-      "monthly_recurring_min": 250,
+      "tier": "low",
+      "initial_setup_min": 1150,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -75421,25 +75421,25 @@ export const HOBBIES = [
       {
         "item": "A4 beyaz ve renkli kâğıt paketi",
         "is_mandatory": true,
-        "approx_cost": 190,
+        "approx_cost": 250,
         "note": "İç sayfalar ve dikkat çekici bir kapak oluşturmak için temel malzemedir."
       },
       {
         "item": "Zımba makinesi ve tel paketi",
         "is_mandatory": true,
-        "approx_cost": 240,
+        "approx_cost": 300,
         "note": "A5 kitapçıkların sırtını kolayca birleştirmeni sağlar."
       },
       {
         "item": "Makas, stick yapıştırıcı ve siyah fineliner kalem seti",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "Kes-yapıştır kolaj düzeni ve net el yazısı başlıklar için gereklidir."
       },
       {
         "item": "Fotokopi ve çoğaltma baskı payı (ilk 20 kopya)",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Hazırladığın ana kalıbı mahalle kırtasiyesinde çoğaltma maliyetidir."
       }
     ],
@@ -75578,16 +75578,16 @@ export const HOBBIES = [
       "tangible_making": 0.45,
       "mental_focus": 0.95,
       "creativity": 0.85,
-      "physical_movement": 0.0,
+      "physical_movement": 0,
       "discovery_curation": 0.8,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.55,
       "social_connection": 0.4
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 1030,
-      "monthly_recurring_min": 200,
+      "tier": "low",
+      "initial_setup_min": 1350,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -75607,25 +75607,25 @@ export const HOBBIES = [
       {
         "item": "Basılı iki dilli sözlük ve Türkçe deyimler sözlüğü",
         "is_mandatory": true,
-        "approx_cost": 550,
+        "approx_cost": 700,
         "note": "Kelimelerin yan anlamlarını ve Türkçe karşılık zenginliğini ekransız taramanı sağlar."
       },
       {
         "item": "Orijinal dilde kısa öykü veya şiir kitabı",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Başlangıçta kısa ve bütünlüklü metinler çalışmak motivasyonu yüksek tutar."
       },
       {
         "item": "Çeviri defteri ve düzeltme için renkli kalemler",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 200,
         "note": "Sol sayfaya kaba çeviri, sağ sayfaya düzenlenmiş edebi taslağı yazmak için kullanılır."
       },
       {
         "item": "Türkçe yazım kılavuzu",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Noktalama ve imla tutarlılığını son okumada doğrulamak için faydalıdır."
       }
     ],
@@ -75766,14 +75766,14 @@ export const HOBBIES = [
       "creativity": 0.95,
       "physical_movement": 0.05,
       "discovery_curation": 0.65,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.4,
       "social_connection": 0.5
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 370,
-      "monthly_recurring_min": 100,
+      "initial_setup_min": 500,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -75793,25 +75793,25 @@ export const HOBBIES = [
       {
         "item": "100'lü indeks sahne kartı destesi",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 150,
         "note": "Her sahneyi tek karta yazıp masada yerini değiştirerek kurguyu kolayca test etmeni sağlar."
       },
       {
         "item": "Senaryo ve tretman defteri",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 200,
         "note": "Karakter biyografilerini, diyalog denemelerini ve sahne taslaklarını toplar."
       },
       {
         "item": "Tükenmez ve kurşun kalem seti",
         "is_mandatory": true,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Kartlarda sil-yaz kurgu düzenlemeleri yapmak için gereklidir."
       },
       {
         "item": "Mantar pano ve renkli raptiyeler",
         "is_mandatory": false,
-        "approx_cost": 380,
+        "approx_cost": 500,
         "note": "Üç perdelik yapıyı duvarda renk kodlarıyla görmek için isteğe bağlı harika bir araçtır."
       }
     ],
@@ -75947,19 +75947,19 @@ export const HOBBIES = [
     "difficulty": "Kolay",
     "requires_screen": false,
     "motivation": {
-      "tangible_making": 0.0,
+      "tangible_making": 0,
       "mental_focus": 0.55,
       "creativity": 0.4,
       "physical_movement": 0.15,
       "discovery_curation": 0.6,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.7,
       "social_connection": 0.95
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 220,
-      "monthly_recurring_min": 100,
+      "initial_setup_min": 300,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -75979,19 +75979,19 @@ export const HOBBIES = [
       {
         "item": "Sesli okumaya uygun öykü veya klasik kitap seçkisi",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Kısa bölümlü, akıcı diyalogları olan kitaplar dinleyiciyi yormaz."
       },
       {
         "item": "Sayfa işaretçileri ve okuma takip defteri",
         "is_mandatory": false,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Farklı dinleyicilerle hangi bölümde kaldığını ve sevdikleri türleri not almanı sağlar."
       },
       {
         "item": "Su matarası",
         "is_mandatory": false,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "30–40 dakikalık sesli okumalarda boğaz kuruluğunu önlemek için her zaman yanında olmalıdır."
       }
     ],
@@ -76132,14 +76132,14 @@ export const HOBBIES = [
       "creativity": 0.5,
       "physical_movement": 0.8,
       "discovery_curation": 0.6,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.85,
       "social_connection": 0.9
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 680,
-      "monthly_recurring_min": 200,
+      "initial_setup_min": 900,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -76159,25 +76159,25 @@ export const HOBBIES = [
       {
         "item": "Dayanıklı bahçıvan eldiveni",
         "is_mandatory": true,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Toprak, diken ve taşlarla çalışırken ellerini ve tırnaklarını korur."
       },
       {
         "item": "El küreği ve küçük çapa",
         "is_mandatory": true,
-        "approx_cost": 340,
+        "approx_cost": 450,
         "note": "Ortak tarh bakımı, yabani ot temizliği ve fide dikimi için temel araçlardır."
       },
       {
         "item": "Mevsimlik ata tohumu veya fide paketi",
         "is_mandatory": true,
-        "approx_cost": 160,
+        "approx_cost": 200,
         "note": "Hızlı sonuç veren yeşillikler ve mevsime uygun sebze fideleri içerir."
       },
       {
         "item": "Budama makası",
         "is_mandatory": false,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Kuru dalları ve olgunlaşan ürünleri bitkiye zarar vermeden kesmek için kullanışlıdır."
       }
     ],
@@ -76318,14 +76318,14 @@ export const HOBBIES = [
       "creativity": 0.8,
       "physical_movement": 0.7,
       "discovery_curation": 0.9,
-      "digital_making": 0.0,
+      "digital_making": 0,
       "relaxation": 0.35,
       "social_connection": 0.95
     },
     "budget": {
-      "tier": "high",
-      "initial_setup_min": 2620,
-      "monthly_recurring_min": 400,
+      "tier": "medium",
+      "initial_setup_min": 3250,
+      "monthly_recurring_min": 500,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -76345,25 +76345,25 @@ export const HOBBIES = [
       {
         "item": "Döneme uygun doğal keten veya yün kumaş ve el dikişi seti",
         "is_mandatory": true,
-        "approx_cost": 1450,
+        "approx_cost": 1750,
         "note": "Sentetik parlak kumaşlar yerine tarihsel dokuya uygun temel bir alt giyim veya tunik dikmek içindir."
       },
       {
         "item": "Ham deri kemer ve basit bel kesesi malzemesi",
         "is_mandatory": true,
-        "approx_cost": 750,
+        "approx_cost": 950,
         "note": "Modern cepler olmadığı için eşyaları tarihe uygun şekilde taşımada ilk pratik adımdır."
       },
       {
         "item": "İlgili döneme ait tarihsel giyim ve gündelik yaşam kitabı",
         "is_mandatory": true,
-        "approx_cost": 420,
+        "approx_cost": 550,
         "note": "Minyatür, gravür ve arkeolojik buluntulardan doğru kesim ve renk seçmeni sağlar."
       },
       {
         "item": "Ahşap kase ve dönem mataralı kamp gereci",
         "is_mandatory": false,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Açık hava kamp canlandırmalarında plastik yerine döneme uygun beslenme seti sunar."
       }
     ],
@@ -76510,7 +76510,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 450,
+      "initial_setup_min": 600,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -76537,13 +76537,13 @@ export const HOBBIES = [
       {
         "item": "Telefon tutuculu alüminyum tripod",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 600,
         "note": "Titremeyen sabit planlar ve açılı çekimler için temel destek."
       },
       {
         "item": "Kablolu yaka mikrofonu",
         "is_mandatory": false,
-        "approx_cost": 400,
+        "approx_cost": 550,
         "note": "Diyalog sesini ortam gürültüsünden ayırmak istediğinde alabilirsin."
       }
     ],
@@ -76688,7 +76688,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1650,
+      "initial_setup_min": 2000,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -76709,7 +76709,7 @@ export const HOBBIES = [
       {
         "item": "Ekransız giriş seviyesi grafik çizim tableti",
         "is_mandatory": true,
-        "approx_cost": 1650,
+        "approx_cost": 2000,
         "note": "Fareyle çizim yorgunluğunu ortadan kaldırır, basınç hassasiyeti sunar."
       },
       {
@@ -76721,7 +76721,7 @@ export const HOBBIES = [
       {
         "item": "Çizim eldiveni (iki parmaklı)",
         "is_mandatory": false,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Bileğin tablet yüzeyinde takılmadan kaymasını sağlar."
       }
     ],
@@ -77044,7 +77044,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 650,
+      "initial_setup_min": 1000,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -77071,13 +77071,13 @@ export const HOBBIES = [
       {
         "item": "Telefona uyumlu kablolu yaka mikrofonu",
         "is_mandatory": true,
-        "approx_cost": 400,
+        "approx_cost": 550,
         "note": "Belgeselde görüntünün yarısı temiz röportaj sesidir."
       },
       {
         "item": "Küçük masaüstü veya el tripodu",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 450,
         "note": "Röportaj boyunca kamerayı sabit tutmak için gerekli."
       }
     ],
@@ -77222,7 +77222,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 350,
+      "initial_setup_min": 450,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -77249,7 +77249,7 @@ export const HOBBIES = [
       {
         "item": "5'i 1 arada katlanabilir reflektör (80 cm)",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 450,
         "note": "Pencere ışığında yüzün gölgede kalan tarafını yumuşatmak için harika bir araç."
       },
       {
@@ -77400,7 +77400,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 650,
+      "initial_setup_min": 1000,
       "monthly_recurring_min": 0,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -77421,19 +77421,19 @@ export const HOBBIES = [
       {
         "item": "Telefon uyumlu klipsli makro lens (15x/25x)",
         "is_mandatory": true,
-        "approx_cost": 400,
+        "approx_cost": 550,
         "note": "Normal telefon kamerasının odaklanamadığı 2-3 cm mesafeye inmeni sağlar."
       },
       {
         "item": "Mini masaüstü tripod veya telefon sabitleyici",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 450,
         "note": "Milimetrik alan derinliğinde el titremesini önler."
       },
       {
         "item": "Şarjlı küçük LED cep ışığı",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 450,
         "note": "Yakın mesafede kameranın gölgesini kırmak için çok işe yarar."
       }
     ],
@@ -77611,7 +77611,7 @@ export const HOBBIES = [
       {
         "item": "Giriş seviyesi çizim tableti",
         "is_mandatory": false,
-        "approx_cost": 1650,
+        "approx_cost": 2000,
         "note": "İnce çizikleri fareye göre çok daha hassas temizlemek istediğinde tercih edebilirsin."
       }
     ],
@@ -77961,7 +77961,7 @@ export const HOBBIES = [
       {
         "item": "Kareli defter ve kalem",
         "is_mandatory": false,
-        "approx_cost": 60,
+        "approx_cost": 100,
         "note": "Ekrana geçmeden önce kabataslak kutucuklarla akış çizmek hız kazandırır."
       }
     ],
@@ -78100,7 +78100,7 @@ export const HOBBIES = [
       "creativity": 0.8,
       "physical_movement": 0.05,
       "discovery_curation": 0.5,
-      "digital_making": 1.0,
+      "digital_making": 1,
       "relaxation": 0.2,
       "social_connection": 0.3
     },
@@ -78655,7 +78655,7 @@ export const HOBBIES = [
       {
         "item": "Mat döner tabla (Lazy Susan)",
         "is_mandatory": false,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Küçük nesneleri masada çevirerek çekmek istediğinde büyük kolaylık sağlar."
       }
     ],
@@ -78793,15 +78793,15 @@ export const HOBBIES = [
       "mental_focus": 0.75,
       "creativity": 0.3,
       "physical_movement": 0.05,
-      "discovery_curation": 1.0,
-      "digital_making": 0.0,
+      "discovery_curation": 1,
+      "digital_making": 0,
       "relaxation": 0.9,
       "social_connection": 0.55
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 700,
-      "monthly_recurring_min": 200,
+      "initial_setup_min": 950,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -78821,25 +78821,25 @@ export const HOBBIES = [
       {
         "item": "Şeritli giriş seviyesi pul defteri (stok albümü, 16 sayfa)",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 600,
         "note": "Asitsiz şeffaf şeritler pulları yapıştırmadan güvenle saklar."
       },
       {
         "item": "Yassı uçlu filateli cımbızı (maşa)",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Parmak yağının ve neminin hassas pul dişlerine zarar vermesini önler."
       },
       {
         "item": "Küçük el büyüteci",
         "is_mandatory": false,
-        "approx_cost": 200,
+        "approx_cost": 300,
         "note": "Gizli baskı detaylarını, tarihleri ve damga şehirlerini okumak için."
       },
       {
         "item": "Karışık 50'li veya 100'lü başlangıç pul paketi",
         "is_mandatory": false,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Evde eski zarf yoksa uygun fiyata ilk tematik ayıklamayı yapmak için."
       }
     ],
@@ -78984,8 +78984,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 530,
-      "monthly_recurring_min": 400,
+      "initial_setup_min": 700,
+      "monthly_recurring_min": 500,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -79005,19 +79005,19 @@ export const HOBBIES = [
       {
         "item": "2 adet 1:64 ölçek diecast model araç",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 600,
         "note": "Tahmini TL. Aşırı pahalı limitli seriler yerine sevdiğin bir döneme ait temel modellerle başla."
       },
       {
         "item": "Yumuşak mikrofiber toz bezi",
         "is_mandatory": true,
-        "approx_cost": 80,
+        "approx_cost": 100,
         "note": "Boyayı çizmeden parmak izi ve tozu almak için kuru kullan."
       },
       {
         "item": "Akrilik tekli sergileme kutusu",
         "is_mandatory": false,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "İlk modellerini rafta tozdan korumak istersen sonradan ekleyebilirsin."
       }
     ],
@@ -79166,8 +79166,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 400,
-      "monthly_recurring_min": 450,
+      "initial_setup_min": 550,
+      "monthly_recurring_min": 600,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -79187,19 +79187,19 @@ export const HOBBIES = [
       {
         "item": "İlk sahaf keşif bütçesi (1–2 eski baskı kitap)",
         "is_mandatory": true,
-        "approx_cost": 300,
+        "approx_cost": 400,
         "note": "Tahmini TL. Başlangıçta pahalı ilk baskılar yerine eski çeviri veya imzalı cep kitaplarına bak."
       },
       {
         "item": "Küçük cep defteri ve kurşun kalem",
         "is_mandatory": true,
-        "approx_cost": 100,
+        "approx_cost": 150,
         "note": "Aradığın yazar, yayınevi ve basım yıllarını dükkân içinde hızlıca kontrol etmek için."
       },
       {
         "item": "Asitsiz şeffaf kitap koruma poşeti",
         "is_mandatory": false,
-        "approx_cost": 180,
+        "approx_cost": 250,
         "note": "Hassas şömizli baskıları sürtünmeden korumak için."
       }
     ],
@@ -79348,8 +79348,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1570,
-      "monthly_recurring_min": 600,
+      "initial_setup_min": 1950,
+      "monthly_recurring_min": 700,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -79369,19 +79369,19 @@ export const HOBBIES = [
       {
         "item": "1 adet ikinci el orijinal dönem forması",
         "is_mandatory": true,
-        "approx_cost": 1450,
+        "approx_cost": 1750,
         "note": "Tahmini TL. Başlangıçta aşırı nadir 90'lar yerine 2010 sonrası ürün kodlu temiz modellerle başla."
       },
       {
         "item": "Geniş omuzlu ahşap askı ve nefes alan elbise kılıfı",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Sponsor ve sırt baskılarının katlanıp çatlamasını önler."
       },
       {
         "item": "Kumaş ölçüm mezurası ve büyüteç",
         "is_mandatory": false,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "İç etiket dikişlerini ve göğüs-boy ölçüsünü kontrol etmek için."
       }
     ],
@@ -79530,8 +79530,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 470,
-      "monthly_recurring_min": 200,
+      "initial_setup_min": 700,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -79551,19 +79551,19 @@ export const HOBBIES = [
       {
         "item": "A3/50x70 sunum ve arşiv portfolyo dosyası",
         "is_mandatory": true,
-        "approx_cost": 350,
+        "approx_cost": 500,
         "note": "Tahmini TL. Afişleri rulo halinde ezmeden düz ve korumalı saklamak için."
       },
       {
         "item": "Sert karton afiş taşıma tüpü",
         "is_mandatory": true,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Konser veya etkinlik çıkışı afişi kırıştırmadan eve getirmek için."
       },
       {
         "item": "Çerçeve (50x70 cm)",
         "is_mandatory": false,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Dönüşümlü sergileyeceğin favori bir afiş için sonradan eklenebilir."
       }
     ],
@@ -79712,8 +79712,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 620,
-      "monthly_recurring_min": 250,
+      "initial_setup_min": 850,
+      "monthly_recurring_min": 300,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -79733,19 +79733,19 @@ export const HOBBIES = [
       {
         "item": "Asitsiz A3 arşiv klasörü ve koruma gömlekleri",
         "is_mandatory": true,
-        "approx_cost": 380,
+        "approx_cost": 500,
         "note": "Tahmini TL. Gazete kâğıdı asitli olduğu için sıradan PVC poşet yerine asitsiz kılıf kullan."
       },
       {
         "item": "2–3 adet eski dönem gazetesi + pamuk eldiven",
         "is_mandatory": true,
-        "approx_cost": 240,
+        "approx_cost": 350,
         "note": "Sahaflardan doğum tarihin veya ilgini çeken bir olayın sayısını bularak başlayabilirsin."
       },
       {
         "item": "Yumuşak keçi kılı toz fırçası",
         "is_mandatory": false,
-        "approx_cost": 130,
+        "approx_cost": 200,
         "note": "Kat yerlerindeki kurumuş tozu kâğıdı yırtmadan temizlemek için."
       }
     ],
@@ -79894,8 +79894,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 400,
-      "monthly_recurring_min": 150,
+      "initial_setup_min": 550,
+      "monthly_recurring_min": 200,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -79915,19 +79915,19 @@ export const HOBBIES = [
       {
         "item": "Şeffaf cepli filumeni/pul albümü",
         "is_mandatory": true,
-        "approx_cost": 260,
+        "approx_cost": 350,
         "note": "Tahmini TL. Düzleştirilmiş etiketleri veya ince kutuları kategorilere ayırmak için."
       },
       {
         "item": "Başlangıç eski kibrit etiketi / kutusu lotu",
         "is_mandatory": true,
-        "approx_cost": 140,
+        "approx_cost": 200,
         "note": "Sahaflardan veya bitpazarlarından 10–15 adetlik karışık bir setle başlayabilirsin."
       },
       {
         "item": "Küt uçlu koleksiyon cımbızı",
         "is_mandatory": false,
-        "approx_cost": 110,
+        "approx_cost": 150,
         "note": "İnce kâğıt etiketleri parmak yağı bırakmadan yerleştirmek için."
       }
     ],
@@ -80076,7 +80076,7 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 310,
+      "initial_setup_min": 450,
       "monthly_recurring_min": 50,
       "currency": "TRY",
       "price_verified_at": "2026-12",
@@ -80097,19 +80097,19 @@ export const HOBBIES = [
       {
         "item": "Şeffaf cepli kartvizit/bilet albümü",
         "is_mandatory": true,
-        "approx_cost": 220,
+        "approx_cost": 300,
         "note": "Tahmini TL. Standart tramvay, tren ve uçak biniş kartlarını düzenli tutar."
       },
       {
         "item": "Asitsiz arşiv kalemi ve küçük ayraç etiketleri",
         "is_mandatory": true,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Biletin ön yüzünü değil, küçük bir kenar etiketini tarihlemek için."
       },
       {
         "item": "Eski dönem vapur/otobüs bileti başlangıç seti",
         "is_mandatory": false,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Kendi yolculuklarının yanına geçmiş dönem tasarımları eklemek istersen."
       }
     ],
@@ -80257,9 +80257,9 @@ export const HOBBIES = [
       "social_connection": 0.5
     },
     "budget": {
-      "tier": "medium",
-      "initial_setup_min": 1100,
-      "monthly_recurring_min": 550,
+      "tier": "low",
+      "initial_setup_min": 1450,
+      "monthly_recurring_min": 650,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -80279,19 +80279,19 @@ export const HOBBIES = [
       {
         "item": "İlk vintage parça bütçesi (80'ler–90'lar figür veya teneke oyuncak)",
         "is_mandatory": true,
-        "approx_cost": 950,
+        "approx_cost": 1250,
         "note": "Tahmini TL. Kutusuz ama parçaları tam, temiz kondisyonlu ürünlerle başlamak bütçeyi korur."
       },
       {
         "item": "Yumuşak temizlik fırçası ve mikrofiber bez",
         "is_mandatory": true,
-        "approx_cost": 150,
+        "approx_cost": 200,
         "note": "Eski plastik ve metal yüzeyleri çizmeden tozdan arındırmak için."
       },
       {
         "item": "UV korumalı küçük akrilik stand",
         "is_mandatory": false,
-        "approx_cost": 300,
+        "approx_cost": 400,
         "note": "Plastiklerin sararmasını yavaşlatmak için."
       }
     ],
@@ -80439,9 +80439,9 @@ export const HOBBIES = [
       "social_connection": 0.4
     },
     "budget": {
-      "tier": "high",
-      "initial_setup_min": 2950,
-      "monthly_recurring_min": 400,
+      "tier": "medium",
+      "initial_setup_min": 3650,
+      "monthly_recurring_min": 500,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -80461,19 +80461,19 @@ export const HOBBIES = [
       {
         "item": "Bakıma muhtaç 90'lar veya 8-bit retro sistem/klavye",
         "is_mandatory": true,
-        "approx_cost": 2400,
+        "approx_cost": 2950,
         "note": "Tahmini TL. İlk proje için fiziksel olarak bütün ve eksik parçası az bir makine seç."
       },
       {
         "item": "Hassas tornavida seti, izopropil alkol ve antistatik fırça",
         "is_mandatory": true,
-        "approx_cost": 550,
+        "approx_cost": 700,
         "note": "Kasa açma, anakart tozu temizleme ve oksit giderme temel seti."
       },
       {
         "item": "Dijital multimetre",
         "is_mandatory": false,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Güç kaynağı voltajlarını makineye bağlamadan önce ölçmek için şiddetle önerilir."
       }
     ],
@@ -80622,8 +80622,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "medium",
-      "initial_setup_min": 1500,
-      "monthly_recurring_min": 300,
+      "initial_setup_min": 1950,
+      "monthly_recurring_min": 400,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -80643,19 +80643,19 @@ export const HOBBIES = [
       {
         "item": "Bakımlı taşınabilir kasetçalar veya masaüstü teyp deck",
         "is_mandatory": true,
-        "approx_cost": 1200,
+        "approx_cost": 1550,
         "note": "Tahmini TL. Lastik kayışı (belt) yenilenmiş ve hız ayarı yapılmış bir cihaz seç."
       },
       {
         "item": "3–4 adet ikinci el orijinal müzik kaseti",
         "is_mandatory": true,
-        "approx_cost": 300,
+        "approx_cost": 400,
         "note": "Sahaflardan dinlemeyi sevdiğin türde temiz kapaklı kasetlerle başla."
       },
       {
         "item": "Pamuklu temizleme çubuğu ve küçük şişe izopropil alkol",
         "is_mandatory": false,
-        "approx_cost": 130,
+        "approx_cost": 200,
         "note": "Okuyucu kafayı ve kauçuk baskı silindirini arada temizlemek için."
       }
     ],
@@ -80803,9 +80803,9 @@ export const HOBBIES = [
       "social_connection": 0.3
     },
     "budget": {
-      "tier": "high",
-      "initial_setup_min": 3050,
-      "monthly_recurring_min": 500,
+      "tier": "medium",
+      "initial_setup_min": 3550,
+      "monthly_recurring_min": 650,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -80825,19 +80825,19 @@ export const HOBBIES = [
       {
         "item": "İlk orijinal prodüksiyon eskizi (douga/genga) veya başlangıç cel parçası",
         "is_mandatory": true,
-        "approx_cost": 2600,
+        "approx_cost": 2950,
         "note": "Tahmini TL. Başlangıçta boyalı selüloit cel yerine bakımı daha kolay orijinal kâğıt prodüksiyon çizimi (douga) ile başlaman önerilir."
       },
       {
         "item": "Asitsiz Mylar koruma kılıfı ve düz portfolyo dosyası",
         "is_mandatory": true,
-        "approx_cost": 450,
+        "approx_cost": 600,
         "note": "Çizimlerin kenarını ve varsa selüloit boyasını yapışmadan korumak için."
       },
       {
         "item": "UV filtreli paspartulu çerçeve",
         "is_mandatory": false,
-        "approx_cost": 950,
+        "approx_cost": 1250,
         "note": "Renkli cel parçalarını duvarda kısa süreli sergileyeceksen solmayı önlemek için şarttır."
       }
     ],
@@ -81019,7 +81019,7 @@ export const HOBBIES = [
       {
         "item": "Taşınabilir güç kaynağı (powerbank)",
         "is_mandatory": false,
-        "approx_cost": 650,
+        "approx_cost": 850,
         "note": "Uzun hafta sonu sokak yürüyüşlerinde telefon şarjın bitmesin diye sonradan eklenebilir."
       }
     ],
@@ -81168,8 +81168,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 490,
-      "monthly_recurring_min": 350,
+      "initial_setup_min": 700,
+      "monthly_recurring_min": 450,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -81189,19 +81189,19 @@ export const HOBBIES = [
       {
         "item": "Yumuşak şeffaf kılıf (penny sleeve) ve sert koruyucu (toploader) seti",
         "is_mandatory": true,
-        "approx_cost": 240,
+        "approx_cost": 350,
         "note": "Tahmini TL. Köşeleri aşındırmadan saklamak için önce yumuşak kılıf, sonra sert kılıf kullanılır."
       },
       {
         "item": "Başlangıç kart paketi veya 2–3 adet tekli favori oyuncu kartı",
         "is_mandatory": true,
-        "approx_cost": 250,
+        "approx_cost": 350,
         "note": "Sevdiğin tek bir ligin veya sporun tekli kartlarıyla başlamak en ekonomik yoldur."
       },
       {
         "item": "9 cepli kart albümü (binder)",
         "is_mandatory": false,
-        "approx_cost": 420,
+        "approx_cost": 600,
         "note": "Sıradan temel setleri sayfa sayfa dizip sergilemek için."
       }
     ],
@@ -81350,8 +81350,8 @@ export const HOBBIES = [
     },
     "budget": {
       "tier": "low",
-      "initial_setup_min": 410,
-      "monthly_recurring_min": 100,
+      "initial_setup_min": 600,
+      "monthly_recurring_min": 150,
       "currency": "TRY",
       "price_verified_at": "2026-12",
       "is_estimated": true
@@ -81371,19 +81371,19 @@ export const HOBBIES = [
       {
         "item": "Asitsiz arşiv fotoğraf ve belge saklama kutusu",
         "is_mandatory": true,
-        "approx_cost": 320,
+        "approx_cost": 450,
         "note": "Tahmini TL. Nem ve asit salınımı yapan sıradan ayakkabı kutularının yerini alır."
       },
       {
         "item": "Yumuşak uçlu 2B kurşun kalem ve asitsiz ayraç kartları",
         "is_mandatory": true,
-        "approx_cost": 90,
+        "approx_cost": 150,
         "note": "Fotoğrafların arkasına mürekkep dağıtmadan tarih ve isim notu düşmek için."
       },
       {
         "item": "Pamuklu arşiv eldiveni",
         "is_mandatory": false,
-        "approx_cost": 120,
+        "approx_cost": 200,
         "note": "Özellikle cam negatiflere ve parlak eski stüdyo baskılarına parmak izi bırakmamak için."
       }
     ],

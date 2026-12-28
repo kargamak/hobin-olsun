@@ -1,4 +1,4 @@
-import { BUDGET_TIERS, MATCH_THRESHOLDS, TEST_MODES, formatTL } from './config/appConfig.js';
+import { BUDGET_TIERS, MONTHLY_BUDGET_TIERS, MATCH_THRESHOLDS, TEST_MODES, formatTL } from './config/appConfig.js';
 
 export const BASE_WEIGHTS = Object.freeze({
   interest: 35,
@@ -191,14 +191,17 @@ function configuredLimit(tier, fallback) {
 }
 
 const SETUP_LIMITS = {
-  zero: 0, free: 0, low: configuredLimit('low', 800),
-  medium: configuredLimit('medium', 2500), high: Infinity,
+  zero: 0, free: 0, low: configuredLimit('low', 1500),
+  medium: configuredLimit('medium', 5000), high: Infinity,
 };
 
 const MONTHLY_LIMITS = Object.freeze({
   none: 0,
-  up_to_200: 200,
-  up_to_500: 500,
+  low: MONTHLY_BUDGET_TIERS.low.max,
+  medium: MONTHLY_BUDGET_TIERS.medium.max,
+  // Geriye dönük localStorage / test uyumluluğu:
+  up_to_200: MONTHLY_BUDGET_TIERS.low.max,
+  up_to_500: MONTHLY_BUDGET_TIERS.medium.max,
 });
 
 const GUSTATORY_RE = /mutfak|kahve|çay|fermant|ekşi maya|tadım|yemek|baharat|çikolata|peynir|parfüm|kokteyl|şarap|turşu|reçel|pasta|kurabiye|ekmek|barista|gastronomi|aroma/i;
@@ -384,7 +387,7 @@ function scoreCriterion(key, choice, c) {
       const setup = c.setup ?? 0;
       if (['pocket', 'none', 'small', 'drawer'].includes(choice)) {
         const fit = clamp(1
-          - (setup > 300 ? Math.min(0.35, (setup - 300) / 2500) : 0)
+          - (setup > 500 ? Math.min(0.35, (setup - 500) / BUDGET_TIERS.medium.max) : 0)
           - (env.mess_level === 'dust_chemical_heavy' ? 0.35 : env.mess_level === 'moderate' ? 0.12 : 0)
           - (env.location === 'specialized_venue' ? 0.35 : 0)
           - Math.max(0, mandatoryCount - 2) * 0.08);
