@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { planText } from '../src/details.js';
 import { HOBBIES } from '../src/data/hobbies.js';
 import { evaluateHobbyRecommendations as evaluate } from '../src/scoringEngine.js';
 import { previewHobby, detailFields } from './catalog.mjs';
@@ -11,6 +12,11 @@ for (const [i, h] of HOBBIES.entries()) {
   assert.ok(view.materials.includes(h.first_try_guide.materials_needed));
   assert.ok(h.starter_kit.every(k => view.materials.includes(k.item)));
   const detail = { ...view, ...detailFields(h) };
+  const copied = planText(detail);
+  for (const day of h.seven_day_plan) {
+    assert.ok(copied.includes(day.title) && copied.includes(day.activity) && copied.includes(day.goal), h.id);
+  }
+  if (h.first_try_guide.safety_note) assert.ok(copied.includes(h.first_try_guide.safety_note));
   for (const key of ['budget','starter_kit','seven_day_plan','first_try_guide','learning_resources','common_mistakes','quit_reasons']) {
     assert.deepEqual(detail[key], h[key], h.id + ' ' + key);
   }
