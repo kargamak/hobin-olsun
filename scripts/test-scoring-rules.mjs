@@ -44,6 +44,20 @@ const missing = score(goal, { env: { social_dynamic: null } });
 assert.equal(missing.scoreBreakdown.socialStyle.contributionPercent, 0);
 assert.equal(missing.ceiling, 89);
 
+// A weak preference reduces the score. Only an explicit red line should veto a match.
+const weakGoal = { ...example, motivation: { tangible_making: 0.4 } };
+const weakPrefs = { ...goal, budgetLimit: 'low', weeklyHours: 4, noiseTolerance: 'silent' };
+const weak = evaluate([weakGoal], weakPrefs, 'detailed', { threshold: 60 }).allScored[0];
+assert.ok(weak.matchPercentage < 60 && weak.matchPercentage >= 40);
+assert.equal(weak.group, 'alternative');
+assert.equal(evaluate([weakGoal], { ...weakPrefs, priority: 'interest' }, 'detailed',
+  { threshold: 60 }).allScored[0].group, 'excluded');
+
+// A stated limit does not provide extra evidence for exceptional interest.
+assert.equal(score({ interest: 'craft_making', budgetLimit: 'medium', weeklyHours: 4 }).ceiling, 89);
+assert.equal(score({ ...goal, weeklyHours: 4 }, { hours: 5 }).ceiling, 89);
+assert.equal(score({ ...goal, weeklyHours: 4 }, { hours: 4 }).ceiling, 97);
+
 // Red lines apply to both lists, even at the lowest threshold.
 for (const [prefs, facts] of [
   [{ budgetLimit: 'zero' }, { setup: 1 }],
@@ -97,8 +111,14 @@ assert.ok(two.score > three.score && three.score > four.score);
 assert.equal(three.group, 'alternative');
 assert.match(three.caveats[0], /1 saat daha/);
 assert.equal(three.scoreBreakdown.time.fit, 0.6);
+assert.equal(two.scoreBreakdown.time.fit, 0.9);
+assert.equal(four.scoreBreakdown.time.fit, 0.45);
+assert.ok(Math.abs(three.score - 89 * (1 - Math.sqrt(15 / 63 * 0.4 ** 2))) < 1e-8);
+assert.ok(three.scoreBreakdown.time.overrun.ratio === 0.5);
 assert.equal(score({ ...goal, weeklyHours: 6 }, { hours: 8 }).alternativeOnly, false);
 assert.equal(score(zero, {}, 90).group, 'alternative');
+assert.equal(evaluate([example], zero, 'balanced', { threshold: 90 }).meta.maxCeiling, 79);
+assert.equal(evaluate([example], goal).meta.threshold, 75);
 assert.equal(score({ weeklyHours: 2 }, { hours: 4 }, 40).group, 'excluded');
 
 // Compare every hobby, including ordering and lists, when extra questions are neutral.

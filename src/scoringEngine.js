@@ -253,7 +253,7 @@ function genericFit(choice, fact) {
 }
 
 const LIMITS = {
-  budget: { tolerance: 10, title: 'Başlangıç bütçesi' },
+  budget: { tolerance: 10, title: 'Başlangıç maliyeti' },
   monthly: { tolerance: 10, title: 'Aylık gider' },
   time: { tolerance: 25, title: 'Haftalık süre' },
 };
@@ -263,26 +263,30 @@ function scoreLimit(key, required, limit) {
   if (required === null || limit === null) return result(null, '');
   const format = key === 'time' ? value => `${value} saat` : value => value ? formatTL(value) : '0 TL';
   const { title, tolerance } = LIMITS[key];
-  const fact = `${title} için en az ${format(required)} gerekiyor.`;
+  const fact = key === 'time'
+    ? `Haftada en az ${format(required)} gerekiyor.`
+    : `${title} en az ${format(required)}.`;
   if (required <= limit) {
     const fit = limit ? 1 - 0.1 * (required / limit) : 1;
     const reason = key === 'time'
       ? `Haftada ${format(required)} ayırman yeterli.`
       : required === 0
         ? (key === 'monthly' ? 'Düzenli aylık gider yok.' : 'Başlangıç için para harcaman gerekmiyor.')
-        : `${title} sınırın ${format(required)} tutarındaki maliyeti karşılıyor.`;
+        : key === 'monthly'
+          ? `Aylık ${format(required)} gider bütçene uyuyor.`
+          : `${format(required)} başlangıç maliyeti bütçene uyuyor.`;
     return result(fit, fact, reason);
   }
 
   const excess = required - limit;
   const message = key === 'time'
     ? `Haftada ${format(excess)} daha gerekiyor (en az ${format(required)}).`
-    : `${title} sınırını ${format(excess)} aşıyor (en az ${format(required)}).`;
+    : `${title} bütçeni ${format(excess)} aşıyor (en az ${format(required)}).`;
   return {
     ...result(0.9 * limit / required, fact),
     overrun: {
       message,
-      ratio: excess / required,
+      ratio: limit ? excess / limit : 1,
       beyondTolerance: excess * 100 > limit * tolerance,
     },
   };
@@ -522,7 +526,7 @@ function describe(criterion, evaluation) {
     ? evaluation.reason || `${criterion.label} tercihinle uyumlu (${userChoiceLabel}). Hobi bilgisi: ${hobbyFact}`
     : '';
   const caveat = overrun?.message ?? (!known ? `${criterion.label} için yeterli bilgi yok.`
-    : fit < 0.65 ? `${criterion.label} tercihin “${userChoiceLabel}”. Hobi bilgisi: ${hobbyFact}` : '');
+    : fit < 0.75 ? `${criterion.label} tercihin “${userChoiceLabel}”. Hobi bilgisi: ${hobbyFact}` : '');
   return { key, label: criterion.label, fit, known, weight, overrun,
     userChoiceLabel, hobbyFact, status, reason, caveat };
 }
@@ -668,7 +672,7 @@ function scoreHobby(hobby, criteria, preferences, threshold) {
   const matchPercentage = Math.round(score);
   const floor = Math.max(MATCH_THRESHOLDS.min, threshold - 20);
   let group = 'excluded';
-  if (hasData && !violations.length && !isCoreMotivationMismatch) {
+  if (hasData && !violations.length) {
     if (matchPercentage >= threshold && !alternativeOnly) group = 'primary';
     else if (matchPercentage >= floor) group = 'alternative';
   }
@@ -701,7 +705,7 @@ export function evaluateHobbyRecommendations(hobbies = [], userPreferences = {},
     meta: {
       mode: selectedMode, threshold, totalEvaluated: allScored.length,
       maxCeiling: allScored.reduce((max, h) =>
-        h.hardViolations.length || h.isCoreMotivationMismatch || h.alternativeOnly ? max : Math.max(max, h.ceiling), 0),
+        h.hardViolations.length || h.alternativeOnly ? max : Math.max(max, h.ceiling), 0),
       coreMotivation: INTEREST[token(firstInterest)] ?? null,
     },
   };
