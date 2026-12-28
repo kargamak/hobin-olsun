@@ -101,7 +101,7 @@ const LABELS = {
   tangible: 'somut ürün', physical_object: 'somut fiziksel eser', digital: 'dijital ürün', digital_skill: 'dijital ürün / beceri',
   experience_curation: 'deneyim ve koleksiyon',
   structured: 'planlı', precise: 'titiz ve kuralcı', freeform: 'serbest', forgiving: 'hata kaldıran ve serbest',
-  portable: 'taşınabilir', fixed: 'sabit yer',
+  portable: 'taşınabilir', fixed: 'evde sabit yer',
   tactile: 'dokunsal', gustatory: 'tat ve koku', visual: 'görsel', intellectual: 'soyut mantık', auditory: 'işitsel',
   steady: 'düzenli', repetitive_flow: 'ritmik tekrar', dynamic_variety: 'yeni senaryolar',
 };
@@ -436,8 +436,10 @@ function scoreCriterion(key, choice, c) {
         return result(fit, `${label(env.location ?? 'indoor_desk')}, hazırlık ${overhead} dk.`);
       }
       if (choice === 'fixed') {
-        return result(env.location === 'outdoor' ? 0.65 : 1.0,
-          `Sabit çalışma düzenine uygun (${label(env.location ?? 'indoor_room')}).`);
+        const place = token(env.location);
+        if (!place) return result(null, '');
+        const atHome = ['indoor_desk', 'indoor_room', 'indoor_home'].includes(place);
+        return result(atHome ? 1 : 0.65, `Çalışma yeri ${label(place)}.`);
       }
       return result(null, '');
     }
@@ -641,6 +643,8 @@ const PREFERENCE_AXES = {
 };
 
 function evidenceArea(key, choice, context) {
+  // Sabit yer uyumu yalnızca mekândan türetilir. Taşınabilirlikte ek bilgiler de kullanılır.
+  if (key === 'portability' && choice === 'fixed') return 'location';
   let axis = PREFERENCE_AXES[key]?.[choice];
   if (key === 'physical') {
     const { hobby, env } = context;

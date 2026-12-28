@@ -44,6 +44,28 @@ const missing = score(goal, { env: { social_dynamic: null } });
 assert.equal(missing.scoreBreakdown.socialStyle.contributionPercent, 0);
 assert.equal(missing.ceiling, 89);
 
+// A fixed workspace only uses location. A genuinely portable hobby uses extra facts.
+const desk = { interest: 'craft_making', location: 'indoor_desk' };
+const fixedDesk = score({ ...desk, portability: 'fixed' });
+assert.deepEqual(fixedDesk.strongAreas, ['interest', 'location']);
+assert.equal(fixedDesk.score, score(desk).score);
+const { location, portability } = fixedDesk.scoreBreakdown;
+assert.ok(Math.abs(location.contributionPercent + portability.contributionPercent
+  - score(desk).scoreBreakdown.location.contributionPercent) < 1e-8);
+assert.equal(score({ ...desk, portability: 'portable' }).ceiling, 97);
+assert.equal(score({ ...goal, portability: 'fixed' }).ceiling, 97);
+assert.equal(score({ ...desk, portability: 'fixed' }, { env: { location: null } }).scoreBreakdown.portability.known, false);
+for (const place of ['indoor_room', 'specialized_venue', 'outdoor']) {
+  const atHome = place === 'indoor_room';
+  const fixed = evaluate(HOBBIES, {
+    interest: [atHome ? 'craft_making' : 'physical_movement'], location: [place], portability: 'fixed',
+  }, 'detailed');
+  assert.ok(fixed.allScored.every(h => h.matchPercentage <= 89));
+  const atPlace = fixed.allScored.filter(h => h.environment.location === place);
+  assert.ok(atPlace.length > 0);
+  assert.ok(atPlace.every(h => (h.scoreBreakdown.portability.status === 'match') === atHome));
+}
+
 // A weak preference reduces the score. Only an explicit red line should veto a match.
 const weakGoal = { ...example, motivation: { tangible_making: 0.4 } };
 const weakPrefs = { ...goal, budgetLimit: 'low', weeklyHours: 4, noiseTolerance: 'silent' };
