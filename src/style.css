@@ -395,6 +395,8 @@ body:has(.modal-overlay:not(.hidden):not([hidden])) { overflow: hidden; }
 .modal-head h2, .detail-caption h2 { font-size: clamp(1.55rem, 3vw, 2.5rem); }
 .modal-body :is(p, ul, ol) + h3 { margin-top: 24px; }
 .modal-body h3 + p { margin-top: 8px; }
+.methodology-content .weights { margin-bottom: 16px; }
+.methodology-content .weights dd { padding-inline-start: 12px; white-space: nowrap; }
 .modal-footer { justify-content: flex-end; gap: 8px; border-top: 1px solid var(--border); background: var(--bg-surface); }
 .wizard-footer { justify-content: space-between; }
 .progress-track { height: 6px; background: var(--border); }

@@ -1,3 +1,4 @@
+import './test-scoring-rules.mjs';
 import { HOBBIES } from '../src/data/hobbies.js';
 import { evaluateHobbyRecommendations, calculateHobbyScores } from '../src/scoringEngine.js';
 import { getBudgetTier } from '../src/config/appConfig.js';
@@ -43,6 +44,7 @@ const PROFILES = [
 let failed = 0;
 let passed = 0;
 const summaryRows = [];
+const totals = { primary: 0, alternatives: 0, exceptional: 0, noPrimary: 0, empty: 0, maxTie: 0 };
 
 function check(cond, msg) {
   if (!cond) { failed++; console.log('  FAIL:', msg); return false; }
@@ -70,7 +72,15 @@ for (const p of PROFILES) {
     check(h.hardViolations.length === 0, `${p.id}: primary ${h.id} has hardViolations: ${h.hardViolations}`);
     check(!h.isCoreMotivationMismatch, `${p.id}: primary ${h.id} has coreMotivationMismatch`);
     if (p.expectZeroBudget) check(h.budget.initial_setup_min === 0, `${p.id}: primary ${h.id} violates zero budget (${h.budget.initial_setup_min})`);
-    if (p.expectMaxBudget !== undefined) check(h.budget.initial_setup_min <= p.expectMaxBudget, `${p.id}: primary ${h.id} exceeds max budget ${p.expectMaxBudget} (${h.budget.initial_setup_min})`);
+    if (p.expectMaxBudget !== undefined) {
+      const multiplier = [p.prefs.priority].flat().includes('budget') ? 100 : 110;
+      check(h.budget.initial_setup_min * 100 <= p.expectMaxBudget * multiplier,
+        `${p.id}: primary ${h.id} exceeds budget tolerance`);
+    }
+    const hours = p.prefs.weeklyHours;
+    if (hours < 6) check(h.time_commitment.min_hours_weekly <= hours * 1.25, `${p.id}: excessive hours ${h.id}`);
+    const monthly = { none: 0, up_to_200: 200, up_to_500: 500 }[p.prefs.monthlyBudget];
+    if (monthly != null) check(h.budget.monthly_recurring_min * 100 <= monthly * 110, `${p.id}: excessive monthly cost ${h.id}`);
     if (p.expectNoScreen) check(!h.requires_screen, `${p.id}: primary ${h.id} violates no_screen`);
     if (p.expectZeroMonthly) check((h.budget.monthly_recurring_min || 0) === 0, `${p.id}: primary ${h.id} violates monthly=0 (${h.budget.monthly_recurring_min})`);
     if (p.expectSilent) check(h.environment.noise_level === 'silent', `${p.id}: primary ${h.id} violates silent (${h.environment.noise_level})`);
@@ -88,11 +98,27 @@ for (const p of PROFILES) {
     check(h.reasons.length >= 1, `${p.id}: primary ${h.id} missing dynamic reasons`);
   }
 
-  // Score range sanity + mode-aware ceiling (never 100%)
-  const modeCap = { quick: 94, balanced: 96, detailed: 97 }[p.mode] ?? 96;
+  // The same coverage and exclusions apply regardless of questionnaire length.
+  const counts = new Map();
   for (const h of res.allScored) {
-    check(h.matchPercentage >= 0 && h.matchPercentage <= modeCap && h.matchPercentage < 100 && !Number.isNaN(h.matchPercentage), `${p.id}: invalid score ${h.matchPercentage} for ${h.id} (cap ${modeCap})`);
+    const pct = h.matchPercentage;
+    check(Number.isInteger(pct) && pct >= 0 && pct <= h.ceiling && [79, 89, 97].includes(h.ceiling),
+      `${p.id}: invalid score ${pct} for ${h.id} (cap ${h.ceiling})`);
+    if (h.group === 'excluded') continue;
+    if (p.prefs.messTolerance === 'clean') check(h.environment.mess_level === 'clean', `${h.id}: not clean`);
+    if (pct >= 90) {
+      check(h.coreMotivationFit >= 0.85 && h.strongAreas.includes('interest') && new Set(h.strongAreas).size >= 3,
+        `${h.id}: missing independent preferences`);
+      check(h.criterionDetails.every(d => !d.overrun), `${h.id}: exceptional despite an overrun`);
+    }
+    if (h.group === 'primary') counts.set(pct, (counts.get(pct) ?? 0) + 1);
   }
+  totals.primary += res.primaryMatches.length;
+  totals.alternatives += res.alternativeMatches.length;
+  totals.exceptional += res.primaryMatches.filter(h => h.matchPercentage >= 90).length;
+  totals.maxTie = Math.max(totals.maxTie, ...counts.values());
+  if (!res.primaryMatches.length) totals.noPrimary++;
+  if (!res.primaryMatches.length && !res.alternativeMatches.length) totals.empty++;
 
   const top3 = res.primaryMatches.slice(0, 3).map(x => `${x.id}(${x.matchPercentage}%)`).join(', ');
   summaryRows.push(`${p.id.padEnd(28)} [${p.mode.padEnd(8)}] prim=${String(res.primaryMatches.length).padStart(2)} alt=${String(res.alternativeMatches.length).padStart(2)} | ${top3 || '(none)'}`);
@@ -104,13 +130,9 @@ const sudoku = bugRes.allScored.find(x => x.id === 'sudoku-logic-puzzles');
 check(sudoku.group === 'excluded', `P01: Sudoku must be excluded, got ${sudoku.group} (${sudoku.matchPercentage}%)`);
 check(sudoku.matchPercentage <= 62, `P01: Sudoku score must be capped <=62, got ${sudoku.matchPercentage}%`);
 
-// Test Quick vs Balanced vs Detailed non-deflation check for undecided user
-const uQ = evaluateHobbyRecommendations(HOBBIES, PROFILES[11].prefs, 'quick', { threshold: 75 });
-const uB = evaluateHobbyRecommendations(HOBBIES, PROFILES[12].prefs, 'balanced', { threshold: 75 });
-const uD = evaluateHobbyRecommendations(HOBBIES, PROFILES[13].prefs, 'detailed', { threshold: 75 });
-const avg = arr => Math.round(arr.slice(0, 10).reduce((s, x) => s + x.matchPercentage, 0) / Math.min(10, arr.length));
-console.log(`\nUndecided avg top-10: quick=${avg(uQ.allScored)}%, balanced=${avg(uB.allScored)}%, detailed=${avg(uD.allScored)}%`);
-check(uQ.allScored[0].matchPercentage < 90, `P12_undecided top match must be <90% (got ${uQ.allScored[0].matchPercentage}%)`);
+// Extra neutral answers must not give longer tests an advantage.
+const sparse = evaluateHobbyRecommendations(HOBBIES, PROFILES[11].prefs, 'quick');
+check(sparse.allScored.every(h => h.matchPercentage <= 79), 'Time-only profile cannot exceed 79%');
 
 // Criterion sensitivity check: changing budgetLimit from zero to flexible increases or preserves eligible primary count
 const flexCraft = evaluateHobbyRecommendations(HOBBIES, { ...PROFILES[0].prefs, budgetLimit: 'flexible' }, 'quick', { threshold: 75 });
@@ -224,11 +246,12 @@ for (const h of typicalBalancedRes.primaryMatches) {
   scoreCounts.set(h.matchPercentage, (scoreCounts.get(h.matchPercentage) || 0) + 1);
 }
 const maxTie = Math.max(0, ...scoreCounts.values());
-console.log(`\nv6 typical balanced spread: primary=${typicalBalancedRes.primaryMatches.length}, distinctScores=${scoreCounts.size}, maxTie=${maxTie}`);
+console.log(`\nTypical balanced spread: primary=${typicalBalancedRes.primaryMatches.length}, distinctScores=${scoreCounts.size}, maxTie=${maxTie}`);
 check(scoreCounts.size >= 10, `Expected >=10 distinct scores in typical balanced test, got ${scoreCounts.size}`);
 check(maxTie <= 25, `Expected maxTie <=25 in typical balanced test, got ${maxTie}`);
 
 console.log('\n=== 35 SYNTHETIC PROFILE RESULTS ===');
 for (const row of summaryRows) console.log(row);
+console.log('Distribution:', totals);
 console.log(`\nASSERTIONS: PASSED=${passed}, FAILED=${failed}`);
 process.exit(failed > 0 ? 1 : 0);

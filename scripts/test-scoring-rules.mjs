@@ -1,0 +1,144 @@
+import assert from 'node:assert/strict';
+import { HOBBIES } from '../src/data/hobbies.js';
+import { evaluateHobbyRecommendations as evaluate, isHardConstraintViolated } from '../src/scoringEngine.js';
+
+const example = {
+  name: 'Örnek', category: 'craft_making', requires_screen: false,
+  motivation: { tangible_making: 1 },
+  budget: { initial_setup_min: 0, monthly_recurring_min: 0 },
+  time_commitment: { min_hours_weekly: 1, learning_curve_to_first_win: 'short_1_week' },
+  environment: { location: 'indoor_desk', noise_level: 'silent', mess_level: 'clean', social_dynamic: 'solo' },
+};
+const goal = { interest: 'craft_making', location: 'indoor_desk', socialStyle: 'solo' };
+function score(prefs, { setup = 0, monthly = 0, hours = 1, env = {}, screen = false } = {}, threshold = 75) {
+  const hobby = {
+    ...example, requires_screen: screen,
+    budget: { initial_setup_min: setup, monthly_recurring_min: monthly },
+    time_commitment: { ...example.time_commitment, min_hours_weekly: hours },
+    environment: { ...example.environment, ...env },
+  };
+  const [h] = evaluate([hobby], prefs, 'detailed', { threshold }).allScored;
+  assert.equal(isHardConstraintViolated(hobby, prefs), !!h.hardViolations.length);
+  return h;
+}
+
+// No evidence, only restrictions, a single goal, and independent supporting preferences.
+const neutral = evaluate(HOBBIES, { interest: 'any', budgetLimit: 'flexible', weeklyHours: 'any' });
+assert.equal(neutral.activeCriteriaCount, 0);
+assert.equal(neutral.excludedCount, HOBBIES.length);
+const zero = { budgetLimit: 'zero', monthlyBudget: 'none', screenAttitude: 'no_screen', messTolerance: 'clean' };
+assert.equal(score(zero).matchPercentage, 79);
+assert.equal(score({ interest: 'craft_making', budgetLimit: 'zero' }).matchPercentage, 89);
+assert.equal(score(goal).matchPercentage, 97);
+assert.equal(score({ ...goal, location: 'outdoor' }).ceiling, 89);
+assert.equal(score({ ...goal, interest: 'any' }).ceiling, 89);
+assert.equal(score({ ...goal, socialStyle: 'social' }, { env: { social_dynamic: 'hybrid' } }).ceiling, 97);
+assert.equal(score({ ...goal, socialStyle: 'social' }).ceiling, 89);
+const repeated = { interest: ['craft_making'], outputType: ['physical_object'], sensoryPreference: ['tactile'] };
+assert.deepEqual(score(repeated).strongAreas, ['interest']);
+assert.ok(evaluate(HOBBIES, repeated, 'detailed').allScored.every(h => h.matchPercentage <= 89));
+const grouped = score({ ...goal, ...repeated });
+assert.ok(Math.abs(grouped.criterionDetails.reduce((sum, d) => sum + d.contributionPercent, 0) - 100) < 1e-8);
+assert.equal(grouped.scoreBreakdown.location.contributionPercent, score(goal).scoreBreakdown.location.contributionPercent);
+const missing = score(goal, { env: { social_dynamic: null } });
+assert.equal(missing.scoreBreakdown.socialStyle.contributionPercent, 0);
+assert.equal(missing.ceiling, 89);
+
+// A weak preference reduces the score. Only an explicit red line should veto a match.
+const weakGoal = { ...example, motivation: { tangible_making: 0.4 } };
+const weakPrefs = { ...goal, budgetLimit: 'low', weeklyHours: 4, noiseTolerance: 'silent' };
+const weak = evaluate([weakGoal], weakPrefs, 'detailed', { threshold: 60 }).allScored[0];
+assert.ok(weak.matchPercentage < 60 && weak.matchPercentage >= 40);
+assert.equal(weak.group, 'alternative');
+assert.equal(evaluate([weakGoal], { ...weakPrefs, priority: 'interest' }, 'detailed',
+  { threshold: 60 }).allScored[0].group, 'excluded');
+
+// A stated limit does not provide extra evidence for exceptional interest.
+assert.equal(score({ interest: 'craft_making', budgetLimit: 'medium', weeklyHours: 4 }).ceiling, 89);
+assert.equal(score({ ...goal, weeklyHours: 4 }, { hours: 5 }).ceiling, 89);
+assert.equal(score({ ...goal, weeklyHours: 4 }, { hours: 4 }).ceiling, 97);
+
+// Red lines apply to both lists, even at the lowest threshold.
+for (const [prefs, facts] of [
+  [{ budgetLimit: 'zero' }, { setup: 1 }],
+  [{ monthlyBudget: 'none' }, { monthly: 1 }],
+  [{ screenAttitude: 'no_screen' }, { screen: true }],
+  [{ messTolerance: 'clean' }, { env: { mess_level: 'moderate' } }],
+  [{ messTolerance: 'clean' }, { env: { mess_level: 'dust_chemical_heavy' } }],
+  [{ messTolerance: 'moderate', priority: 'calm' }, { env: { mess_level: 'dust_chemical_heavy' } }],
+  [{ noiseTolerance: 'silent', priority: 'calm' }, { env: { noise_level: 'moderate' } }],
+  [{ weeklyHours: 4, priority: 'time' }, { hours: 5 }],
+  [{ budgetLimit: 'medium', priority: 'budget' }, { setup: 2501 }],
+  [{ monthlyBudget: 'up_to_500', priority: ['budget', 'time'] }, { monthly: 501 }],
+  [{ firstWinSpeed: 'immediate', priority: 'firstWin' }, {}],
+  [{ location: 'outdoor', priority: 'location' }, {}],
+]) {
+  const h = score({ ...goal, ...prefs }, facts, 40);
+  assert.equal(h.group, 'excluded', JSON.stringify(prefs));
+  assert.ok(h.hardViolations.length);
+}
+
+// Tolerances are inclusive and are evaluated before rounding the displayed score.
+for (const [prefs, field, boundary, key] of [
+  [{ budgetLimit: 'low' }, 'setup', 880, 'budget'],
+  [{ budgetLimit: 'medium' }, 'setup', 2750, 'budget'],
+  [{ monthlyBudget: 'up_to_200' }, 'monthly', 220, 'monthly'],
+  [{ monthlyBudget: 'up_to_500' }, 'monthly', 550, 'monthly'],
+  [{ weeklyHours: 4 }, 'hours', 5, 'time'],
+]) {
+  const delta = field === 'hours' ? 0.01 : 1;
+  const get = (amount, threshold) => score({ ...goal, ...prefs }, { [field]: amount }, threshold);
+  const at = get(boundary);
+  assert.equal(at.group, 'primary');
+  assert.ok(at.matchPercentage < 90);
+  assert.equal(at.scoreBreakdown[key].reason, '');
+  assert.equal(at.caveats[0], at.scoreBreakdown[key].caveat);
+  assert.ok(get(boundary - delta).score > at.score);
+  assert.equal(get(boundary - delta).group, 'primary');
+  assert.ok(get(boundary + delta).score < at.score);
+  assert.equal(get(boundary + delta, 40).group, 'alternative');
+}
+
+const mixed = score({ ...goal, monthlyBudget: 'up_to_200', budgetLimit: 'low' }, { setup: 810, monthly: 300 });
+assert.equal(mixed.group, 'alternative');
+assert.match(mixed.caveats[0], /Aylık/);
+assert.match(mixed.caveats[1], /Başlangıç/);
+const timePrefs = { ...goal, weeklyHours: 2 };
+const two = score(timePrefs, { hours: 2 });
+const three = score(timePrefs, { hours: 3 });
+const four = score(timePrefs, { hours: 4 });
+assert.ok(two.score > three.score && three.score > four.score);
+assert.equal(three.group, 'alternative');
+assert.match(three.caveats[0], /1 saat daha/);
+assert.equal(three.scoreBreakdown.time.fit, 0.6);
+assert.equal(two.scoreBreakdown.time.fit, 0.9);
+assert.equal(four.scoreBreakdown.time.fit, 0.45);
+assert.ok(Math.abs(three.score - 89 * (1 - Math.sqrt(15 / 63 * 0.4 ** 2))) < 1e-8);
+assert.ok(three.scoreBreakdown.time.overrun.ratio === 0.5);
+assert.equal(score({ ...goal, weeklyHours: 6 }, { hours: 8 }).alternativeOnly, false);
+assert.equal(score(zero, {}, 90).group, 'alternative');
+assert.equal(evaluate([example], zero, 'balanced', { threshold: 90 }).meta.maxCeiling, 79);
+assert.equal(evaluate([example], goal).meta.threshold, 75);
+assert.equal(score({ weeklyHours: 2 }, { hours: 4 }, 40).group, 'excluded');
+
+// Compare every hobby, including ordering and lists, when extra questions are neutral.
+const focus = { interest: 'mental_focus', budgetLimit: 'zero' };
+const snapshot = result => result.allScored.map(h => [h.id, h.score, h.group]);
+const quick = evaluate(HOBBIES, focus, 'quick');
+for (const mode of ['balanced', 'detailed']) {
+  const more = evaluate(HOBBIES, { ...focus, mentalState: 'any', storageFootprint: 'dedicated',
+    monthlyBudget: 'any', socialStyle: 'any', outputType: 'any', priority: 'any' }, mode);
+  assert.deepEqual(snapshot(more), snapshot(quick));
+}
+assert.ok(quick.allScored.find(h => h.id === 'sudoku-logic-puzzles').matchPercentage <= 89);
+assert.ok(evaluate(HOBBIES, zero, 'detailed').allScored.every(h => h.matchPercentage <= 79));
+
+const craft = evaluate(HOBBIES, { ...zero, interest: 'craft_making', budgetLimit: 'low', monthlyBudget: 'any',
+  weeklyHours: '2', location: ['indoor_room'], physicalIntensity: ['sedentary'], noiseTolerance: 'silent' });
+const getHobby = id => craft.allScored.find(h => h.id === id);
+assert.equal(getHobby('pottery-craft').group, 'excluded');
+assert.equal(getHobby('tie-dye-textile').group, 'excluded');
+assert.equal(getHobby('gorunur-onarim').group, 'primary');
+assert.equal(craft.allScored.find(h => h.name === 'Şiş örgüsü').group, 'alternative');
+assert.ok(craft.primaryMatches.every(h => h.time_commitment.min_hours_weekly <= 2 && h.environment.mess_level === 'clean'));
+console.log('Scoring rules and catalog examples passed.');

@@ -1,4 +1,4 @@
-import { BUDGET_TIERS, MATCH_THRESHOLDS, formatTL } from './config/appConfig.js';
+import { BUDGET_TIERS, MATCH_THRESHOLDS, TEST_MODES, formatTL } from './config/appConfig.js';
 
 export const BASE_WEIGHTS = Object.freeze({
   interest: 35,
@@ -22,11 +22,8 @@ export const BASE_WEIGHTS = Object.freeze({
   pacingStyle: 5,
 });
 
-export const MODE_PROFILES = Object.freeze({
-  quick: Object.freeze({ blend: 0.25, exponent: 1, maxScore: 94 }),
-  balanced: Object.freeze({ blend: 0.30, exponent: 1, maxScore: 96 }),
-  detailed: Object.freeze({ blend: 0.35, exponent: 1, maxScore: 97 }),
-});
+const STRONG_FIT = 0.85;
+const CEILINGS = Object.freeze({ limits: 79, preferences: 89, exceptional: 97 });
 
 const INTEREST = Object.freeze({
   craft_making: 'tangible_making',
@@ -77,7 +74,7 @@ const CRITERIA = [
 
 const LEVELS = {
   physical: [['sedentary', 'stationary'], ['light', 'low'], ['moderate', 'medium'], ['vigorous', 'intense', 'high', 'active']],
-  mess: [['clean', 'none'], ['light', 'low', 'minimal'], ['moderate', 'medium'], ['heavy', 'messy', 'high']],
+  mess: [['clean', 'none'], ['light', 'low', 'minimal'], ['moderate', 'medium'], ['heavy', 'messy', 'high', 'dust_chemical_heavy']],
   noise: [['silent', 'none'], ['quiet', 'low'], ['moderate', 'medium'], ['loud', 'high']],
   storageFootprint: [['none', 'pocket'], ['small', 'drawer', 'minimal'], ['medium', 'shelf'], ['large', 'dedicated']],
   firstWin: [['immediate', 'first_session', 'same_day'], ['short', 'days'], ['medium', 'weeks'], ['long', 'months']],
@@ -236,11 +233,6 @@ function prices(hobby) {
   return { setup, monthly: number(hobby.budget?.monthly_recurring_min) };
 }
 
-function withinLimit(required, limit) {
-  if (required === null || limit === null) return null;
-  return required <= limit ? 1 : clamp(limit / required);
-}
-
 function ordinalFit(key, choice, fact) {
   const levels = LEVELS[key];
   const target = levels.findIndex(level => level.includes(choice));
@@ -260,28 +252,44 @@ function genericFit(choice, fact) {
   return result(values.some(value => token(value) === choice) ? 1 : 0.25, values.map(label).join(', '));
 }
 
-function scoreBudget(context, choice) {
-  const { setup, monthly, choices } = context;
-  const limit = budgetLimit(choice);
-  let fit = null;
-  if (setup !== null && limit !== null) {
-    if (setup <= limit) {
-      fit = limit === 0
-        ? ((monthly ?? 0) === 0 ? 1.0 : 0.94)
-        : clamp(0.88 + 0.12 * (1 - (setup / limit) * 0.85));
-    } else {
-      fit = clamp(limit / setup);
-    }
+const LIMITS = {
+  budget: { tolerance: 10, title: 'Başlangıç maliyeti' },
+  monthly: { tolerance: 10, title: 'Aylık gider' },
+  time: { tolerance: 25, title: 'Haftalık süre' },
+};
+
+// Sınıra kadar %100 → %90. Sınırın üstünde aynı noktadan kesintisiz azalır.
+function scoreLimit(key, required, limit) {
+  if (required === null || limit === null) return result(null, '');
+  const format = key === 'time' ? value => `${value} saat` : value => value ? formatTL(value) : '0 TL';
+  const { title, tolerance } = LIMITS[key];
+  const fact = key === 'time'
+    ? `Haftada en az ${format(required)} gerekiyor.`
+    : `${title} en az ${format(required)}.`;
+  if (required <= limit) {
+    const fit = limit ? 1 - 0.1 * (required / limit) : 1;
+    const reason = key === 'time'
+      ? `Haftada ${format(required)} ayırman yeterli.`
+      : required === 0
+        ? (key === 'monthly' ? 'Düzenli aylık gider yok.' : 'Başlangıç için para harcaman gerekmiyor.')
+        : key === 'monthly'
+          ? `Aylık ${format(required)} gider bütçene uyuyor.`
+          : `${format(required)} başlangıç maliyeti bütçene uyuyor.`;
+    return result(fit, fact, reason);
   }
-  let fact = setup === null ? '' : `Başlangıç maliyeti en az ${formatTL(setup)}.`;
-  if (['zero', 'low'].includes(choice) && !choices.has('monthly') && monthly !== null) {
-    const recurringFit = withinLimit(monthly, limit);
-    if (fit !== null) fit = Math.min(fit, recurringFit);
-    fact += ` Aylık gider en az ${formatTL(monthly)}.`;
-  }
-  return result(fit, fact.trim(), setup === 0
-    ? 'Başlangıç için para harcaman gerekmiyor.'
-    : `Başlangıç bütçen bu hobinin asgari maliyetini karşılıyor.`);
+
+  const excess = required - limit;
+  const message = key === 'time'
+    ? `Haftada ${format(excess)} daha gerekiyor (en az ${format(required)}).`
+    : `${title} bütçeni ${format(excess)} aşıyor (en az ${format(required)}).`;
+  return {
+    ...result(0.9 * limit / required, fact),
+    overrun: {
+      message,
+      ratio: limit ? excess / limit : 1,
+      beyondTolerance: excess * 100 > limit * tolerance,
+    },
+  };
 }
 
 function scoreCriterion(key, choice, c) {
@@ -300,7 +308,8 @@ function scoreCriterion(key, choice, c) {
         `Bu hobide en yüksek uyum “${MOTIVATION_LABELS[best.axis]}” (%${Math.round(best.fit * 100)}).`,
         `${name}, ${wishes} isteğine uygun.`);
     }
-    const evaluations = choice.map(item => scoreCriterion(key, item, c)).filter(item => item.fit !== null);
+    const evaluations = choice.map(item => ({ ...scoreCriterion(key, item, c), matchedChoice: item }))
+      .filter(item => item.fit !== null);
     if (!evaluations.length) return result(null, '');
     return evaluations.reduce((a, b) => (b.fit > a.fit ? b : a));
   }
@@ -316,37 +325,14 @@ function scoreCriterion(key, choice, c) {
         `${name}, ${wish} isteğine uygun.`);
     }
     case 'budget':
-      return scoreBudget(c, choice);
-    case 'monthly': {
-      const mLimit = budgetLimit(choice, true);
-      let fit = null;
-      if (monthly !== null && mLimit !== null) {
-        if (monthly <= mLimit) {
-          fit = mLimit === 0 ? 1.0 : clamp(0.88 + 0.12 * (1 - (monthly / mLimit) * 0.85));
-        } else {
-          fit = clamp(mLimit / monthly);
-        }
-      }
-      return result(fit,
-        monthly === null ? '' : `Aylık gider en az ${formatTL(monthly)}.`,
-        monthly === 0 ? 'Düzenli bir aylık harcama yapman gerekmiyor.' : '');
-    }
+      return scoreLimit(key, c.setup, budgetLimit(choice));
+    case 'monthly':
+      return scoreLimit(key, monthly, budgetLimit(choice, true));
     case 'time': {
       const hours = number(time.min_hours_weekly);
       const limit = number(choice);
-      const overhead = number(time.prep_cleanup_overhead_minutes) ?? 10;
-      let fit = null;
-      if (hours !== null && limit !== null) {
-        if (limit >= 6) {
-          fit = clamp(0.95 - Math.min(0.05, overhead / 300) - (hours > 10 ? 0.06 : 0));
-        } else {
-          fit = hours <= limit
-            ? clamp(0.86 + 0.14 * (1 - (hours / limit) * 0.65) - Math.min(0.05, overhead / 300))
-            : clamp(limit / hours);
-        }
-      }
-      return result(fit,
-        hours === null ? '' : `Haftada en az ${hours} saat ayırman gerekiyor.`);
+      // En sağdaki “6+ saat” seçeneği bir üst sınır belirtmez.
+      return scoreLimit(key, hours, limit >= 6 ? Math.max(limit, hours) : limit);
     }
     case 'screenAttitude': {
       if (screen === null) return result(null, '');
@@ -512,74 +498,62 @@ function scoreCriterion(key, choice, c) {
         ? result(null, '')
         : result(fit, `“${label(choice)}” temposuyla %${Math.round(fit * 100)} uyumlu.`);
     }
-    default: {
-      const fields = { socialStyle: 'social_dynamic' };
-      const field = fields[key];
-      const fact = field ? (env[field] ?? hobby[field] ?? hobby[key]) : null;
-      if (fact != null) return genericFit(choice, fact);
-      if (field && (tags.has(`${field}:${choice}`) || tags.has(choice))) return result(1, label(choice));
+    case 'socialStyle': {
+      const style = token(env.social_dynamic ?? hobby.social_dynamic ?? hobby.socialStyle);
+      if (style === 'hybrid') return result(0.9, label(style));
+      if (style != null) return genericFit(choice, style === 'group' ? 'social' : style);
+      if (tags.has(`social_dynamic:${choice}`) || tags.has(choice)) return result(1, label(choice));
       return result(null, '');
     }
+    default:
+      return result(null, '');
   }
 }
 
 function describe(criterion, evaluation) {
   const { key, choice, weight } = criterion;
   const known = evaluation.fit !== null;
-  const fit = known ? clamp(evaluation.fit) : 0.5;
-  const userChoiceLabel = key === 'time'
-    ? `haftada ${choice} saat`
+  const fit = known ? clamp(evaluation.fit) : null;
+  const overrun = evaluation.overrun;
+  const limit = key === 'budget' || key === 'monthly' ? budgetLimit(choice, key === 'monthly') : null;
+  const userChoiceLabel = key === 'time' ? `haftada ${choice} saat`
+    : Number.isFinite(limit) ? formatTL(limit)
     : Array.isArray(choice) ? choice.map(label).join(', ') : label(choice);
   const hobbyFact = evaluation.fact || 'Bu özellik için yeterli bilgi yok.';
-  const status = fit >= 0.75 ? 'match' : fit < 0.5 ? 'mismatch' : 'partial';
+  const status = !known ? 'unknown' : overrun ? 'overrun'
+    : fit >= 0.75 ? 'match' : fit < 0.5 ? 'mismatch' : 'partial';
   const reason = status === 'match'
     ? evaluation.reason || `${criterion.label} tercihinle uyumlu (${userChoiceLabel}). Hobi bilgisi: ${hobbyFact}`
     : '';
-  const caveat = fit < 0.65
-    ? `${criterion.label} için tercihin “${userChoiceLabel}”. ${known ? `Hobi bilgisi: ${hobbyFact}` : hobbyFact}`
-    : '';
-  return { key, label: criterion.label, fit, known, weight, contribution: weight * fit,
+  const caveat = overrun?.message ?? (!known ? `${criterion.label} için yeterli bilgi yok.`
+    : fit < 0.75 ? `${criterion.label} tercihin “${userChoiceLabel}”. Hobi bilgisi: ${hobbyFact}` : '');
+  return { key, label: criterion.label, fit, known, weight, overrun,
     userChoiceLabel, hobbyFact, status, reason, caveat };
 }
 
 const PRIORITIES = {
-  calm: ['noise'], budget: ['budget'], cost: ['budget'], time: ['time'],
+  ...Object.fromEntries(CRITERIA.flatMap(([key, field]) => [[token(key), [key]], [token(field), [key]]])),
+  calm: ['noise', 'mess'], budget: ['budget', 'monthly'], cost: ['budget', 'monthly'],
   screen: ['screenAttitude'], no_screen: ['screenAttitude'], space: ['location'], cleanliness: ['mess'],
-  ...Object.fromEntries(CRITERIA.map(([key]) => [key, [key]])),
-  ...Object.fromEntries(CRITERIA.map(([key, field]) => [field, [key]])),
 };
 
 function violationsFor(context, details, priority) {
-  const { choices, setup, monthly, screen, env } = context;
-  const violations = new Map();
-  const priorityList = (Array.isArray(priority) ? priority : [priority]).map(token).filter(Boolean);
-  const budget = choices.get('budget');
-  if (setup !== null && budget != null && setup > (budgetLimit(budget) ?? Infinity)) {
-    violations.set('budget', budgetLimit(budget) === 0
-      ? `Sıfır bütçe seçtin; bu hobi en az ${formatTL(setup)} başlangıç maliyeti gerektiriyor.`
-      : `Başlangıç bütçenin sınırı ${formatTL(budgetLimit(budget))}. Bu hobi için en az ${formatTL(setup)} gerekiyor.`);
+  const { choices, screen } = context;
+  const priorities = [priority].flat().map(token).filter(p => Object.hasOwn(PRIORITIES, p));
+  const required = new Set(priorities.flatMap(p => PRIORITIES[p] ?? []));
+  if (budgetLimit(choices.get('budget')) === 0) required.add('budget');
+  if (budgetLimit(choices.get('monthly'), true) === 0) required.add('monthly');
+  if (choices.get('mess') === 'clean') required.add('mess');
+
+  const violations = [];
+  if (choices.get('screenAttitude') === 'no_screen' || priorities.includes('no_screen')) {
+    if (screen !== false) violations.push(screen ? 'Bu hobi ekran gerektiriyor.' : 'Ekransız yapılabileceği doğrulanamadı.');
+    required.delete('screenAttitude');
   }
-  if (choices.get('screenAttitude') === 'no_screen' && screen === true) {
-    violations.set('screenAttitude', 'Ekransız bir hobi seçtin; bu uğraş düzenli ekran kullanımı gerektiriyor.');
-  }
-  if (choices.get('monthly') === 'none' && monthly > 0) {
-    violations.set('monthly', `Aylık harcama istemiyorsun. Bu hobi ayda en az ${formatTL(monthly)} gerektiriyor.`);
-  }
-  const locChoice = choices.get('location');
-  const locList = locChoice == null ? [] : Array.isArray(locChoice) ? locChoice : [locChoice];
-  if (locList.length === 1 && locList[0] === 'indoor_desk' && ['specialized_venue', 'outdoor'].includes(env.location)) {
-    violations.set('location', `Masanda çalışmak istiyorsun. Bu hobinin gerektirdiği yer: ${label(env.location)}.`);
-  }
-  if (choices.get('noise') === 'silent' && (env.noise_level === 'loud'
-    || (env.noise_level === 'moderate' && priorityList.includes('calm')))) {
-    violations.set('noise', `Sessiz bir ortam istiyorsun. Bu hobinin ses düzeyi: ${label(env.noise_level)}.`);
-  }
-  for (const p of priorityList) {
-    for (const key of PRIORITIES[p] ?? []) {
-      const detail = details.find(item => item.key === key);
-      if (detail && detail.fit < 0.5 && !violations.has(key)) {
-        violations.set(key, `“${detail.label}” senin kırmızı çizgin. ${detail.caveat}`);
-      }
+  for (const detail of details) {
+    if (!required.has(detail.key)) continue;
+    if (!detail.known || detail.overrun || detail.fit < 0.75) {
+      violations.push(`${detail.label} kırmızı çizgin. ${detail.caveat || detail.hobbyFact}`);
     }
   }
   return violations;
@@ -592,91 +566,134 @@ function assess(hobby, criteria, preferences) {
     choices: new Map(criteria.map(({ key, choice }) => [key, choice])),
     time: hobby.time_commitment ?? {}, env: hobby.environment ?? {}, ...prices(hobby),
   };
-  const details = criteria.map(criterion =>
-    describe(criterion, scoreCriterion(criterion.key, criterion.choice, context)));
+  const details = criteria.map(criterion => {
+    const { key, choice } = criterion;
+    const evaluation = scoreCriterion(key, choice, context);
+    const selected = evaluation.matchedChoice ?? choice;
+    const area = evidenceArea(key, selected, context);
+    return { ...describe(criterion, evaluation), area };
+  });
   const violations = violationsFor(context, details, preferences.priority);
-  return { context, details, violations };
+  return { details, violations, choices: context.choices };
 }
 
 export function isHardConstraintViolated(hobby, userPreferences = {}) {
-  return assess(hobby, activeCriteria(userPreferences), userPreferences).violations.size > 0;
+  return assess(hobby, activeCriteria(userPreferences), userPreferences).violations.length > 0;
 }
 
-function resolveThreshold(mode, options) {
-  const configured = MATCH_THRESHOLDS?.[mode];
-  const value = options?.threshold ?? configured?.primary ?? configured
-    ?? MATCH_THRESHOLDS?.primary ?? MATCH_THRESHOLDS?.strong;
-  return Math.min(100, number(value) ?? 75);
-}
+// Aynı hobi özelliğinden türetilen yanıtları ikinci bir kanıt sayma.
+const PREFERENCE_AXES = {
+  outputType: {
+    physical_object: 'tangible_making', tangible: 'tangible_making',
+    digital_skill: 'digital_making', digital: 'digital_making',
+    experience_curation: 'discovery_curation',
+  },
+  sensoryPreference: { tactile: 'tangible_making', intellectual: 'mental_focus', visual: 'creativity' },
+  mentalState: {
+    zen: 'relaxation', calm: 'relaxation', challenge: 'mental_focus', focus: 'mental_focus',
+    creative_spark: 'creativity', creative: 'creativity',
+  },
+  screenAttitude: { screen_preferred: 'digital_making', prefer_screen: 'digital_making' },
+};
 
-function scoreHobby(hobby, criteria, preferences, profile, threshold) {
-  const { context, details, violations } = assess(hobby, criteria, preferences);
-  const activeDetails = details.filter(item => item.known);
-  const scoringDetails = activeDetails.length ? activeDetails : details;
-  const weightSum = scoringDetails.reduce((sum, item) => sum + item.weight, 0);
-  const earned = scoringDetails.reduce((sum, item) => sum + item.contribution, 0);
-  const priorWeight = weightSum > 0 ? Math.max(0, (100 - weightSum) * 0.15) : 0;
-  const priorFit = 0.60;
-  const effectiveWeight = weightSum + priorWeight;
-  const arithmetic = weightSum ? (earned + priorWeight * priorFit) / effectiveWeight : 0;
-  // Küçük taban, tek bir sıfır uyumun geometrik bileşenin tamamını silmesini önler.
-  const logSum = scoringDetails.reduce((sum, item) => sum + item.weight * Math.log(Math.max(0.01, item.fit)), 0)
-    + (priorWeight > 0 ? priorWeight * Math.log(priorFit) : 0);
-  const geometric = earned > 0 ? Math.exp(logSum / effectiveWeight) : 0;
-  const baseScore = 100 * (arithmetic * (1 - profile.blend) + geometric * profile.blend) ** profile.exponent;
-  const coreMotivationFit = details.find(item => item.key === 'interest')?.fit ?? null;
-  const isCoreMotivationMismatch = coreMotivationFit !== null && coreMotivationFit < 0.45;
-  let rawScore = baseScore;
-  if (weightSum > 0 && !isCoreMotivationMismatch) {
-    const overhead = number(context.time.prep_cleanup_overhead_minutes) ?? 10;
-    const easeSignal = (1 - Math.min(1, overhead / 45)) * 0.45
-      + (context.time.learning_curve_to_first_win === 'immediate_day1' ? 0.30 : 0.12)
-      + (1 - Math.min(1, (context.monthly ?? 0) / 1000)) * 0.25;
-    rawScore = clamp((baseScore + (easeSignal - 0.5) * 3.5) / 100) * 100;
-  }
-  const ceiling = profile.maxScore ?? 96;
-  const calibratedScore = rawScore * (ceiling / 100);
-  const score = isCoreMotivationMismatch ? Math.min(calibratedScore, 62) : calibratedScore;
-  const matchPercentage = Math.min(ceiling, Math.round(score));
-  const hardViolations = [...violations.values()];
-  const floor = Math.max(40, threshold - 20);
-  const priorityList = (Array.isArray(preferences.priority) ? preferences.priority : [preferences.priority])
-    .map(token).filter(Boolean);
-  let group = 'excluded';
-  if (weightSum > 0 && !isCoreMotivationMismatch) {
-    if (!violations.size) {
-      if (matchPercentage >= threshold) group = 'primary';
-      else if (matchPercentage >= floor) group = 'alternative';
-    } else if (violations.size === 1 && violations.has('budget')
-      && context.choices.get('budget') === 'low' && coreMotivationFit >= 0.65
-      && !priorityList.some(p => ['budget', 'budgetLimit', 'cost'].includes(p))
-      && context.setup <= SETUP_LIMITS.low * 1.1
-      && details.every(item => item.key === 'budget' || item.fit >= 0.9)
-      && matchPercentage >= floor) {
-      group = 'alternative';
+function evidenceArea(key, choice, context) {
+  let axis = PREFERENCE_AXES[key]?.[choice];
+  if (key === 'physical') {
+    const { hobby, env } = context;
+    if ((hobby.physical_intensity ?? env.physical_intensity ?? hobby.physicalIntensity) == null) {
+      axis = 'physical_movement';
     }
   }
-  const criterionDetails = details.map(item => ({
-    ...item,
-    contributionPercent: earned ? 100 * item.contribution / earned : 0,
-  }));
+  if (!axis) return key;
+  const goals = [context.choices.get('interest')].flat();
+  return goals.some(goal => INTEREST[goal] === axis) ? 'interest' : axis;
+}
+
+const CONSTRAINT_AREAS = new Set([
+  'budget', 'monthly', 'time', 'storageFootprint', 'mess', 'noise', 'screenAttitude',
+]);
+
+function isIndependentPreference(area, choices) {
+  // Tahmini efor ve yalnızca bir üst sınırı doğrulayan alanlar tavanı yükseltmez.
+  if (area === 'physical_movement') return false;
+  if (area === 'noise') return choices.get('noise') === 'silent';
+  return !CONSTRAINT_AREAS.has(area);
+}
+
+function groupedFit(details, choices) {
+  const groups = new Map();
+  for (const item of details) {
+    if (!item.known) continue;
+    const group = groups.get(item.area) ?? { weight: 0, total: 0, earned: 0 };
+    group.weight = Math.max(group.weight, item.weight);
+    group.total += item.weight;
+    group.earned += item.fit * item.weight;
+    groups.set(item.area, group);
+  }
+
+  let weightSum = 0;
+  let squaredGap = 0;
+  const strongAreas = [];
+  for (const [area, group] of groups) {
+    const fit = group.earned / group.total;
+    weightSum += group.weight;
+    squaredGap += group.weight * (1 - fit) ** 2;
+    if (fit >= STRONG_FIT && isIndependentPreference(area, choices)) strongAreas.push(area);
+  }
+
+  // Puan payları, aynı alandaki yanıtlar arasında paylaşılan etkin ağırlıklardır.
+  for (const item of details) {
+    const group = groups.get(item.area);
+    const weight = item.known ? group.weight * item.weight / group.total : 0;
+    item.contributionPercent = weightSum ? 100 * weight / weightSum : 0;
+  }
+  const fit = weightSum ? 1 - Math.sqrt(squaredGap / weightSum) : 0;
+  return { fit, strongAreas, hasData: weightSum > 0 };
+}
+
+function scoreCeiling(details, strongAreas, motivationFit, overruns) {
+  if (!details.some(d => d.known && !CONSTRAINT_AREAS.has(d.area))) return CEILINGS.limits;
+  const exceptional = motivationFit >= STRONG_FIT && strongAreas.includes('interest')
+    && strongAreas.length >= 3 && !overruns.length;
+  return exceptional ? CEILINGS.exceptional : CEILINGS.preferences;
+}
+
+function scoreHobby(hobby, criteria, preferences, threshold) {
+  const { details, violations, choices } = assess(hobby, criteria, preferences);
+  const { fit, strongAreas, hasData } = groupedFit(details, choices);
+  const overruns = details.filter(item => item.overrun)
+    .sort((a, b) => Number(b.overrun.beyondTolerance) - Number(a.overrun.beyondTolerance)
+      || b.overrun.ratio - a.overrun.ratio);
+  const alternativeOnly = overruns.some(item => item.overrun.beyondTolerance);
+  const coreMotivationFit = details.find(item => item.key === 'interest')?.fit ?? null;
+  const isCoreMotivationMismatch = coreMotivationFit !== null && coreMotivationFit < 0.45;
+  const ceiling = scoreCeiling(details, strongAreas, coreMotivationFit, overruns);
+  const score = fit * ceiling;
+  const matchPercentage = Math.round(score);
+  const floor = Math.max(MATCH_THRESHOLDS.min, threshold - 20);
+  let group = 'excluded';
+  if (hasData && !violations.length) {
+    if (matchPercentage >= threshold && !alternativeOnly) group = 'primary';
+    else if (matchPercentage >= floor) group = 'alternative';
+  }
+  const caveats = [...overruns, ...details].map(item => item.caveat).filter(Boolean);
   return {
-    ...hobby, score, matchPercentage, group,
-    scoreBreakdown: Object.fromEntries(criterionDetails.map(item => [item.key, { ...item }])),
-    reasons: criterionDetails.map(item => item.reason).filter(Boolean),
-    caveats: [...new Set([...hardViolations, ...criterionDetails.map(item => item.caveat).filter(Boolean)])],
-    hardViolations, criterionDetails, coreMotivationFit, isCoreMotivationMismatch,
+    ...hobby, score, matchPercentage, group, ceiling, strongAreas, alternativeOnly,
+    scoreBreakdown: Object.fromEntries(details.map(item => [item.key, item])),
+    reasons: details.map(item => item.reason).filter(Boolean),
+    caveats: [...new Set([...violations, ...caveats])],
+    hardViolations: violations, criterionDetails: details, coreMotivationFit, isCoreMotivationMismatch,
   };
 }
 
 export function evaluateHobbyRecommendations(hobbies = [], userPreferences = {}, mode = 'quick', options = {}) {
-  const selectedMode = Object.hasOwn(MODE_PROFILES, mode) ? mode : 'quick';
+  const selectedMode = Object.hasOwn(TEST_MODES, mode) ? mode : 'quick';
   const preferences = userPreferences ?? {};
   const criteria = activeCriteria(preferences);
-  const threshold = resolveThreshold(selectedMode, options);
+  const threshold = Math.min(100, number(options?.threshold) ?? MATCH_THRESHOLDS.default);
   const rank = { primary: 0, alternative: 1, excluded: 2 };
   const allScored = hobbies.map(hobby =>
-    scoreHobby(hobby, criteria, preferences, MODE_PROFILES[selectedMode], threshold));
+    scoreHobby(hobby, criteria, preferences, threshold));
   allScored.sort((a, b) => rank[a.group] - rank[b.group] || b.score - a.score);
   const primaryMatches = allScored.filter(item => item.group === 'primary');
   const alternativeMatches = allScored.filter(item => item.group === 'alternative');
@@ -687,6 +704,8 @@ export function evaluateHobbyRecommendations(hobbies = [], userPreferences = {},
     allScored, activeCriteriaCount: criteria.length,
     meta: {
       mode: selectedMode, threshold, totalEvaluated: allScored.length,
+      maxCeiling: allScored.reduce((max, h) =>
+        h.hardViolations.length || h.alternativeOnly ? max : Math.max(max, h.ceiling), 0),
       coreMotivation: INTEREST[token(firstInterest)] ?? null,
     },
   };
