@@ -71,12 +71,45 @@ for (const [prefs, facts] of [
   [{ budgetLimit: 'medium', priority: 'budget' }, { setup: 2501 }],
   [{ monthlyBudget: 'up_to_500', priority: ['budget', 'time'] }, { monthly: 501 }],
   [{ firstWinSpeed: 'immediate', priority: 'firstWin' }, {}],
+  [{ priority: 'firstWin' }, {}],
+  [{ firstWinSpeed: 'patient', priority: 'firstWin' }, {}],
+  [{ priority: 'calm' }, { env: { noise_level: null } }],
+  [{ noiseTolerance: 'silent', messTolerance: 'heavy', priority: 'calm' }, { env: { mess_level: 'moderate' } }],
+  [{ portability: 'any', priority: 'portability' }, { env: { location: 'specialized_venue' } }],
+  [{ interest: 'any', priority: 'interest' }, {}],
+  [{ location: ['outdoor', 'indoor_desk', 'indoor_room', 'specialized_venue'], priority: 'location' }, {}],
+  [{ weeklyHours: 'any', priority: 'time' }, {}],
+  [{ budgetLimit: 'flexible', monthlyBudget: 'any', priority: 'budget' }, {}],
   [{ location: 'outdoor', priority: 'location' }, {}],
 ]) {
   const h = score({ ...goal, ...prefs }, facts, 40);
   assert.equal(h.group, 'excluded', JSON.stringify(prefs));
   assert.ok(h.hardViolations.length);
 }
+
+// A red line filters even if the earlier question was skipped or neutral.
+// It must never add weight, a reason, or an independent area to the score.
+const neutralPrefs = {
+  interest: ['craft_making'], location: ['indoor_room'], socialStyle: 'solo',
+  noiseTolerance: 'any', messTolerance: 'heavy', firstWinSpeed: 'any',
+};
+const strictPrefs = { ...neutralPrefs, priority: ['calm', 'firstWin'] };
+const strict = evaluate(HOBBIES, strictPrefs, 'detailed', { threshold: 40 });
+assert.equal(strict.activeCriteriaCount, 3);
+assert.ok(strict.primaryMatches.length > 0);
+for (const h of strict.allScored) {
+  const eligible = h.environment.noise_level === 'silent' && h.environment.mess_level === 'clean'
+    && h.time_commitment.learning_curve_to_first_win === 'immediate_day1';
+  assert.equal(h.hardViolations.length === 0, eligible, h.id);
+  if (!eligible) assert.equal(h.group, 'excluded', h.id);
+}
+assert.equal(strict.allScored.find(h => h.id === 'pottery-craft').group, 'excluded');
+const quiet = score({ ...goal, priority: 'calm' });
+assert.equal(quiet.group, 'primary');
+assert.deepEqual(quiet.criterionDetails, score(goal).criterionDetails);
+assert.equal(quiet.score, score(goal).score);
+assert.equal(score({ ...goal, noiseTolerance: 'moderate', priority: 'calm' },
+  { env: { noise_level: 'moderate', mess_level: 'clean' } }).group, 'primary');
 
 // Tolerances are inclusive and are evaluated before rounding the displayed score.
 for (const [prefs, field, boundary, key] of [

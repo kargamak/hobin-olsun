@@ -537,21 +537,63 @@ const PRIORITIES = {
   screen: ['screenAttitude'], no_screen: ['screenAttitude'], space: ['location'], cleanliness: ['mess'],
 };
 
-function violationsFor(context, details, priority) {
-  const { choices, screen } = context;
-  const priorities = [priority].flat().map(token).filter(p => Object.hasOwn(PRIORITIES, p));
-  const required = new Set(priorities.flatMap(p => PRIORITIES[p] ?? []));
+function priorityRequirements(choices) {
+  const missing = {};
+  if (!choices.has('interest')) missing.interest = 'Önce bir ilgi alanı seç.';
+  if (!choices.has('location')) missing.location = 'Önce bir çalışma yeri seç.';
+  if (!Number.isFinite(budgetLimit(choices.get('budget'))) && !Number.isFinite(budgetLimit(choices.get('monthly'), true))) {
+    missing.budget = 'Önce başlangıç veya aylık bütçe sınırı belirle.';
+  }
+  const hours = number(choices.get('time'));
+  if (hours === null || hours >= 6) missing.time = 'Önce haftalık bir üst sınır belirle (1–5 saat).';
+  return missing;
+}
+
+export function getMissingPriorityAnswers(preferences = {}) {
+  return priorityRequirements(new Map(activeCriteria(preferences).map(c => [c.key, c.choice])));
+}
+
+function prepareProfile(preferences) {
+  const criteria = activeCriteria(preferences);
+  const choices = new Map(criteria.map(c => [c.key, c.choice]));
+  const priorities = new Set([preferences.priority].flat().map(token).filter(p => Object.hasOwn(PRIORITIES, p)));
+  const required = new Set([...priorities].flatMap(p => PRIORITIES[p]));
   if (budgetLimit(choices.get('budget')) === 0) required.add('budget');
   if (budgetLimit(choices.get('monthly'), true) === 0) required.add('monthly');
   if (choices.get('mess') === 'clean') required.add('mess');
+  const noScreen = choices.get('screenAttitude') === 'no_screen' || priorities.has('no_screen');
+  if (noScreen) required.delete('screenAttitude');
 
-  const violations = [];
-  if (choices.get('screenAttitude') === 'no_screen' || priorities.includes('no_screen')) {
-    if (screen !== false) violations.push(screen ? 'Bu hobi ekran gerektiriyor.' : 'Ekransız yapılabileceği doğrulanamadı.');
-    required.delete('screenAttitude');
+  // Kırmızı çizgi tek başına puan kazandırmaz. Nötr bırakılan soruları yalnızca elemede denetle.
+  const filters = [];
+  const enforce = (key, choice) => {
+    if (choices.get(key) === choice) return;
+    required.delete(key);
+    const [, , label] = CRITERIA.find(([id]) => id === key);
+    filters.push({ key, choice, label });
+  };
+  if (priorities.has('calm')) {
+    if (!choices.has('noise')) enforce('noise', 'silent');
+    if (!choices.has('mess')) enforce('mess', 'clean');
   }
-  for (const detail of details) {
-    if (!required.has(detail.key)) continue;
+  if (priorities.has('firstwin')) enforce('firstWin', 'immediate');
+  if (priorities.has('portability')) enforce('portability', 'portable');
+
+  const missing = Object.entries(priorityRequirements(choices))
+    .filter(([key]) => priorities.has(key)).map(([, message]) => message);
+  return { criteria, choices, required, filters, noScreen, missing };
+}
+
+function violationsFor(context, details, profile) {
+  const violations = [...profile.missing];
+  if (profile.noScreen && context.screen !== false) {
+    violations.push(context.screen ? 'Bu hobi ekran gerektiriyor.' : 'Ekransız yapılabileceği doğrulanamadı.');
+  }
+  const checks = details.filter(d => profile.required.has(d.key));
+  for (const filter of profile.filters) {
+    checks.push(describe(filter, scoreCriterion(filter.key, filter.choice, context)));
+  }
+  for (const detail of checks) {
     if (!detail.known || detail.overrun || detail.fit < 0.75) {
       violations.push(`${detail.label} kırmızı çizgin. ${detail.caveat || detail.hobbyFact}`);
     }
@@ -559,11 +601,12 @@ function violationsFor(context, details, priority) {
   return violations;
 }
 
-function assess(hobby, criteria, preferences) {
+function assess(hobby, profile) {
+  const { criteria, choices } = profile;
   const tags = markers(hobby);
   const context = {
     hobby, tags, motivation: inferMotivation(hobby), screen: screenRequirement(hobby, tags),
-    choices: new Map(criteria.map(({ key, choice }) => [key, choice])),
+    choices,
     time: hobby.time_commitment ?? {}, env: hobby.environment ?? {}, ...prices(hobby),
   };
   const details = criteria.map(criterion => {
@@ -573,12 +616,12 @@ function assess(hobby, criteria, preferences) {
     const area = evidenceArea(key, selected, context);
     return { ...describe(criterion, evaluation), area };
   });
-  const violations = violationsFor(context, details, preferences.priority);
-  return { details, violations, choices: context.choices };
+  const violations = violationsFor(context, details, profile);
+  return { details, violations, choices };
 }
 
 export function isHardConstraintViolated(hobby, userPreferences = {}) {
-  return assess(hobby, activeCriteria(userPreferences), userPreferences).violations.length > 0;
+  return assess(hobby, prepareProfile(userPreferences)).violations.length > 0;
 }
 
 // Aynı hobi özelliğinden türetilen yanıtları ikinci bir kanıt sayma.
@@ -658,8 +701,8 @@ function scoreCeiling(details, strongAreas, motivationFit, overruns) {
   return exceptional ? CEILINGS.exceptional : CEILINGS.preferences;
 }
 
-function scoreHobby(hobby, criteria, preferences, threshold) {
-  const { details, violations, choices } = assess(hobby, criteria, preferences);
+function scoreHobby(hobby, profile, threshold) {
+  const { details, violations, choices } = assess(hobby, profile);
   const { fit, strongAreas, hasData } = groupedFit(details, choices);
   const overruns = details.filter(item => item.overrun)
     .sort((a, b) => Number(b.overrun.beyondTolerance) - Number(a.overrun.beyondTolerance)
@@ -689,11 +732,11 @@ function scoreHobby(hobby, criteria, preferences, threshold) {
 export function evaluateHobbyRecommendations(hobbies = [], userPreferences = {}, mode = 'quick', options = {}) {
   const selectedMode = Object.hasOwn(TEST_MODES, mode) ? mode : 'quick';
   const preferences = userPreferences ?? {};
-  const criteria = activeCriteria(preferences);
+  const profile = prepareProfile(preferences);
   const threshold = Math.min(100, number(options?.threshold) ?? MATCH_THRESHOLDS.default);
   const rank = { primary: 0, alternative: 1, excluded: 2 };
   const allScored = hobbies.map(hobby =>
-    scoreHobby(hobby, criteria, preferences, threshold));
+    scoreHobby(hobby, profile, threshold));
   allScored.sort((a, b) => rank[a.group] - rank[b.group] || b.score - a.score);
   const primaryMatches = allScored.filter(item => item.group === 'primary');
   const alternativeMatches = allScored.filter(item => item.group === 'alternative');
@@ -701,7 +744,7 @@ export function evaluateHobbyRecommendations(hobbies = [], userPreferences = {},
   return {
     primaryMatches, alternativeMatches,
     excludedCount: allScored.length - primaryMatches.length - alternativeMatches.length,
-    allScored, activeCriteriaCount: criteria.length,
+    allScored, activeCriteriaCount: profile.criteria.length,
     meta: {
       mode: selectedMode, threshold, totalEvaluated: allScored.length,
       maxCeiling: allScored.reduce((max, h) =>

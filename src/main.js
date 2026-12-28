@@ -1,7 +1,7 @@
 import { inject, track } from '@vercel/analytics';
 import { initClarityConsent } from './clarity.js';
 import { HOBBIES } from './data/hobbies.js';
-import { evaluateHobbyRecommendations } from './scoringEngine.js';
+import { evaluateHobbyRecommendations, getMissingPriorityAnswers } from './scoringEngine.js';
 import {
   APP_META, TEST_MODES, BUDGET_TIERS, CATEGORIES, LOCATION_OPTIONS,
   DIFFICULTY_LABELS, LEARNING_CURVE_LABELS, MESS_LABELS, NOISE_LABELS,
@@ -217,8 +217,8 @@ const ALL_WIZARD_STEPS = [
     { value: 'time', label: 'Zaman ve pratiklik' },
     { value: 'location', label: 'Ortam / mekan' },
     { value: 'calm', label: 'Sessizlik ve temizlik' },
-    { value: 'portability', label: 'Taşınabilirlik' },
-    { value: 'firstWin', label: 'Hızlı ilk sonuç' },
+    { value: 'portability', label: 'Yanımda taşıyabilmeliyim' },
+    { value: 'firstWin', label: 'Hızlı ilk sonuç (ilk gün)' },
     { value: 'any', label: 'Özel bir kırmızı çizgim yok' },
   ], { multi: true, maxSelect: 2 }),
 ];
@@ -336,6 +336,7 @@ function renderWizard(focusHeading = false) {
   $('wizard-progress-bar').style.width = `${percent}%`;
   $('wizard-progress-bar').setAttribute('aria-valuenow', String(percent));
   $('wizard-prev-btn').disabled = pickMode;
+  $('wizard-next-btn').disabled = false;
   text('wizard-prev-btn', wizardIndex === 0 ? 'Modu değiştir' : 'Geri');
   text('wizard-next-btn', pickMode ? 'Teste başla' : wizardIndex === steps.length - 1 ? 'Önerilerimi gör' : 'Devam et');
   if (pickMode) {
@@ -371,9 +372,14 @@ function renderWizard(focusHeading = false) {
   const nonExclusiveChoices = choices.filter(c => !isExclusiveChoice(c.value));
   const selectedNonExclusive = currentValues.filter(v => !isExclusiveChoice(v));
   const limitReached = Boolean(current.multi && current.maxSelect && selectedNonExclusive.length >= current.maxSelect);
+  const missing = current.key === 'priority' ? getMissingPriorityAnswers(draft) : {};
   let hint = '';
   if (current.key === 'priority') {
-    hint = `Bu sınırlara uymayan hobiler iki listeden de elenir · En fazla ${current.maxSelect} seçebilirsin${selectedNonExclusive.length ? ` (${selectedNonExclusive.length}/${current.maxSelect})` : ''}`;
+    const invalid = selectedNonExclusive.some(value => missing[value]);
+    $('wizard-next-btn').disabled = invalid;
+    hint = invalid
+      ? 'Devam etmek için eksik cevabı tamamla veya ilgili kırmızı çizgiyi kaldır.'
+      : `Bu sınırlara uymayan hobiler iki listeden de elenir · En fazla ${current.maxSelect} seçebilirsin${selectedNonExclusive.length ? ` (${selectedNonExclusive.length}/${current.maxSelect})` : ''}`;
   } else if (current.multi) {
     if (current.maxSelect) {
       hint = `En fazla ${current.maxSelect} seçenek işaretleyebilirsin${selectedNonExclusive.length ? ` · ${selectedNonExclusive.length}/${current.maxSelect} seçildi` : ''}`;
@@ -386,14 +392,15 @@ function renderWizard(focusHeading = false) {
     <div class="wizard-options">${choices.map((choice, i) => {
       const selected = currentValues.includes(String(choice.value));
       const exclusive = isExclusiveChoice(choice.value);
-      const disabled = Boolean(limitReached && !selected && !exclusive);
+      const requirement = missing[choice.value];
+      const disabled = !selected && !exclusive && (limitReached || Boolean(requirement));
       const classes = ['wizard-option'];
       if (current.multi) classes.push('is-multi');
       if (exclusive) classes.push('is-exclusive');
       if (selected) classes.push('is-selected');
       if (disabled) classes.push('is-limit-reached');
       const check = `<span class="option-check${!current.multi ? ' is-single' : ''}" aria-hidden="true">${selected ? '✓' : ''}</span>`;
-      return `<button type="button" class="${classes.join(' ')}" data-choice="${i}" aria-pressed="${selected}"${disabled ? ' disabled' : ''}>${check}<span>${e(choice.label)}</span></button>`;
+      return `<button type="button" class="${classes.join(' ')}" data-choice="${i}" aria-pressed="${selected}"${disabled ? ' disabled' : ''}>${check}<span>${e(choice.label)}${requirement ? `<br><small>${e(requirement)}</small>` : ''}</span></button>`;
     }).join('')}</div>`);
   if (focusHeading) $('wizard-step-content').querySelector('h2')?.focus({ preventScroll: true });
 }
