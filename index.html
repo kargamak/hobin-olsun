@@ -136,7 +136,7 @@
           <p id="recommendation-summary-text"></p>
         </div>
         <div class="threshold-control">
-          <label for="match-threshold-slider">Minimum uyum eşiği <output id="slider-val-display" for="match-threshold-slider">%75</output></label>
+          <label for="match-threshold-slider">Ana öneri eşiği <output id="slider-val-display" for="match-threshold-slider">%75</output></label>
           <input type="range" id="match-threshold-slider" min="40" max="90" step="5" value="75">
         </div>
         <div class="filter-bar" id="rec-category-filter-bar" role="group" aria-label="Önerileri kategoriye göre filtrele"></div>
@@ -146,7 +146,7 @@
         </div>
         <div class="rec-group rec-group-alternative hidden" id="alternative-matches-section">
           <h3>Keşfetmek isteyebileceğin alternatifler</h3>
-          <p>Kriterlerinin çoğuna uyan ancak bir veya birkaç esnek fark taşıyan yakın seçenekler.</p>
+          <p>Bu hobiler ana öneri eşiğinin altında kalıyor veya süre ya da bütçe sınırını esneklik payından fazla aşıyor.</p>
           <div class="top-matches-grid alternative-grid" id="alternative-matches-grid"></div>
         </div>
         <div class="action-row">
@@ -253,20 +253,19 @@
         <button type="button" class="icon-btn" id="close-methodology-btn" aria-label="Açıklamayı kapat"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
       </header>
       <div class="modal-body">
-        <h3>Önce sınırların, sonra tercihlerin</h3>
-        <p>Kesin bir kısıt belirttiğinde, o sınırı aşan hobiler elenir. Esnek bir tercihte ise küçük farklar uyum puanına yansır. Böylece yakın alternatifleri de inceleyebilirsin.</p>
-        <h3>Uyum puanın nasıl oluşuyor?</h3>
-        <p>Değerlendirmede en büyük pay, bir hobiden ne beklediğine ait. Hızlı test 8 temel soruyu, Dengeli test 14 soruyu, Detaylı test 20 soruyu kapsar. Hiçbir kısa test %100 kesinlik iddia etmez; en yüksek olası uyum Hızlı testte %94, Dengeli testte %96, Detaylı testte %97 olarak sınırlandırılır. Çok sayıda “Fark etmez” yanıtında puanlar daha temkinli hesaplanır.</p>
-        <dl class="weights">
-          <div><dt>Temel motivasyon</dt><dd>%35</dd></div>
-          <div><dt>Bütçe</dt><dd>%20</dd></div>
-          <div><dt>Süre</dt><dd>%15</dd></div>
-          <div><dt>Ekran</dt><dd>%10</dd></div>
-          <div><dt>Mekan</dt><dd>%8</dd></div>
-          <div><dt>Fiziksel efor</dt><dd>%5</dd></div>
-          <div><dt>Dağınıklık</dt><dd>%4</dd></div>
-          <div><dt>Gürültü</dt><dd>%3</dd></div>
+        <h3>Hangi hobiler elenir?</h3>
+        <p>Başlangıç bütçeni veya aylık giderini 0 TL seçersen ilgili harcamayı gerektiren hobiler elenir. Sıfır ekran, sıfır dağınıklık ve belirlediğin kırmızı çizgiler hem ana önerilerde hem alternatiflerde geçerlidir.</p>
+        <h3>Uyum puanın nasıl oluşur?</h3>
+        <p>En büyük ağırlık hobiden ne beklediğine aittir. Aynı özelliği anlatan yanıtlar birlikte değerlendirilir. “Fark etmez” puanını değiştirmez. Üç testte aynı tercihler aynı sonucu verir.</p>
+        <dl class="weights" aria-label="Yanıtlarına göre en yüksek uyum puanı">
+          <div><dt>Yalnızca sınırlarını belirttiğinde</dt><dd>En fazla %79</dd></div>
+          <div><dt>İlgi alanın veya başka tercihlerin bilindiğinde</dt><dd>En fazla %89</dd></div>
+          <div><dt>Hedefin ve iki farklı tercihin güçlü biçimde karşılandığında</dt><dd>En fazla %97</dd></div>
         </dl>
+        <p>%70–79 iyi, %80–89 çok iyi, %90–97 ise istisnai bir eşleşmedir. %90 ve üzeri için üç alanda da en az %85 uyum gerekir. Hobi, süreni veya bütçeni aşmamalıdır. Sadece bütçene ve sürene uyması yüksek puan için yeterli olmaz.</p>
+        <h3>Bir hobi neden alternatif olur?</h3>
+        <p>Ana öneri eşiği başlangıçta %75’tir. Eşiğin en fazla 20 puan altındaki hobiler de alternatif olabilir. %40’ın altındaki sonuçlar gösterilmez.</p>
+        <p>Süreni veya bütçeni aşan hobiler puan kaybeder. Aşım haftalık sürede %25’i, başlangıç bütçende ya da aylık giderinde %10’u geçerse hobi yalnızca alternatif olabilir.</p>
       </div>
       <footer class="modal-footer"><button type="button" class="btn-primary" id="btn-close-methodology">Kapat</button></footer>
     </article>

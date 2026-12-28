@@ -61,7 +61,7 @@ function readDraft() {
 }
 function saveDraft(value) {
   try {
-    if (value && Object.keys(value).length) sessionStorage.setItem(DRAFT_KEY, JSON.stringify(value));
+    if (value) sessionStorage.setItem(DRAFT_KEY, JSON.stringify(value));
     else sessionStorage.removeItem(DRAFT_KEY);
   } catch { /* ignore */ }
 }
@@ -101,7 +101,7 @@ function formatWeeklyRange(val, max) {
   };
 }
 const ALL_WIZARD_STEPS = [
-  // Quick (8 core questions matching scoringEngine.js v5 weights)
+  // Quick (8 core questions)
   step('quick', 'interest', 'Bir hobiden en çok ne bekliyorsun?', [
     { value: 'craft_making', label: 'Elimle somut bir şey üretmek' },
     { value: 'mental_focus', label: 'Zihnimi zorlamak ve odaklanmak' },
@@ -317,12 +317,13 @@ function renderWizard(focusHeading = false) {
     const isAny = draft[current.key] === 'any';
     const rawVal = Number(draft[current.key]);
     const val = Number.isFinite(rawVal) && rawVal >= min ? Math.min(max, rawVal) : defaultValue;
-    if (!isAny) draft[current.key] = String(val);
-    const info = isAny
-      ? { label: 'Süre kısıtı yok (Fark etmez)', meta: `Tüm ${HOBBIES.length} hobi süre filtresinden geçer` }
-      : formatWeeklyRange(val, max);
+    const info = draft[current.key] == null
+      ? { label: 'Süre seçilmedi', meta: 'Süre belirtmezsen bu ölçüt puanını etkilemez.' }
+      : isAny
+        ? { label: 'Süre kısıtı yok', meta: 'Tüm hobiler süre açısından uygun.' }
+        : formatWeeklyRange(val, max);
     html('wizard-step-content', `<h2 tabindex="-1">${e(current.title)}</h2>
-      <p class="wizard-hint">Üst sınırını belirle; daha az süre isteyen hobiler de önerilere dahil edilir.</p>
+      <p class="wizard-hint">Süreni aşan hobiler puan kaybeder. Aşım %25’i geçerse hobi yalnızca alternatif olabilir.</p>
       <div class="wizard-range-card">
         <output id="wizard-range-output" for="wizard-range-input">${e(info.label)}</output>
         <p class="wizard-range-meta" id="wizard-range-meta">${e(info.meta)}</p>
@@ -340,7 +341,7 @@ function renderWizard(focusHeading = false) {
   const limitReached = Boolean(current.multi && current.maxSelect && selectedNonExclusive.length >= current.maxSelect);
   let hint = '';
   if (current.key === 'priority') {
-    hint = `Seçtiğin başlıkta uymayan hobiler ana listeden elenir · En fazla ${current.maxSelect} seçebilirsin${selectedNonExclusive.length ? ` (${selectedNonExclusive.length}/${current.maxSelect})` : ''}`;
+    hint = `Bu sınırlara uymayan hobiler iki listeden de elenir · En fazla ${current.maxSelect} seçebilirsin${selectedNonExclusive.length ? ` (${selectedNonExclusive.length}/${current.maxSelect})` : ''}`;
   } else if (current.multi) {
     if (current.maxSelect) {
       hint = `En fazla ${current.maxSelect} seçenek işaretleyebilirsin${selectedNonExclusive.length ? ` · ${selectedNonExclusive.length}/${current.maxSelect} seçildi` : ''}`;
@@ -367,7 +368,7 @@ function renderWizard(focusHeading = false) {
 function startWizard(mode = selectedTestMode) {
   selectMode(mode);
   const savedDraft = readDraft();
-  draft = savedDraft ? { ...answers, ...savedDraft } : { ...answers };
+  draft = { ...(savedDraft ?? answers) };
   wizardIndex = 0;
   renderWizard(false);
   openModal('wizard-modal', 'close-wizard-btn');
@@ -458,6 +459,15 @@ function renderCatalog() {
     });
   }
 }
+function emptyMatchMessage({ activeCriteriaCount, primaryMatches, meta }) {
+  if (!activeCriteriaCount) return 'Uyum puanı hesaplamak için en az bir tercih belirt.';
+  if (primaryMatches.length) return 'Bu kategoride ana eşleşme bulunamadı.';
+  if (meta.maxCeiling && meta.threshold > meta.maxCeiling) {
+    return `Bu yanıtlarla ana öneriler en fazla %${meta.maxCeiling} alabilir. Eşiği düşürebilir veya tercihlerini ayrıntılandırabilirsin.`;
+  }
+  return 'Bu eşikte ana öneri bulunamadı. Eşiği düşürebilir veya tercihlerini gözden geçirebilirsin.';
+}
+
 function renderRecommendations() {
   show($('recommendations-section'), !!results);
   if (!results) return;
@@ -467,12 +477,16 @@ function renderRecommendations() {
   const alternatives = alternativeMatches.filter(visible);
   text('rec-mode-badge', modeName(resultMode));
   text('rec-heading-title', 'Sana uygun hobiler');
-  text('recommendation-summary-text', `${activeCriteriaCount} etkin kriterine göre ${primaryMatches.length} ana eşleşme ve ${alternativeMatches.length} alternatif var. ${excludedCount} hobi dışarıda kaldı.`);
+  text('recommendation-summary-text', activeCriteriaCount
+    ? `${activeCriteriaCount} ölçüte göre ${primaryMatches.length} ana öneri ve ${alternativeMatches.length} alternatif var. ${excludedCount} hobi dışarıda kaldı.`
+    : 'Henüz bir tercih seçmedin. “Fark etmez” yanıtları puanını etkilemez.');
+  show($('match-threshold-slider').closest('.threshold-control'), activeCriteriaCount > 0);
+  show($('rec-category-filter-bar'), primaryMatches.length + alternativeMatches.length > 0);
   filterBar('rec-category-filter-bar', [...primaryMatches, ...alternativeMatches], recCategory);
   text('primary-group-count', primary.length);
   const visiblePrimary = primary.slice(0, visiblePrimaryLimit);
   html('top-matches-grid', visiblePrimary.length ? visiblePrimary.map((h, i) => card(h, i + 1)).join('') :
-    `<div class="empty-state"><p>${primaryMatches.length ? 'Bu kategoride ana eşleşme bulunamadı.' : 'Bu eşikte tüm kısıtlarını karşılayan hobi bulunamadı'}</p><button type="button" data-revise>Kriterlerini güncelle</button></div>`);
+    `<div class="empty-state"><p>${e(emptyMatchMessage(results))}</p><button type="button" data-revise>Tercihlerini güncelle</button></div>`);
   $('rec-load-more-container')?.remove();
   if (visiblePrimaryLimit < primary.length) {
     const remaining = primary.length - visiblePrimaryLimit;
@@ -757,21 +771,25 @@ function init() {
       (event.shiftKey ? elements.at(-1) : elements[0]).focus();
     }
   });
-  on('wizard-step-content', 'input', event => {
-    if (event.target.id !== 'wizard-range-input') return;
+  function chooseWeeklyHours(input) {
     const s = getActiveSteps(selectedTestMode)[wizardIndex];
     if (s?.type !== 'range') return;
-    const val = Number(event.target.value);
+    const val = Number(input.value);
     draft[s.key] = String(val);
     saveDraft(draft);
     const info = formatWeeklyRange(val, s.range.max);
     text('wizard-range-output', info.label);
     text('wizard-range-meta', info.meta);
-    event.target.setAttribute('aria-valuetext', info.label);
+    input.setAttribute('aria-valuetext', info.label);
     $('wizard-step-content').querySelector('[data-range-any]')?.classList.remove('is-selected');
     $('wizard-step-content').querySelector('[data-range-any]')?.setAttribute('aria-pressed', 'false');
+  }
+  on('wizard-step-content', 'input', event => {
+    if (event.target.id === 'wizard-range-input') chooseWeeklyHours(event.target);
   });
   on('wizard-step-content', 'click', event => {
+    // Başlangıç değerine tıklamak tek başına input olayı üretmez.
+    if (event.target.id === 'wizard-range-input') return chooseWeeklyHours(event.target);
     const btn = event.target.closest('button');
     if (!btn || btn.disabled) return;
     let clickedIdx = null;
