@@ -388,9 +388,7 @@ function scoreCriterion(key, choice, c) {
       return result(null, '');
     }
     case 'storageFootprint': {
-      const mandatoryCount = Array.isArray(hobby.starter_kit)
-        ? hobby.starter_kit.filter(item => item.is_mandatory).length
-        : 1;
+      const mandatoryCount = hobby.mandatoryCount ?? hobby.starter_kit?.filter(item => item.is_mandatory).length ?? 1;
       const setup = c.setup ?? 0;
       if (['pocket', 'none', 'small', 'drawer'].includes(choice)) {
         const fit = clamp(1

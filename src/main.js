@@ -2,7 +2,7 @@ import { formatHours, scheduleFor } from './schedule.js';
 import { choicesFor, getActiveSteps, isExclusiveChoice, modes, restoreAnswers } from './quiz.js';
 import { inject, track } from '@vercel/analytics';
 import { initClarityConsent, trackClarityEvent } from './clarity.js';
-import { HOBBIES } from './data/hobbies.js';
+import { HOBBIES, loadHobby } from './data/hobbies.js?catalog';
 import { evaluateHobbyRecommendations, getMissingPriorityAnswers } from './scoringEngine.js';
 import {
   APP_META, TEST_MODES, BUDGET_TIERS, CATEGORIES, LOCATION_OPTIONS,
@@ -300,7 +300,7 @@ function getFilteredHobbies() {
     if (budget !== 'all' && String(tier?.id ?? tier?.key ?? tier) !== budget) return false;
     if (location !== 'all' && !list(h.environment.location).map(String).includes(location)) return false;
     return !query || tr([h.name, h.shortDescription, categoryName(h), ...list(h.tags),
-      ...list(h.starter_kit).map(k => k.item), ...list(h.first_try_guide?.materials_needed)].join(' ')).includes(query);
+      h.materials].join(' ')).includes(query);
   });
 }
 function chip(id, name, count, current) {
@@ -771,6 +771,26 @@ function simulator() {
     </article>`).join(''));
   save('dailyHours', daily);
 }
+let detailRequest = 0;
+async function requestDetail(hobby, score, button, source) {
+  const request = ++detailRequest;
+  const label = button.textContent;
+  button.textContent = 'Rehber yükleniyor…';
+  button.setAttribute('aria-busy', 'true');
+  try {
+    const h = await loadHobby(hobby);
+    if (request !== detailRequest || !button.isConnected || activeModal) return;
+    openDetail(h, score, button, source);
+  } catch (error) {
+    if (request !== detailRequest) return;
+    console.error(error);
+    button.textContent = 'Yüklenemedi, tekrar dene';
+    announce('Rehber yüklenemedi. Bağlantını kontrol edip tekrar dene.');
+  } finally {
+    if (button.textContent === 'Rehber yükleniyor…') button.textContent = label;
+    button.removeAttribute('aria-busy');
+  }
+}
 function bindCards(gridId, recommended) {
   const grid = $(gridId);
   grid.addEventListener('error', event => {
@@ -791,7 +811,7 @@ function bindCards(gridId, recommended) {
     }
     const h = hobbiesById.get(id);
     const source = gridId === 'hobby-grid' ? 'catalog' : gridId === 'top-matches-grid' ? 'recommendation_primary' : 'recommendation_alt';
-    if (h) openDetail(h, recommended && !results?.filterOnly ? results?.allScored.find(item => String(item.id) === id) : null,
+    if (h) requestDetail(h, recommended && !results?.filterOnly ? results?.allScored.find(item => String(item.id) === id) : null,
       article.querySelector('.card-detail-btn'), source);
   });
 }
