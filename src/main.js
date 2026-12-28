@@ -1,4 +1,4 @@
-import { inject } from '@vercel/analytics';
+import { inject, track } from '@vercel/analytics';
 import { initClarityConsent } from './clarity.js';
 import { HOBBIES } from './data/hobbies.js';
 import { evaluateHobbyRecommendations } from './scoringEngine.js';
@@ -241,10 +241,30 @@ let currentThresholdPercent;
 let catalogCategory = 'all';
 let recCategory = 'all';
 let currentHobby = null;
+let detailSession = null;
+let copyResetTimer = null;
 let activeModal = null;
 let lastFocusedEl = null;
 let previousOverflow = '';
 const favorites = new Set(list(read('favorites', [])).map(String).filter(id => hobbiesById.has(id)));
+const NOISE_MAP = { ...NOISE_LABELS, moderate: NOISE_LABELS.medium ?? 'Orta sesli', loud: NOISE_LABELS.high ?? 'Yüksek sesli' };
+const MESS_MAP = { ...MESS_LABELS, clean: MESS_LABELS.low ?? 'Az dağınıklık', moderate: MESS_LABELS.medium ?? 'Biraz toparlama', dust_chemical_heavy: MESS_LABELS.high ?? 'Temizlik gerektirir', heavy: MESS_LABELS.high ?? 'Temizlik gerektirir' };
+const SOCIAL_MAP = { ...SOCIAL_LABELS, hybrid: SOCIAL_LABELS.flexible ?? 'Tek başına veya birlikte', social: SOCIAL_LABELS.group ?? 'Birlikte' };
+const RESOURCE_TYPE_LABELS = {
+  reference: 'Başvuru kaynağı',
+  article: 'Makale',
+  video: 'Video',
+  guide: 'Rehber',
+  youtube_search: 'YouTube araması',
+  video_search: 'Video araması',
+};
+const safeAccentColor = color => (typeof color === 'string' && CSS.supports('background-color', color) && !/[;"'<>]/.test(color) ? color : '');
+function trackDetailEvent(name, props = {}) {
+  try { track(name, props); } catch { /* analytics engellenmiş olabilir */ }
+  if (typeof window.clarity === 'function') {
+    try { window.clarity('event', name); } catch { /* ignore */ }
+  }
+}
 
 function modeNote(mode, detailed = false) {
   const count = getActiveSteps(mode).length;
@@ -268,10 +288,22 @@ function menu(open) {
   $('mobile-menu-btn').setAttribute('aria-expanded', String(open));
   $('nav-menu').classList.toggle('is-open', open);
 }
-function closeModal() {
+function closeModal(method = 'programmatic') {
   if (!activeModal) return;
   const modal = activeModal;
   activeModal = null;
+  if (modal.id === 'detail-modal' && detailSession) {
+    clearTimeout(copyResetTimer);
+    copyResetTimer = null;
+    trackDetailEvent('detail_close', {
+      hobbyId: detailSession.hobbyId,
+      method,
+      uniqueTabsCount: detailSession.visitedTabs.size,
+      durationMs: Date.now() - detailSession.openedAt,
+      didAct: detailSession.didAct,
+    });
+    detailSession = null;
+  }
   if (modal instanceof HTMLDialogElement && modal.open) modal.close();
   modal.classList.remove('is-open', 'active', 'is-active');
   show(modal, false);
@@ -530,59 +562,145 @@ function toggleFavorite(id) {
 }
 function updateDetailFavorite() {
   const pressed = favorites.has(String(currentHobby.id));
-  $('modal-fav-btn').setAttribute('aria-pressed', String(pressed));
-  html('modal-fav-btn', `${icon(pressed ? 'heartFilled' : 'heart')} ${pressed ? 'Favorilerimden çıkar' : 'Favorilerime ekle'}`);
+  const btn = $('modal-fav-btn');
+  const fullLabel = pressed ? 'Favorilerden çıkar' : 'Favorilere ekle';
+  const shortLabel = pressed ? 'Favoride' : 'Favorile';
+  btn.setAttribute('aria-pressed', String(pressed));
+  btn.setAttribute('aria-label', fullLabel);
+  btn.innerHTML = `${icon(pressed ? 'heartFilled' : 'heart', 16)}<span class="fav-label-full">${fullLabel}</span><span class="fav-label-short" aria-hidden="true">${shortLabel}</span>`;
 }
 const mandatoryCost = h => list(h.starter_kit).reduce((sum, k) => sum + (k.is_mandatory ? Number(k.approx_cost) || 0 : 0), 0);
+function renderDetailFacts(h) {
+  const prep = Number(h.time_commitment?.prep_cleanup_overhead_minutes ?? 0);
+  const facts = [
+    NOISE_MAP[h.environment?.noise_level] || 'Ses düzeyi belirtilmedi',
+    MESS_MAP[h.environment?.mess_level] || 'Dağınıklık belirtilmedi',
+    SOCIAL_MAP[h.environment?.social_dynamic] || 'Sosyal düzen belirtilmedi',
+    h.requires_screen ? 'Ekran gerekli' : 'Ekransız',
+    prep > 0 ? `Hazırlık & temizlik: ${number(prep)} dk` : 'Hazırlık gerektirmez',
+  ];
+  return `<ul class="detail-facts-list">${facts.map(item => `<li>${e(item)}</li>`).join('')}</ul>`;
+}
 function firstTry(h) {
   const g = h.first_try_guide;
-  return section(g.task_title, row('Ayıracağın süre', `${g.duration_minutes} dakika`) +
-    section('İhtiyacın olan malzemeler', bullets(g.materials_needed)) +
-    row('Evdeki ücretsiz alternatif', g.home_alternative) + section('Adımlar', bullets(g.steps, 'ol')) +
-    row('Başarı ölçütün', g.success_criterion) + row('Beklenen sonuç', g.expected_outcome) +
-    (g.safety_note ? `<aside class="safety-note"><strong>Güvenliğin için</strong><p>${e(g.safety_note)}</p></aside>` : ''));
+  const stepsHtml = list(g.steps).map(s => `<li>${e(s)}</li>`).join('');
+  return `<div class="first-try-task-card">
+      <h3>${e(g.task_title)}</h3>
+      <span class="duration-pill">${icon('clock', 14)}<span>${e(number(g.duration_minutes))} dk</span></span>
+    </div>
+    <section class="detail-section">
+      <h4>İhtiyacın olan malzemeler</h4>
+      <div class="materials-needed-card"><p>${e(g.materials_needed)}</p></div>
+    </section>
+    ${g.home_alternative ? `<aside class="home-alt-box"><div class="home-alt-head">${icon('lightbulb', 18)}<h4>Evdeki ücretsiz alternatif</h4></div><p>${e(g.home_alternative)}</p></aside>` : ''}
+    <section class="detail-section">
+      <h4>Adımlar</h4>
+      <ol class="step-list">${stepsHtml}</ol>
+    </section>
+    <div class="outcome-grid">
+      <div class="outcome-card"><h4>Başarı ölçütün</h4><p>${e(g.success_criterion)}</p></div>
+      <div class="outcome-card"><h4>Beklenen sonuç</h4><p>${e(g.expected_outcome)}</p></div>
+    </div>
+    ${g.safety_note ? `<aside class="safety-note"><div class="safety-note-head">${icon('shieldAlert', 18)}<strong>Güvenliğin için</strong></div><p>${e(g.safety_note)}</p></aside>` : ''}`;
 }
 function plan(h) {
   const days = list(h.seven_day_plan);
   const total = days.reduce((sum, day) => sum + Number(day.duration_minutes || 0), 0);
-  return row('Haftalık toplam', `${number(total)} dakika (${number(total / 60)} saat)`) +
-    days.map(d => `<article class="plan-day"><h3>${e(d.day)}. gün · ${e(d.title)}</h3>${row('Amacın', d.goal)}${row('Süre', `${d.duration_minutes} dakika`)}<p>${e(d.activity)}</p></article>`).join('');
+  const avg = Math.round(total / Math.max(1, days.length));
+  return `<div class="plan-summary">
+      <div><span>Haftalık toplam</span><strong>${e(number(total))} dk <small>(${e(number(total / 60))} saat)</small></strong></div>
+      <div><span>Günlük ortalama</span><strong>${e(number(avg))} dk/gün</strong></div>
+    </div>
+    <div class="plan-days-list">${days.map(d => `<article class="plan-day">
+      <div class="plan-day-head">
+        <span class="plan-day-badge">${e(d.day)}. gün</span>
+        <h4>${e(d.title)}</h4>
+        <span class="plan-day-duration">${e(number(d.duration_minutes))} dk</span>
+      </div>
+      <p class="plan-day-activity">${e(d.activity)}</p>
+      <p class="plan-day-goal"><strong>Hedef:</strong> ${e(d.goal)}</p>
+    </article>`).join('')}</div>`;
 }
 function materials(h) {
   const group = required => {
     const items = list(h.starter_kit).filter(k => Boolean(k.is_mandatory) === required);
-    return section(required ? 'Zorunlu malzemeler' : 'İsteğe bağlı malzemeler', items.length ?
-      `<ul>${items.map(k => `<li>${e(k.item)} · ${e(formatTL(k.approx_cost))}${k.note ? `<p>${e(k.note)}</p>` : ''}</li>`).join('')}</ul>` : '<p>Bu grupta malzeme yok.</p>');
+    return `<section class="detail-section material-group">
+      <h4>${required ? 'Zorunlu malzemeler' : 'İsteğe bağlı malzemeler'}</h4>
+      ${items.length ? `<ul class="material-list">${items.map(k => `<li class="material-item">
+        <div class="material-item-info"><span class="material-item-name">${e(k.item)}</span>${k.note ? `<p class="material-item-note">${e(k.note)}</p>` : ''}</div>
+        <span class="material-item-price">${e(formatTL(k.approx_cost))}</span>
+      </li>`).join('')}</ul>` : '<p class="material-empty">Bu grupta malzeme yok.</p>'}
+    </section>`;
   };
-  return group(true) + group(false) + row('Minimum zorunlu başlangıç', formatTL(mandatoryCost(h))) +
-    row('Aylık tahmini tekrarlayan gider', formatTL(h.budget.monthly_recurring_min)) +
-    `<p>${e(APP_META.priceDisclaimer)}</p>` + row('Son kontrol', formatVerifiedDate(h.budget.price_verified_at));
+  return `<div class="cost-summary-grid">
+      <div class="cost-summary-card"><span>Minimum zorunlu başlangıç</span><strong>${e(formatTL(mandatoryCost(h)))}</strong></div>
+      <div class="cost-summary-card"><span>Aylık tahmini tekrarlayan gider</span><strong>${e(formatTL(h.budget.monthly_recurring_min))}</strong></div>
+    </div>
+    ${group(true)}${group(false)}
+    <p class="fine-print materials-disclaimer">${e(APP_META.priceDisclaimer)} Son kontrol: ${e(formatVerifiedDate(h.budget.price_verified_at))}.</p>`;
 }
 function resources(h) {
-  return section('Öğrenme kaynakları', `<ul>${list(h.learning_resources).map(r => {
+  const resourceItems = list(h.learning_resources).map(r => {
     const url = safeUrl(r.url);
-    const language = /^(tr|türk)/i.test(r.language) ? 'TR' : /^(en|ing)/i.test(r.language) ? 'EN' : r.language;
-    return `<li>${url ? `<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(r.title)}</a>` : e(r.title)}
-      <span>${e(language)}</span> <span>${e(r.is_search ? 'YouTube araması' : r.type)}</span>
-      ${r.verified === false ? '<small>Bağlantı doğrulanmadı</small>' : ''}</li>`;
-  }).join('')}</ul>`) + section('Sık yapılan hatalar', bullets(h.common_mistakes)) +
-    section('Devam etmek zorlaştığında', list(h.quit_reasons).map(q =>
-      `<details><summary>${e(q.reason)}</summary><p>${e(q.solution)}</p></details>`).join(''));
+    const language = /^(tr|türk)/i.test(r.language) ? 'TR' : /^(en|ing)/i.test(r.language) ? 'EN' : String(r.language || '').toUpperCase();
+    const typeLabel = r.is_search ? 'YouTube araması' : (RESOURCE_TYPE_LABELS[r.type] || 'Kaynak');
+    const inner = `<div class="resource-card-main">
+        <span class="resource-card-title">${e(r.title)}</span>
+        <span class="resource-card-meta"><span>${e(typeLabel)}</span>${r.verified === false ? '<small>Bağlantı doğrulanmadı</small>' : ''}</span>
+      </div>
+      <div class="resource-card-side">
+        ${language ? `<span class="lang-badge">${e(language)}</span>` : ''}
+        ${url ? `<span class="resource-ext-icon" aria-hidden="true">${icon('externalLink', 16)}</span>` : ''}
+      </div>`;
+    return `<li>${url ? `<a class="resource-card" href="${e(url)}" target="_blank" rel="noopener noreferrer">${inner}</a>` : `<div class="resource-card is-static">${inner}</div>`}</li>`;
+  }).join('');
+  return `<section class="detail-section">
+      <h4>Öğrenme kaynakları</h4>
+      <ul class="resource-list">${resourceItems}</ul>
+    </section>
+    <section class="detail-section">
+      <h4>Sık yapılan hatalar</h4>
+      <ul class="mistakes-list">${list(h.common_mistakes).map(m => `<li>${e(m)}</li>`).join('')}</ul>
+    </section>
+    <section class="detail-section">
+      <h4>Devam etmek zorlaştığında</h4>
+      <div class="quit-list">${list(h.quit_reasons).map(q =>
+        `<details class="quit-accordion" data-accordion-section="quit_reason"><summary><span>${e(q.reason)}</span>${icon('chevronDown', 18)}</summary><p>${e(q.solution)}</p></details>`).join('')}</div>
+    </section>`;
 }
 function matchPanel(h) {
   const details = [...list(h.criterionDetails)].sort((a, b) => b.contributionPercent - a.contributionPercent);
-  return `<h3>%${e(number(h.matchPercentage))} uyum</h3>` + section('Neden sana uygun?', bullets(h.reasons)) +
-    section('Dikkat etmen gerekenler', warnings(h).length ? bullets(warnings(h)) : '<p>Ek bir uyarı yok.</p>') +
-    `<details><summary>Kriterlerin uyumunu ve puan payını incele</summary><ul>${details.map(d => {
-      const fitPct = Math.round((Number(d.fit) || 0) * 100);
-      const contribution = Number(d.contributionPercent) || 0;
-      return `<li><strong>${e(d.label)}</strong> · Uyum: %${e(number(fitPct))} <span class="criterion-weight-share">(Puan payı: %${e(number(contribution))})</span>
-        <progress max="100" value="${Math.max(0, Math.min(100, fitPct))}" aria-label="${e(d.label)} uyumu %${e(number(fitPct))}"></progress>
-        ${row('Tercihin', d.userChoiceLabel)}${row('Hobinin özelliği', d.hobbyFact)}
-        <p>${e(d.reason)}</p>${d.caveat ? `<p class="card-caveat">${e(d.caveat)}</p>` : ''}</li>`;
-    }).join('')}</ul></details>`;
+  const warnItems = warnings(h);
+  return `<div class="match-panel-head"><h3>%${e(number(h.matchPercentage))} uyum</h3></div>
+    <section class="detail-section"><h4>Neden sana uygun?</h4>${bullets(h.reasons)}</section>
+    ${warnItems.length ? `<section class="detail-section match-warnings"><h4>Dikkat etmen gerekenler</h4>${bullets(warnItems)}</section>` : ''}
+    <details class="match-breakdown" data-accordion-section="match_breakdown">
+      <summary><span>Kriterlerin uyumunu ve puan payını incele</span>${icon('chevronDown', 18)}</summary>
+      <ul class="criterion-list">${details.map(d => {
+        const fitPct = Math.round((Number(d.fit) || 0) * 100);
+        const clampedFit = Math.max(0, Math.min(100, fitPct));
+        const contribution = Number(d.contributionPercent) || 0;
+        return `<li class="criterion-item">
+          <div class="criterion-item-head"><strong>${e(d.label)}</strong><span class="criterion-fit-label">Uyum: %${e(number(fitPct))}</span></div>
+          <span class="criterion-weight-share">Puan payı: %${e(number(contribution))}</span>
+          <progress class="criterion-progress" max="100" value="${clampedFit}" aria-label="${e(d.label)} uyumu %${e(number(fitPct))}"></progress>
+          ${row('Tercihin:', d.userChoiceLabel)}${row('Hobinin özelliği:', d.hobbyFact)}
+          <p>${e(d.reason)}</p>${d.caveat ? `<p class="card-caveat">${e(d.caveat)}</p>` : ''}
+        </li>`;
+      }).join('')}</ul>
+    </details>`;
 }
-function selectTab(key, focus = false) {
+function selectTab(key, focus = false, trackChange = true) {
+  if (trackChange && detailSession && detailSession.activeTab !== key) {
+    detailSession.activeTab = key;
+    detailSession.visitedTabs.add(key);
+    trackDetailEvent('detail_tab_change', {
+      hobbyId: detailSession.hobbyId,
+      tab: key,
+      uniqueTabsCount: detailSession.visitedTabs.size,
+      elapsedMs: Date.now() - detailSession.openedAt,
+    });
+  }
   for (const tab of $$('.detail-tab[data-detail-tab]')) {
     const selected = tab.dataset.detailTab === key;
     const panelId = `detail-tab-${tab.dataset.detailTab}`;
@@ -594,11 +712,16 @@ function selectTab(key, focus = false) {
     tab.classList.toggle('active', selected);
     $(panelId).setAttribute('role', 'tabpanel');
     show($(panelId), selected);
-    if (selected && focus) tab.focus();
+    if (selected) {
+      tab.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+      if (focus) tab.focus();
+    }
   }
 }
-function openDetail(h, scored, opener) {
+function openDetail(h, scored, opener, source = 'catalog') {
   currentHobby = h;
+  clearTimeout(copyResetTimer);
+  copyResetTimer = null;
   const img = $('modal-hero-img');
   $('detail-hero-banner').querySelector('.img-fallback')?.remove();
   const displayFallback = () => {
@@ -611,7 +734,8 @@ function openDetail(h, scored, opener) {
   const src = safeUrl(h.imageUrl, true);
   if (src) img.src = src;
   else { img.removeAttribute('src'); displayFallback(); }
-  text('modal-category-badge', categoryName(h));
+  const dotColor = safeAccentColor(getCategory(h.category)?.accentColor);
+  html('modal-category-badge', `<span class="category-dot" aria-hidden="true"${dotColor ? ` style="background-color:${e(dotColor)}"` : ''}></span><span>${e(categoryName(h))}</span>`);
   text('modal-difficulty-badge', label(lookup(DIFFICULTY_LABELS, h.difficulty), h.difficulty));
   text('modal-title', h.name);
   text('modal-tagline', h.shortDescription);
@@ -619,16 +743,41 @@ function openDetail(h, scored, opener) {
   text('modal-first-try-val', `${h.first_try_guide.duration_minutes} dakika`);
   text('modal-budget-val', formatTL(h.budget.initial_setup_min));
   text('modal-env-val', locationName(h));
+  html('modal-facts-strip', renderDetailFacts(h));
   show($('modal-match-panel'), !!scored);
   html('modal-match-panel', scored ? matchPanel(scored) : '');
+  text('tab-materials', `Malzemeler (${list(h.starter_kit).length})`);
+  text('tab-resources', `Kaynaklar (${list(h.learning_resources).length})`);
   html('detail-tab-first-try', firstTry(h));
   html('detail-tab-plan', plan(h));
   html('detail-tab-materials', materials(h));
   html('detail-tab-resources', resources(h));
-  selectTab('first-try');
+  detailSession = {
+    hobbyId: String(h.id),
+    category: String(h.category),
+    source,
+    hasMatchPanel: Boolean(scored),
+    openedAt: Date.now(),
+    activeTab: 'first-try',
+    visitedTabs: new Set(['first-try']),
+    didAct: false,
+  };
+  selectTab('first-try', false, false);
   updateDetailFavorite();
-  text('btn-share-hobby', 'Planı kopyala');
+  const shareBtn = $('btn-share-hobby');
+  shareBtn.classList.remove('is-copied');
+  shareBtn.innerHTML = `${icon('copy', 16)}<span>Planı kopyala</span>`;
   openModal('detail-modal', 'close-detail-btn', opener);
+  const bodyEl = $('detail-modal').querySelector('.modal-body');
+  if (bodyEl) bodyEl.scrollTop = 0;
+  const tabsEl = $('detail-modal').querySelector('.detail-tabs');
+  if (tabsEl) tabsEl.scrollLeft = 0;
+  trackDetailEvent('detail_open', {
+    hobbyId: detailSession.hobbyId,
+    category: detailSession.category,
+    source: detailSession.source,
+    hasMatchPanel: detailSession.hasMatchPanel,
+  });
 }
 async function copyCurrentHobbyPlan() {
   const h = currentHobby;
@@ -654,10 +803,34 @@ async function copyCurrentHobbyPlan() {
       field.select();
     } else { field.remove(); $('btn-share-hobby').focus(); }
   }
+  if (detailSession) {
+    if (copied) detailSession.didAct = true;
+    trackDetailEvent('detail_copy_plan', {
+      hobbyId: detailSession.hobbyId,
+      source: detailSession.source,
+      activeTab: detailSession.activeTab,
+      copied,
+    });
+  }
   if (currentHobby === h) {
-    const msg = copied ? 'Plan kopyalandı' : 'Seçili planı kopyalayabilirsin';
-    text('btn-share-hobby', msg);
-    announce(msg);
+    const shareBtn = $('btn-share-hobby');
+    clearTimeout(copyResetTimer);
+    if (copied) {
+      shareBtn.classList.add('is-copied');
+      shareBtn.innerHTML = `${icon('check', 16)}<span>Plan kopyalandı</span>`;
+      announce('Plan kopyalandı');
+      copyResetTimer = setTimeout(() => {
+        copyResetTimer = null;
+        if (currentHobby === h && activeModal === $('detail-modal')) {
+          shareBtn.classList.remove('is-copied');
+          shareBtn.innerHTML = `${icon('copy', 16)}<span>Planı kopyala</span>`;
+        }
+      }, 2500);
+    } else {
+      shareBtn.classList.remove('is-copied');
+      shareBtn.innerHTML = `${icon('copy', 16)}<span>Seçili planı kopyalayabilirsin</span>`;
+      announce('Seçili planı kopyalayabilirsin');
+    }
   }
 }
 function simulator() {
@@ -710,8 +883,9 @@ function bindCards(gridId, recommended) {
       return;
     }
     const h = hobbiesById.get(id);
+    const source = gridId === 'hobby-grid' ? 'catalog' : gridId === 'top-matches-grid' ? 'recommendation_primary' : 'recommendation_alt';
     if (h) openDetail(h, recommended ? results?.allScored.find(item => String(item.id) === id) : null,
-      article.querySelector('.card-detail-btn'));
+      article.querySelector('.card-detail-btn'), source);
   });
 }
 function init() {
@@ -739,14 +913,16 @@ function init() {
     event.preventDefault();
     openModal('methodology-modal', 'close-methodology-btn');
   });
-  for (const id of ['close-methodology-btn', 'btn-close-methodology', 'close-detail-btn', 'btn-close-detail-cta', 'close-wizard-btn']) on(id, 'click', closeModal);
+  for (const el of $$('[data-metric-icon]')) el.innerHTML = icon(el.dataset.metricIcon, 16);
+  for (const id of ['close-methodology-btn', 'btn-close-methodology', 'close-wizard-btn']) on(id, 'click', () => closeModal('close_button'));
+  on('close-detail-btn', 'click', () => closeModal('close_button'));
   for (const id of ['detail-modal', 'wizard-modal', 'methodology-modal']) {
-    on(id, 'click', event => { if (event.target === activeModal) closeModal(); });
-    on(id, 'cancel', event => { event.preventDefault(); closeModal(); });
+    on(id, 'click', event => { if (event.target === activeModal) closeModal('backdrop'); });
+    on(id, 'cancel', event => { event.preventDefault(); closeModal('escape'); });
   }
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
-      if (activeModal) { event.preventDefault(); closeModal(); } else menu(false);
+      if (activeModal) { event.preventDefault(); closeModal('escape'); } else menu(false);
     }
     if (event.key !== 'Tab' || !activeModal) return;
     const elements = [...activeModal.querySelectorAll('button, a[href], input, textarea, select, summary, [tabindex]')]
@@ -865,17 +1041,39 @@ function init() {
   for (const [i, tab] of tabs.entries()) {
     tab.addEventListener('click', () => selectTab(tab.dataset.detailTab));
     tab.addEventListener('keydown', event => {
-      const offset = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-      if (!offset) return;
+      let nextIndex = null;
+      if (event.key === 'ArrowRight') nextIndex = (i + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') nextIndex = (i - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') nextIndex = 0;
+      else if (event.key === 'End') nextIndex = tabs.length - 1;
+      if (nextIndex === null) return;
       event.preventDefault();
-      selectTab(tabs[(i + offset + tabs.length) % tabs.length].dataset.detailTab, true);
+      selectTab(tabs[nextIndex].dataset.detailTab, true);
     });
   }
+  $('detail-modal').addEventListener('toggle', event => {
+    const target = event.target;
+    if (!(target instanceof HTMLDetailsElement) || !detailSession) return;
+    trackDetailEvent('detail_accordion_toggle', {
+      hobbyId: detailSession.hobbyId,
+      section: target.dataset.accordionSection || 'details',
+      opened: target.open,
+    });
+  }, true);
   on('modal-fav-btn', 'click', () => {
     if (!currentHobby) return;
     const grid = lastFocusedEl?.closest('.hobby-card')?.parentElement;
     const id = String(currentHobby.id);
     toggleFavorite(id);
+    if (detailSession) {
+      detailSession.didAct = true;
+      trackDetailEvent('detail_favorite_toggle', {
+        hobbyId: detailSession.hobbyId,
+        source: detailSession.source,
+        activeTab: detailSession.activeTab,
+        favorited: favorites.has(id),
+      });
+    }
     lastFocusedEl = [...(grid?.querySelectorAll('.hobby-card') ?? [])]
       .find(el => el.dataset.hobby === id)?.querySelector('.card-detail-btn') ?? $('hobby-search-input');
   });

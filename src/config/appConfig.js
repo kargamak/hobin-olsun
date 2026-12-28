@@ -165,7 +165,7 @@ export const TIME_SIMULATOR_CONFIG = Object.freeze({
   awakeHoursPerDay: 16,
   defaultDailyHours: 4,
   minDailyHours: 1,
-  maxDailyHours: 9,
+  maxDailyHours: 12,
   step: 0.5,
   hobbyShareRatio: 0.2,
   disclaimer: 'Seçenekler bağımsız alternatiflerdir; ekran sürenin yalnızca 5’te 1’ini (günde 48 dakika) tek bir hobiye ayırsaydın:',

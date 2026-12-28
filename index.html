@@ -84,8 +84,8 @@
           <div class="range-block">
             <label for="screentime-slider">Günlük ekran süren</label>
             <div class="range-value"><output id="st-hours-display" for="screentime-slider">4</output> <span>saat / gün</span></div>
-            <input type="range" id="screentime-slider" min="1" max="9" step="0.5" value="4">
-            <div class="range-ends" aria-hidden="true"><span>1 saat</span><span>9 saat</span></div>
+            <input type="range" id="screentime-slider" min="1" max="12" step="0.5" value="4">
+            <div class="range-ends" aria-hidden="true"><span>1 saat</span><span>12 saat</span></div>
           </div>
           <div class="stat">
             <div class="stat-head">
@@ -210,38 +210,44 @@
 
   <div class="modal-overlay hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
     <article class="modal-content detail-content">
-      <header class="detail-hero-banner" id="detail-hero-banner">
-        <img id="modal-hero-img" width="1000" height="480" alt="">
-        <button type="button" class="icon-btn detail-close" id="close-detail-btn" aria-label="Hobi detayını kapat"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
-        <div class="detail-caption">
-          <div class="detail-badges"><span id="modal-category-badge"></span><span id="modal-difficulty-badge"></span></div>
-          <h2 id="modal-title">Hobi detayı</h2>
-          <p id="modal-tagline"></p>
+      <button type="button" class="icon-btn detail-close" id="close-detail-btn" aria-label="Hobi detayını kapat"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="modal-body" id="detail-modal-body">
+        <header class="detail-hero-banner" id="detail-hero-banner">
+          <img id="modal-hero-img" width="1000" height="480" alt="">
+          <div class="detail-caption">
+            <div class="detail-badges"><span id="modal-category-badge"></span><span id="modal-difficulty-badge"></span></div>
+            <h2 id="modal-title">Hobi detayı</h2>
+            <p id="modal-tagline"></p>
+          </div>
+        </header>
+        <div class="detail-overview">
+          <dl class="detail-metrics">
+            <div><dt><span class="metric-icon" data-metric-icon="clock" aria-hidden="true"></span><span>Haftalık süre</span></dt><dd id="modal-time-val"></dd></div>
+            <div><dt><span class="metric-icon" data-metric-icon="zap" aria-hidden="true"></span><span>İlk deneme</span></dt><dd id="modal-first-try-val"></dd></div>
+            <div><dt><span class="metric-icon" data-metric-icon="wallet" aria-hidden="true"></span><span>Başlangıç bütçesi</span></dt><dd id="modal-budget-val"></dd></div>
+            <div><dt><span class="metric-icon" data-metric-icon="mapPin" aria-hidden="true"></span><span>Ortam</span></dt><dd id="modal-env-val"></dd></div>
+          </dl>
+          <div class="detail-facts" id="modal-facts-strip" aria-label="Pratik ortam bilgileri"></div>
+          <div class="detail-match-panel hidden" id="modal-match-panel"></div>
         </div>
-      </header>
-      <div class="modal-body">
-        <div class="detail-match-panel hidden" id="modal-match-panel"></div>
-        <dl class="detail-metrics">
-          <div><dt>Haftalık süre</dt><dd id="modal-time-val"></dd></div>
-          <div><dt>İlk deneme</dt><dd id="modal-first-try-val"></dd></div>
-          <div><dt>Başlangıç bütçesi</dt><dd id="modal-budget-val"></dd></div>
-          <div><dt>Ortam</dt><dd id="modal-env-val"></dd></div>
-        </dl>
-        <div class="detail-tabs" role="tablist" aria-label="Hobi rehberi">
-          <button type="button" role="tab" class="detail-tab active" id="tab-first-try" aria-selected="true" aria-controls="detail-tab-first-try" data-detail-tab="first-try">İlk deneme</button>
-          <button type="button" role="tab" class="detail-tab" id="tab-plan" aria-selected="false" aria-controls="detail-tab-plan" data-detail-tab="plan">7 günlük program</button>
-          <button type="button" role="tab" class="detail-tab" id="tab-materials" aria-selected="false" aria-controls="detail-tab-materials" data-detail-tab="materials">Malzemeler &amp; maliyet</button>
-          <button type="button" role="tab" class="detail-tab" id="tab-resources" aria-selected="false" aria-controls="detail-tab-resources" data-detail-tab="resources">Kaynaklar &amp; ipuçları</button>
+        <div class="detail-tabs-wrap">
+          <div class="detail-tabs" role="tablist" aria-label="Hobi rehberi">
+            <button type="button" role="tab" class="detail-tab active" id="tab-first-try" aria-selected="true" aria-controls="detail-tab-first-try" data-detail-tab="first-try">İlk deneme</button>
+            <button type="button" role="tab" class="detail-tab" id="tab-plan" aria-selected="false" aria-controls="detail-tab-plan" data-detail-tab="plan">7 günlük program</button>
+            <button type="button" role="tab" class="detail-tab" id="tab-materials" aria-selected="false" aria-controls="detail-tab-materials" data-detail-tab="materials">Malzemeler</button>
+            <button type="button" role="tab" class="detail-tab" id="tab-resources" aria-selected="false" aria-controls="detail-tab-resources" data-detail-tab="resources">Kaynaklar</button>
+          </div>
         </div>
-        <div role="tabpanel" tabindex="0" class="detail-tab-panel" id="detail-tab-first-try" aria-labelledby="tab-first-try"></div>
-        <div role="tabpanel" tabindex="0" class="detail-tab-panel hidden" id="detail-tab-plan" aria-labelledby="tab-plan"></div>
-        <div role="tabpanel" tabindex="0" class="detail-tab-panel hidden" id="detail-tab-materials" aria-labelledby="tab-materials"></div>
-        <div role="tabpanel" tabindex="0" class="detail-tab-panel hidden" id="detail-tab-resources" aria-labelledby="tab-resources"></div>
+        <div class="detail-panels-wrap">
+          <div role="tabpanel" tabindex="0" class="detail-tab-panel" id="detail-tab-first-try" aria-labelledby="tab-first-try"></div>
+          <div role="tabpanel" tabindex="0" class="detail-tab-panel hidden" id="detail-tab-plan" aria-labelledby="tab-plan"></div>
+          <div role="tabpanel" tabindex="0" class="detail-tab-panel hidden" id="detail-tab-materials" aria-labelledby="tab-materials"></div>
+          <div role="tabpanel" tabindex="0" class="detail-tab-panel hidden" id="detail-tab-resources" aria-labelledby="tab-resources"></div>
+        </div>
       </div>
-      <footer class="modal-footer">
-        <button type="button" id="modal-fav-btn" aria-pressed="false">Favorilere ekle</button>
-        <button type="button" id="btn-share-hobby">Planı kopyala</button>
-        <button type="button" class="btn-primary" id="btn-close-detail-cta">Kapat</button>
+      <footer class="modal-footer detail-footer">
+        <button type="button" class="secondary-btn" id="modal-fav-btn" aria-pressed="false">Favorilere ekle</button>
+        <button type="button" class="btn-primary" id="btn-share-hobby">Planı kopyala</button>
       </footer>
     </article>
   </div>
