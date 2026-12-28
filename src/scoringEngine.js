@@ -143,7 +143,8 @@ function activeCriteria(preferences) {
   return CRITERIA.flatMap(([key, field, title]) => {
     const raw = preferences[field] ?? preferences[key];
     if (Array.isArray(raw)) {
-      const cleaned = [...new Set(raw.map(token).filter(v => v != null && v !== ''))];
+      // Eşit uyumda seçilen alan ve açıklama tıklama sırasına bağlı kalmasın.
+      const cleaned = [...new Set(raw.map(token).filter(v => v != null && v !== ''))].sort();
       if (!cleaned.length || cleaned.some(v => v === 'any' || v === 'flexible')) return [];
       if (ALL_OPTION_COUNTS[key] && cleaned.length >= ALL_OPTION_COUNTS[key]) return [];
       if (key === 'mess' && cleaned.includes('heavy')) return [];
@@ -740,7 +741,8 @@ export function evaluateHobbyRecommendations(hobbies = [], userPreferences = {},
   allScored.sort((a, b) => rank[a.group] - rank[b.group] || b.score - a.score);
   const primaryMatches = allScored.filter(item => item.group === 'primary');
   const alternativeMatches = allScored.filter(item => item.group === 'alternative');
-  const firstInterest = Array.isArray(preferences.interest) ? preferences.interest[0] : preferences.interest;
+  const interest = profile.choices.get('interest');
+  const firstInterest = Array.isArray(interest) ? interest[0] : interest;
   return {
     primaryMatches, alternativeMatches,
     excludedCount: allScored.length - primaryMatches.length - alternativeMatches.length,
@@ -749,7 +751,7 @@ export function evaluateHobbyRecommendations(hobbies = [], userPreferences = {},
       mode: selectedMode, threshold, totalEvaluated: allScored.length,
       maxCeiling: allScored.reduce((max, h) =>
         h.hardViolations.length || h.alternativeOnly ? max : Math.max(max, h.ceiling), 0),
-      coreMotivation: INTEREST[token(firstInterest)] ?? null,
+      coreMotivation: INTEREST[firstInterest] ?? null,
     },
   };
 }

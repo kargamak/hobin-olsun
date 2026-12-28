@@ -166,6 +166,23 @@ for (const mode of ['balanced', 'detailed']) {
 assert.ok(quick.allScored.find(h => h.id === 'sudoku-logic-puzzles').matchPercentage <= 89);
 assert.ok(evaluate(HOBBIES, zero, 'detailed').allScored.every(h => h.matchPercentage <= 79));
 
+// Multi-select answers are sets. Ties must produce the same areas, explanations and ranking.
+for (const prefs of [
+  { ...focus, location: ['indoor_desk'], mentalState: ['challenge', 'creative_spark'] },
+  { ...focus, location: ['indoor_desk'], noiseTolerance: 'silent', socialStyle: 'social',
+    budgetLimit: 'flexible', weeklyHours: '3', sensoryPreference: ['visual', 'intellectual'] },
+  { interest: ['mental_focus', 'craft_making'], location: ['indoor_room', 'indoor_desk'],
+    physicalIntensity: ['light', 'sedentary'], outputType: ['physical_object', 'digital_skill'],
+    priority: ['interest', 'location'] },
+]) {
+  const reversed = Object.fromEntries(Object.entries(prefs).map(([key, value]) =>
+    [key, Array.isArray(value) ? [...value].reverse() : value]));
+  const forward = evaluate(HOBBIES, prefs, 'detailed');
+  const backward = evaluate(HOBBIES, reversed, 'detailed');
+  assert.deepEqual(forward.meta, backward.meta);
+  forward.allScored.forEach((h, i) => assert.deepEqual(h, backward.allScored[i], h.id));
+}
+
 const craft = evaluate(HOBBIES, { ...zero, interest: 'craft_making', budgetLimit: 'low', monthlyBudget: 'any',
   weeklyHours: '2', location: ['indoor_room'], physicalIntensity: ['sedentary'], noiseTolerance: 'silent' });
 const getHobby = id => craft.allScored.find(h => h.id === id);
