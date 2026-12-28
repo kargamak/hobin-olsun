@@ -11,6 +11,7 @@
     "data:merge": "node scripts/merge-data.mjs",
     "test": "npm run validate && npm run test:algo && npm run test:prices",
     "test:algo": "node scripts/test-algorithm.mjs",
+    "test:ui": "node scripts/test-ui.mjs",
     "test:prices": "node scripts/test-prices.mjs",
     "prices:export": "node scripts/prices.mjs export",
     "prices:import": "node scripts/prices.mjs import",
