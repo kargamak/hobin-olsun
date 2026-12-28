@@ -3,10 +3,10 @@ import { initClarityConsent } from './clarity.js';
 import { HOBBIES } from './data/hobbies.js';
 import { evaluateHobbyRecommendations } from './scoringEngine.js';
 import {
-  APP_META, TEST_MODES, BUDGET_TIERS, CATEGORIES, LOCATION_OPTIONS,
+  APP_META, TEST_MODES, BUDGET_TIERS, MONTHLY_BUDGET_TIERS, CATEGORIES, LOCATION_OPTIONS,
   DIFFICULTY_LABELS, LEARNING_CURVE_LABELS, MESS_LABELS, NOISE_LABELS,
   SOCIAL_LABELS, MATCH_THRESHOLDS, TIME_SIMULATOR_CONFIG, formatTL,
-  formatBudgetRange, getBudgetTier, getTestModeSummary, calculateTimeSimulator,
+  formatBudgetRange, formatVerifiedDate, getBudgetTier, getTestModeSummary, calculateTimeSimulator,
 } from './config/appConfig.js';
 import { getIcon } from './icons.js';
 
@@ -49,11 +49,6 @@ const row = (title, value) => `<p><strong>${e(title)}</strong> ${e(value)}</p>`;
 const icon = (name, size = 18) => getIcon(name, '', size) || '';
 const scrollBehavior = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 const announce = msg => { const el = $('live-status'); if (el) { el.textContent = ''; requestAnimationFrame(() => { el.textContent = msg; }); } };
-const TR_MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
-const formatVerifiedDate = ym => {
-  const m = /^(\d{4})-(\d{2})$/.exec(String(ym ?? ''));
-  return m ? `${TR_MONTHS[Number(m[2]) - 1] ?? m[2]} ${m[1]}` : (ym || 'Tarih belirtilmedi');
-};
 const DRAFT_KEY = 'hobin-olsun.v6.draft';
 function readDraft() {
   try { const v = JSON.parse(sessionStorage.getItem(DRAFT_KEY)); return v && typeof v === 'object' && !Array.isArray(v) ? v : null; }
@@ -112,8 +107,8 @@ const ALL_WIZARD_STEPS = [
   ], { multi: true }),
   step('quick', 'budgetLimit', 'Başlangıçta ne kadar bütçe ayırabilirsin?', [
     { value: 'zero', label: 'Ücretsiz (0 TL)' },
-    { value: 'low', label: '800 TL’ye kadar' },
-    { value: 'medium', label: '2.500 TL’ye kadar' },
+    { value: 'low', label: `${formatTL(BUDGET_TIERS.low.max)}’ye kadar` },
+    { value: 'medium', label: `${formatTL(BUDGET_TIERS.medium.max)}’ye kadar` },
     { value: 'flexible', label: 'Esnek (bütçe kısıtı yok)' },
   ]),
   step('quick', 'weeklyHours', 'Haftada ortalama kaç saat ayırabilirsin?', [], {
@@ -159,12 +154,8 @@ const ALL_WIZARD_STEPS = [
     { value: 'patient', label: 'Sabırlıyım, sürece yayılabilir' },
     { value: 'any', label: 'Fark etmez' },
   ]),
-  step('balanced', 'monthlyBudget', 'Başladıktan sonra aylık ne kadar sarf gideri kabul edersin?', [
-    { value: 'none', label: 'Sürekli gider istemiyorum (0 TL)' },
-    { value: 'up_to_200', label: 'Aylık 200 TL’ye kadar' },
-    { value: 'up_to_500', label: 'Aylık 500 TL’ye kadar' },
-    { value: 'any', label: 'Fark etmez' },
-  ]),
+  step('balanced', 'monthlyBudget', 'Başladıktan sonra aylık ne kadar sarf gideri kabul edersin?',
+    Object.values(MONTHLY_BUDGET_TIERS).map(({ id, label: textLabel }) => ({ value: id, label: textLabel }))),
   step('balanced', 'storageFootprint', 'Ekipman için evde ne kadar yer ayırabilirsin?', [
     { value: 'pocket', label: 'Tek çekmece veya küçük çanta' },
     { value: 'box', label: 'Orta boy bir kutu / raf' },
@@ -1034,7 +1025,7 @@ function init() {
     .map(([key, item]) => `<option value="${e(key)}">${e(item.label)} (${e(item.rangeLabel)})</option>`).join(''));
   html('location-filter-select', '<option value="all">Tüm mekanlar</option>' + locationList.map(([key, item]) =>
     `<option value="${e(key)}">${e(label(item, key))}</option>`).join(''));
-  text('catalog-price-note', `${APP_META.priceDisclaimer} Son kontrol: Aralık 2026.`);
+  text('catalog-price-note', `${APP_META.priceDisclaimer} Son kontrol: ${formatVerifiedDate(APP_META.priceVerifiedAt)}.`);
   on('category-filter-bar', 'click', event => {
     const btn = event.target.closest('[data-category]');
     if (btn) { catalogCategory = btn.dataset.category; visibleCatalogLimit = ITEMS_PER_PAGE; renderCatalog(); }

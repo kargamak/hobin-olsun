@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { HOBBIES } from '../src/data/hobbies.js';
+import { BUDGET_TIERS, MONTHLY_BUDGET_TIERS } from '../src/config/appConfig.js';
 import { evaluateHobbyRecommendations as evaluate, isHardConstraintViolated } from '../src/scoringEngine.js';
+
+const LOW_MAX = BUDGET_TIERS.low.max;
+const MED_MAX = BUDGET_TIERS.medium.max;
+const M_LOW = MONTHLY_BUDGET_TIERS.low.max;
+const M_MED = MONTHLY_BUDGET_TIERS.medium.max;
 
 const example = {
   name: 'Örnek', category: 'craft_making', requires_screen: false,
@@ -68,8 +74,8 @@ for (const [prefs, facts] of [
   [{ messTolerance: 'moderate', priority: 'calm' }, { env: { mess_level: 'dust_chemical_heavy' } }],
   [{ noiseTolerance: 'silent', priority: 'calm' }, { env: { noise_level: 'moderate' } }],
   [{ weeklyHours: 4, priority: 'time' }, { hours: 5 }],
-  [{ budgetLimit: 'medium', priority: 'budget' }, { setup: 2501 }],
-  [{ monthlyBudget: 'up_to_500', priority: ['budget', 'time'] }, { monthly: 501 }],
+  [{ budgetLimit: 'medium', priority: 'budget' }, { setup: MED_MAX + 1 }],
+  [{ monthlyBudget: 'medium', priority: ['budget', 'time'] }, { monthly: M_MED + 1 }],
   [{ firstWinSpeed: 'immediate', priority: 'firstWin' }, {}],
   [{ location: 'outdoor', priority: 'location' }, {}],
 ]) {
@@ -80,10 +86,12 @@ for (const [prefs, facts] of [
 
 // Tolerances are inclusive and are evaluated before rounding the displayed score.
 for (const [prefs, field, boundary, key] of [
-  [{ budgetLimit: 'low' }, 'setup', 880, 'budget'],
-  [{ budgetLimit: 'medium' }, 'setup', 2750, 'budget'],
-  [{ monthlyBudget: 'up_to_200' }, 'monthly', 220, 'monthly'],
-  [{ monthlyBudget: 'up_to_500' }, 'monthly', 550, 'monthly'],
+  [{ budgetLimit: 'low' }, 'setup', Math.round(LOW_MAX * 1.1), 'budget'],
+  [{ budgetLimit: 'medium' }, 'setup', Math.round(MED_MAX * 1.1), 'budget'],
+  [{ monthlyBudget: 'low' }, 'monthly', Math.round(M_LOW * 1.1), 'monthly'],
+  [{ monthlyBudget: 'medium' }, 'monthly', Math.round(M_MED * 1.1), 'monthly'],
+  [{ monthlyBudget: 'up_to_200' }, 'monthly', Math.round(M_LOW * 1.1), 'monthly'],
+  [{ monthlyBudget: 'up_to_500' }, 'monthly', Math.round(M_MED * 1.1), 'monthly'],
   [{ weeklyHours: 4 }, 'hours', 5, 'time'],
 ]) {
   const delta = field === 'hours' ? 0.01 : 1;
@@ -99,7 +107,7 @@ for (const [prefs, field, boundary, key] of [
   assert.equal(get(boundary + delta, 40).group, 'alternative');
 }
 
-const mixed = score({ ...goal, monthlyBudget: 'up_to_200', budgetLimit: 'low' }, { setup: 810, monthly: 300 });
+const mixed = score({ ...goal, monthlyBudget: 'low', budgetLimit: 'low' }, { setup: LOW_MAX + 10, monthly: M_LOW + 100 });
 assert.equal(mixed.group, 'alternative');
 assert.match(mixed.caveats[0], /Aylık/);
 assert.match(mixed.caveats[1], /Başlangıç/);

@@ -47,15 +47,15 @@ export const BUDGET_TIERS = createCatalog([
     description: 'Ekipman almadan, evdeki veya ücretsiz kaynaklarla başla.',
   },
   {
-    id: 'low', label: 'Düşük', rangeLabel: '1–800 TL', min: 1, max: 800,
+    id: 'low', label: 'Düşük', rangeLabel: '1–1.500 TL', min: 1, max: 1500,
     description: 'Temel başlangıç seti ve birkaç sarf malzemesi.',
   },
   {
-    id: 'medium', label: 'Orta', rangeLabel: '801–2.500 TL', min: 801, max: 2500,
+    id: 'medium', label: 'Orta', rangeLabel: '1.501–5.000 TL', min: 1501, max: 5000,
     description: 'Uzun ömürlü başlangıç ekipmanı ve kaliteli temel malzemeler.',
   },
   {
-    id: 'high', label: 'Yüksek', rangeLabel: '2.500 TL üzeri', min: 2501, max: Infinity,
+    id: 'high', label: 'Yüksek', rangeLabel: '5.000 TL üzeri', min: 5001, max: Infinity,
     description: 'Kapsamlı set, cihaz veya özel başlangıç ekipmanı.',
   },
   {
@@ -63,6 +63,27 @@ export const BUDGET_TIERS = createCatalog([
     description: 'Bütçe kısıtı olmadan en uyumlu hobileri listele.',
   },
 ]);
+
+export const MONTHLY_BUDGET_TIERS = createCatalog([
+  { id: 'none', label: 'Sürekli gider istemiyorum (0 TL)', max: 0 },
+  { id: 'low', label: 'Aylık 500 TL’ye kadar', max: 500 },
+  { id: 'medium', label: 'Aylık 1.500 TL’ye kadar', max: 1500 },
+  { id: 'any', label: 'Fark etmez', max: Infinity },
+]);
+
+const MONTHS_TR = Object.freeze([
+  'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran',
+  'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık',
+]);
+
+export function formatVerifiedDate(ym) {
+  if (typeof ym !== 'string' || !ym.trim()) return 'Tarih belirtilmedi';
+  const match = /^(\d{4})-(\d{2})$/.exec(ym.trim());
+  if (!match) return ym;
+  const monthIndex = Number(match[2]) - 1;
+  if (monthIndex < 0 || monthIndex >= MONTHS_TR.length) return ym;
+  return `${MONTHS_TR[monthIndex]} ${match[1]}`;
+}
 
 const numberTR = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 });
 const daysTR = new Intl.NumberFormat('tr-TR', {
